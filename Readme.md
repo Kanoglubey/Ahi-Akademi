@@ -24,7 +24,7 @@ Sürüm durumu: **beta**. PHP 8 ve MySQL 8 ile yazılmıştır, çatı (framewor
 
 **Öğrenci**
 
-- 6 ders, 77 konu: her konuda anlatım, çözümlü örnek ve 5 soruluk konu testi
+- 6 ders, 77 konu: her konuda anlatım, çözümlü örnek ve 10 soruluk konu testi
 - Test sonunda her sorunun çözümü; 70 ve üstü alınca sıradaki konu açılır
 - Süreli deneme: mini (20 soru, 25 dakika) ve tam (120 soru, 130 dakika), net hesabıyla
 - Yanlışlarım: yanlış yapılan sorular birikir, doğru çözülünce listeden çıkar
@@ -50,11 +50,11 @@ Sürüm durumu: **beta**. PHP 8 ve MySQL 8 ile yazılmıştır, çatı (framewor
 
 ## İçerik durumu
 
-77 konunun hepsinde anlatım ve 5'er çözümlü soru vardır (toplam 385 soru). Sorular özgündür, ÖSYM sorularından kopyalanmamıştır. Matematik ve sözel mantık sorularının cevapları programla yeniden hesaplanarak doğrulanmıştır.
+77 konunun hepsinde anlatım ve 10'ar çözümlü soru vardır (toplam 770 soru). Sorular özgündür, ÖSYM sorularından kopyalanmamıştır. Matematik ve sözel mantık sorularının cevapları programla yeniden hesaplanarak doğrulanmıştır.
 
 Yayına almadan önce yapılması gerekenler:
 
-- İçeriğin bir alan öğretmenine okutulması. Konu başına 5 soru bir başlangıçtır; tam denemede aynı sorular sık tekrar eder, soru havuzu büyütülmelidir.
+- İçeriğin bir alan öğretmenine okutulması. Konu başına 10 soru beta için yeterlidir; tam deneme 120 soru çektiği için sık deneme çözen bir aday soruları tekrar görür, yayından sonra soru havuzu büyütülmelidir.
 - Geometri sorularında şekil yoktur, sorular sözle anlatılmıştır.
 - Güncel Bilgiler ve Vatandaşlık her sınav döneminde gözden geçirilmelidir (Güncel Bilgiler Aralık 2026 itibarıyla yazıldı).
 

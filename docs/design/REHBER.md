@@ -3,11 +3,14 @@
 Canlı örnek: `docs/design/index.html` (tarayıcıda aç). Kaynak: `css/ahi.css`. İkisini de okumadan sayfa yazma.
 
 ## Fikir
-Ahilik, ustanın çırak yetiştirdiği Anadolu lonca düzeni. Görsel dil Selçuklu çinisinden gelir:
-soğuk taş zemin, beyaz yüzey, **kobalt** (eylem), **firuze** (tamamlanan), **pirinç** (ödül: XP, rozet),
-**mangan moru** (metin, gezinme, kod zemini), **kiremit** (hata/silme).
-Tek imza öğe **sekiz köşeli yıldız** ve **çini duvarı**: her ders bir çini, geçilen ders "sırlanır" (firuze dolar).
-Cesaret orada harcanır; geri kalan her şey sakin ve düzenlidir.
+Arayüz Apple tarzındadır: sistem yazısı (SF, yoksa Inter), 17px gövde, açık nötr zemin, tek mavi vurgu,
+hap biçimli düğmeler ve düz beyaz kartlar. Renk adları `css/ahi.css` içinde eski hâliyle durur ama değerleri değişti:
+**kobalt** = mavi (eylem), **firuze** = yeşil (tamamlanan, doğru), **pirinç** = turuncu (ödül: XP, rozet),
+**mangan** = koyu gri (metin), **kiremit** = kırmızı (hata, silme).
+Cam (yarı saydam, bulanık) yüzey yalnızca yüzen katmanlarda kullanılır: yan menü, alt çubuk, üst çubuk,
+açılır pencere ve giriş kartı. İçerik kartları her zaman düz beyazdır; cam üstüne cam konmaz.
+Sekiz köşeli yıldız markanın işaretidir; konu kartlarında sıra numarasını taşır.
+Görsel gerektiğinde uygulamanın kendi ekran görüntüsü kullanılır, süs amaçlı çizim ya da stok fotoğraf konmaz.
 
 Mertebeler (XP'ye göre, `getRank()`): Çırak → Kalfa → Usta → Ahi.
 
@@ -47,7 +50,7 @@ Mertebeler (XP'ye göre, `getRank()`): Çırak → Kalfa → Usta → Ahi.
 10. Boş durum: `.bos` — ne olmadığını ve ne yapılacağını söyler, bir eylem düğmesi içerir.
 11. Erişilebilirlik: simge-yalnız düğmede `aria-label`; süs simgelerde `aria-hidden="true"`; görsellerde `alt`; tıklanabilir şey `<a>` ya da `<button>`'dır (`<div onclick>`, `<tr onclick>` yok); durum yalnız renkle anlatılmaz (metin de olur).
 12. Dar ekran: 360px genişlikte yatay kaydırma çıkmamalı (tablolar `.tablo-sar` içinde kayar). Dokunma hedefi en az 44px.
-13. Hareket: yalnızca kullanıcının eylemine yanıt olarak (açılma, seçme). Sayfa yüklenince süzülen kartlar yok. Tek istisna karşılama sayfasındaki çini duvarının bir kerelik sırlanması.
+13. Hareket: yalnızca kullanıcının eylemine yanıt olarak (açılma, seçme). Sayfa yüklenince süzülen kartlar yok.
 
 ## Yazı dili
 - Türkçe, sade, cümle düzeni ("Dersi ekle", "DERSİ EKLE" değil). Emir kipi, ikinci tekil ("Sınava başla").

@@ -109,12 +109,14 @@ $extra_css = ['css/pages/ogren.css'];
                 <div class="olcu ozet__mertebe">
                     <dt>Mertebe</dt>
                     <dd><?= e($rank['rank']) ?></dd>
+                    <dd class="olcu__ek">
                     <?php if ($rank['next'] !== null): ?>
                         <div class="ilerleme ilerleme--ince" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="<?= (int) $rank['percent'] ?>" aria-label="<?= e($rank['next']) ?> mertebesine ilerleme"><span style="width:<?= (int) $rank['percent'] ?>%"></span></div>
                         <span class="soluk kucuk"><?= e($rank['next']) ?> için <?= max(0, (int) $rank['next_at'] - $xp) ?> XP kaldı</span>
                     <?php else: ?>
                         <span class="soluk kucuk">En üst mertebe</span>
                     <?php endif; ?>
+                    </dd>
                 </div>
                 <div class="olcu"><dt>XP</dt><dd><?= $xp ?></dd></div>
                 <div class="olcu"><dt>Geçilen konu</dt><dd><?= (int) $passed_total ?></dd></div>
@@ -126,8 +128,10 @@ $extra_css = ['css/pages/ogren.css'];
                         <div class="olcu ozet__hedef">
                             <dt>Bugünkü hedef</dt>
                             <dd><?= $today_solved ?><small> / <?= $daily_goal ?> soru</small></dd>
+                            <dd class="olcu__ek">
                             <div class="ilerleme ilerleme--ince" role="progressbar" aria-valuemin="0" aria-valuemax="<?= $daily_goal ?>" aria-valuenow="<?= min($daily_goal, $today_solved) ?>" aria-label="Günlük soru hedefine ilerleme"><span style="width:<?= $goal_percent ?>%"></span></div>
                             <span class="soluk kucuk"><?= $today_solved >= $daily_goal ? 'Bugünkü hedefini tamamladın' : 'Hedefe ' . ($daily_goal - $today_solved) . ' soru kaldı' ?></span>
+                            </dd>
                         </div>
                     </dl>
                 <?php endif; ?>

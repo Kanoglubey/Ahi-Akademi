@@ -157,7 +157,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             . "Kısa ve sade yaz, Türkçe yaz, ikinci tekil kişiyle hitap et, övgü ve giriş cümlesi kullanma. Markdown biçiminde yaz.";
         $ai_message = (string) askGemini($prompt);
         // askGemini hata durumunda da metin döndürür; ham hata öğrenciye gösterilmez
-        if ($ai_message === '' || preg_match('/^(API Hatası|Bağlantı Hatası|AI yanıt veremedi|Yapay zeka analizi şu an kullanılamıyor)/u', $ai_message)) {
+        if ($ai_message === '' || preg_match('/^(API Hatası|Bağlantı Hatası|AI yanıt veremedi|Yapay zeka analizi şu an kullanılamıyor|Yapay zeka analizine şu an ulaşılamıyor)/u', $ai_message)) {
             error_log('Yapay zeka değerlendirmesi alınamadı: ' . $ai_message);
             $ai_message = '';
             $ai_failed = true;
@@ -297,17 +297,14 @@ $extra_css = ['css/pages/odak.css', 'css/pages/sinav.css', 'css/pages/ders.css',
         </section>
     <?php endif; ?>
 
-    <?php if ($result['ai_message'] !== '' || !empty($result['ai_failed'])): ?>
+    <?php // Yapay zekâ yanıtı alınamadıysa bölüm hiç gösterilmez; her sorunun yazılı çözümü zaten yukarıda. ?>
+    <?php if ($result['ai_message'] !== ''): ?>
         <section class="bolum">
             <h2>Yanlışların üzerine</h2>
             <div class="pano">
-                <?php if ($result['ai_message'] !== ''): ?>
-                    <p class="soluk kucuk">Bu açıklamayı yapay zekâ yazdı; hata içerebilir.</p>
-                    <?php // Ham metin kaçırılarak yazılır; betik çalışmazsa da düz metin olarak okunur. ?>
-                    <div class="yazi" id="ai-cikti"><div class="duz-metin" id="ai-ham"><?= e($result['ai_message']) ?></div></div>
-                <?php else: ?>
-                    <p>Yapay zekâ değerlendirmesi şu an alınamadı. Yanlış yaptığın soruları yukarıdaki listeden görebilirsin.</p>
-                <?php endif; ?>
+                <p class="soluk kucuk">Bu açıklamayı yapay zekâ yazdı; hata içerebilir.</p>
+                <?php // Ham metin kaçırılarak yazılır; betik çalışmazsa da düz metin olarak okunur. ?>
+                <div class="yazi" id="ai-cikti"><div class="duz-metin" id="ai-ham"><?= e($result['ai_message']) ?></div></div>
             </div>
         </section>
     <?php endif; ?>

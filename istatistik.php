@@ -190,7 +190,7 @@ $extra_css = ['css/pages/istatistik.css'];
                     <div class="olcu ist-basari">
                         <dt>Genel başarı</dt>
                         <dd>%<?= $success ?></dd>
-                        <div class="ilerleme" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="<?= $success ?>" aria-label="Genel başarı yüzdesi"><span style="width:<?= $success ?>%"></span></div>
+                        <dd class="olcu__ek"><div class="ilerleme" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="<?= $success ?>" aria-label="Genel başarı yüzdesi"><span style="width:<?= $success ?>%"></span></div></dd>
                     </div>
                 </dl>
                 <p class="soluk kucuk ist-not"><?= $quiz_count ?> konu testi ve <?= $mock_count ?> deneme çözdün.<?php if ($quiz_count > 0): ?> Konu testinde boş bıraktığın sorular yanlış sayılır.<?php endif; ?><?php if ((int) $mock['blank'] > 0): ?> Denemelerde boş bıraktığın <?= (int) $mock['blank'] ?> soru bu sayılara girmez.<?php endif; ?></p>
