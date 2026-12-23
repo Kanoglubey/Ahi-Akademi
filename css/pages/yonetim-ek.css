@@ -1,0 +1,70 @@
+/* Yönetim ekleri: mesaj kutusu, site ayarları, soru bildirimleri, toplu soru yükleme. Renk ve boşluklar ahi.css değişkenlerinden. */
+
+/* Sayfalama */
+.sayfalama { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--b-3); margin-top: var(--b-5); }
+.sayfalama__durum { font-size: var(--t-sm); color: var(--mangan-3); font-variant-numeric: tabular-nums; }
+.sayfalama [aria-disabled="true"] { opacity: .4; pointer-events: none; }
+.sayfalama .dugme { min-height: 44px; }
+
+.haplar .hap { min-height: 44px; display: inline-flex; align-items: center; gap: 6px; flex: none; }
+
+/* Mesaj kutusu */
+.mesaj-satir { display: flex; align-items: center; gap: var(--b-3); }
+.mesaj-bag { flex: 1; min-width: 0; display: flex; align-items: center; gap: var(--b-3); min-height: 44px; color: inherit; text-decoration: none; }
+.mesaj-bag:hover { text-decoration: none; }
+.mesaj-bag:hover .mesaj-ad { color: var(--kobalt); }
+.mesaj-nokta { flex: none; width: 10px; height: 10px; border-radius: 50%; background: transparent; }
+.mesaj-satir--yeni .mesaj-nokta { background: var(--kobalt); }
+.mesaj-ozet { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.mesaj-ad { font-weight: 400; color: var(--mangan-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mesaj-satir--yeni .mesaj-ad { font-weight: 700; color: var(--mangan); }
+.mesaj-kesit { font-size: var(--t-sm); color: var(--mangan-3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mesaj-tarih { flex: none; font-size: var(--t-xs); color: var(--mangan-3); white-space: nowrap; }
+.mesaj-metin { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.mesaj-kim { overflow-wrap: anywhere; }
+@media (max-width: 560px) {
+    .mesaj-bag { flex-wrap: wrap; row-gap: 2px; }
+    .mesaj-ozet { flex-basis: calc(100% - 10px - var(--b-3)); }
+    .mesaj-tarih { padding-left: calc(10px + var(--b-3)); }
+}
+
+/* Ayarlar */
+.ayar-form { max-width: 560px; }
+
+/* Soru bildirimleri */
+.bildirim { display: grid; gap: var(--b-3); padding: var(--b-4) 0; border-bottom: 1px solid var(--cizgi); }
+.bildirim:first-child { padding-top: 0; }
+.bildirim:last-child { border-bottom: 0; padding-bottom: 0; }
+.bildirim__ust { display: flex; flex-wrap: wrap; align-items: center; gap: var(--b-2) var(--b-3); }
+.bildirim__yer { font-size: var(--t-sm); color: var(--mangan-3); }
+.bildirim__soru { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+.bildirim__not { margin: 0; padding: var(--b-3) var(--b-4); border-radius: var(--kose); background: var(--kirec-2); font-size: var(--t-sm); white-space: pre-wrap; overflow-wrap: anywhere; }
+.bildirim__alt { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--b-3); }
+.bildirim__kim { font-size: var(--t-sm); color: var(--mangan-3); overflow-wrap: anywhere; }
+.bildirim__eylem { display: flex; flex-wrap: wrap; gap: var(--b-2); }
+
+/* Toplu soru yükleme */
+.aktar-bicim { margin: 0; padding: var(--b-3) var(--b-4); border-radius: var(--kose); background: var(--kirec-2); color: var(--mangan); font: var(--t-sm)/1.5 var(--font-kod); white-space: pre-wrap; overflow-wrap: anywhere; }
+.aktar-metin { min-height: 200px; font-family: var(--font-kod); font-size: var(--t-sm); white-space: pre; overflow-x: auto; }
+.aktar-ayrac { display: flex; align-items: center; gap: var(--b-3); color: var(--mangan-3); font-size: var(--t-sm); margin: var(--b-2) 0; }
+.aktar-ayrac::before, .aktar-ayrac::after { content: ""; flex: 1; border-top: 1px solid var(--cizgi); }
+.aktar-tablo td { vertical-align: top; }
+.aktar-tablo .aktar-soru { min-width: 260px; max-width: 520px; overflow-wrap: anywhere; }
+.aktar-tablo .aktar-soru small { display: block; margin-top: 4px; font-size: var(--t-xs); color: var(--mangan-3); }
+.aktar-neden { margin: 4px 0 0; padding-left: 1.1em; font-size: var(--t-xs); color: var(--kiremit); min-width: 180px; }
+.aktar-ozet { margin-bottom: var(--b-4); }
+.aktar-eylem { margin-top: var(--b-5); }
+.mesaj-eylem { margin-top: var(--b-5); }
+/* Dar ekranda önizleme satırları alt alta dizilir; tablo yana kaymaz */
+@media (max-width: 720px) {
+    .aktar-tablo, .aktar-tablo tbody, .aktar-tablo tr, .aktar-tablo td { display: block; }
+    .aktar-tablo thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .aktar-tablo tr { padding: var(--b-3) 0; border-bottom: 1px solid var(--cizgi); }
+    .aktar-tablo tr:last-child { border-bottom: 0; }
+    .aktar-tablo td { border: 0; padding: 4px var(--b-4); }
+    .aktar-tablo .aktar-soru { min-width: 0; max-width: none; }
+    .aktar-tablo .aktar-satir { font-size: var(--t-xs); color: var(--mangan-3); }
+    .aktar-tablo .aktar-satir::before { content: "Satır "; }
+    .aktar-tablo .aktar-dogru::before { content: "Doğru cevap: "; color: var(--mangan-3); }
+    .aktar-neden { min-width: 0; }
+}

@@ -1,0 +1,24 @@
+# İşletim sistemi ve düzenleyici dosyaları
+.DS_Store
+.claude/
+.taste-skill/
+
+# Gizli ayarlar (anahtarlar, şifreler): config.example.php dosyasını kopyalayıp doldur
+config.local.php
+
+# Eski sürümden kalan dosyalar ve veritabanı dökümleri (kişisel veri içerebilir)
+_eski/
+*.sql
+!database/schema.sql
+!database/migrations/*.sql
+
+# Kullanıcıların yüklediği dosyalar
+uploads/*
+!uploads/.htaccess
+!uploads/ahi-mark.svg
+!uploads/assignments/
+uploads/assignments/*
+!uploads/assignments/.htaccess
+!uploads/media/
+uploads/media/*
+!uploads/media/.gitkeep

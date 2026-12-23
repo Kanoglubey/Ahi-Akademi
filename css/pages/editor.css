@@ -1,0 +1,99 @@
+/* Ders editörü, kod şablonu pencereleri ve soru formu önizlemesi. Renk ve boşluklar ahi.css değişkenlerinden. */
+
+/* Yan yana alanlar: ipucu olan alan komşusunu uzatmasın */
+.form-izgara > .alan { align-content: start; }
+
+/* Sıra numarası dar, başlık geniş */
+.editor-ust { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 0 var(--b-4); }
+
+/* Şablon düğmeleri */
+.editor-arac { display: flex; flex-wrap: wrap; gap: var(--b-2); margin-bottom: var(--b-3); }
+
+/* Düzenle / Önizle sekmeleri yalnızca dar ekranda görünür */
+.editor-sekme { display: none; margin-bottom: var(--b-3); }
+.editor-ikili { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--b-4); align-items: stretch; }
+.editor-bolme { display: flex; flex-direction: column; min-width: 0; }
+.editor-bolme__bas { font-size: var(--t-sm); font-weight: 600; margin-bottom: 6px; }
+.editor-bolme .metin { flex: 1; height: min(72vh, 760px); min-height: 360px; resize: none; }
+.editor-onizleme {
+    flex: 1; height: min(72vh, 760px); min-height: 360px; overflow-y: auto;
+    padding: var(--b-5); border: 1px solid var(--cizgi); border-radius: var(--kose); background: var(--kirec);
+}
+.editor-onizleme .yazi { max-width: none; }
+.editor-onizleme .yazi > :first-child, .sablon-onizleme .yazi > :first-child { margin-top: 0; }
+.editor-bos { color: var(--mangan-3); font-size: var(--t-sm); }
+@media (max-width: 900px) {
+    .editor-ust { grid-template-columns: 1fr; }
+    .editor-sekme { display: flex; }
+    .editor-ikili { grid-template-columns: 1fr; }
+    .editor-ikili[data-gorunum="duzenle"] .editor-bolme--onizleme,
+    .editor-ikili[data-gorunum="onizle"] .editor-bolme--yazi { display: none; }
+    .editor-bolme .metin, .editor-onizleme { height: 62vh; }
+}
+
+/* Kaydet satırı: kaydedilmemiş değişiklik uyarısı düğmenin yanında durur */
+.editor-kaydet { display: flex; flex-wrap: wrap; align-items: center; gap: var(--b-3); margin-top: var(--b-4); }
+.editor-durum { font-size: var(--t-sm); font-weight: 600; color: var(--pirinc); }
+
+/* Pencere içi formlar */
+.pencere form { margin: 0; }
+.pencere__govde > .alan:last-child, .pencere__govde > .form-izgara:last-child > .alan { margin-bottom: 0; }
+.sablon-ikili { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 0 var(--b-4); }
+.sablon-onizleme { margin-top: var(--b-4); padding-top: var(--b-4); border-top: 1px solid var(--cizgi); }
+.sablon-onizleme__bas { font-size: var(--t-xs); font-weight: 600; color: var(--mangan-3); margin-bottom: var(--b-2); }
+.sablon-onizleme .yazi { font-size: var(--t-md); max-width: none; }
+.sablon-durum { font-size: var(--t-xs); font-weight: 600; min-height: 1.2em; }
+.sablon-durum[data-tur="hata"] { color: var(--kiremit); }
+.sablon-durum[data-tur="basari"] { color: var(--firuze-koyu); }
+.yukle-satir { display: flex; gap: var(--b-2); }
+.yukle-satir .girdi { flex: 1; min-width: 0; }
+
+/* Word dosyası bırakma alanı */
+.birak {
+    display: grid; justify-items: center; gap: var(--b-2); width: 100%;
+    padding: var(--b-6) var(--b-4); border: 1px dashed var(--cizgi-koyu); border-radius: var(--kose-buyuk);
+    background: var(--kirec-2); color: var(--mangan-2); font-size: var(--t-sm); cursor: pointer;
+}
+.birak:hover, .birak[data-ustunde="true"] { border-color: var(--kobalt); background: var(--kobalt-acik); color: var(--kobalt-koyu); }
+.birak i { font-size: 1.5rem; }
+.docx-onizleme { max-height: 260px; overflow-y: auto; padding: var(--b-4); border: 1px solid var(--cizgi); border-radius: var(--kose); font-size: var(--t-sm); }
+
+/* Soru formu: solda alanlar, sağda öğrencinin göreceği görünüm */
+.soru-duzen { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--b-5); align-items: start; }
+.soru-onizleme { position: sticky; top: var(--b-5); }
+.soru-onizleme__metin { font: 600 var(--t-lg)/1.35 var(--font-baslik); white-space: pre-line; overflow-wrap: anywhere; }
+.soru-onizleme__gorsel { max-height: 260px; border-radius: var(--kose); border: 1px solid var(--cizgi); }
+.soru-onizleme .yazi { font-size: var(--t-md); max-width: none; }
+.soru-onizleme .secenek { cursor: default; }
+.soru-onizleme .secenek__kutu > span:nth-child(2) { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.soru-gorsel { display: flex; flex-wrap: wrap; align-items: center; gap: var(--b-3); margin-bottom: var(--b-2); }
+.soru-gorsel img { max-height: 96px; border-radius: var(--kose); border: 1px solid var(--cizgi); }
+.alan__bas { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--b-2); }
+.alan__bas label { font-size: var(--t-sm); font-weight: 600; }
+@media (max-width: 980px) {
+    .soru-duzen { grid-template-columns: 1fr; }
+    .soru-onizleme { position: static; }
+}
+
+/* Soru listesi: şıklar iki sütun, doğru şık işaretli */
+.soru-satir { align-items: flex-start; flex-wrap: wrap; }
+.soru-satir .liste__govde { flex-basis: 280px; }
+.soru-satir .liste__govde strong { white-space: normal; overflow-wrap: anywhere; }
+.soru-sik { list-style: none; margin: var(--b-2) 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 2px var(--b-4); font-size: var(--t-sm); color: var(--mangan-2); }
+.soru-sik li { display: flex; gap: var(--b-2); min-width: 0; overflow-wrap: anywhere; }
+.soru-sik b { flex: none; width: 1.1em; font-weight: 700; }
+.soru-sik .dogru { color: var(--firuze-koyu); font-weight: 600; }
+.soru-ek { display: flex; flex-wrap: wrap; gap: var(--b-2); margin-top: var(--b-2); }
+.soru-satir__eylem { display: flex; gap: 6px; }
+.suzgec { display: flex; flex-wrap: wrap; align-items: end; gap: var(--b-2); margin-bottom: var(--b-5); }
+.suzgec .alan { margin: 0; flex: 1 1 260px; max-width: 420px; }
+
+/* hidden niteliği, display veren bileşen sınıflarına yenilmesin */
+.soru-onizleme [hidden], .pencere [hidden] { display: none; }
+
+/* Ders listesi: dar ekranda başlık sütunu ezilmesin */
+.ders-ad { min-width: 12rem; }
+.editor-ipucu { display: block; margin: calc(var(--b-2) * -1) 0 var(--b-3); }
+.soru-onizleme__cozum { padding: var(--b-3) var(--b-4); border: 1px dashed var(--cizgi-koyu); border-radius: var(--kose); background: var(--kirec-2); color: var(--mangan-2); font-size: var(--t-sm); }
+.soru-onizleme__cozum strong { display: block; margin-bottom: 4px; font-size: var(--t-xs); color: var(--mangan-3); }
+.soru-onizleme__cozum p { margin: 0; white-space: pre-line; overflow-wrap: anywhere; }

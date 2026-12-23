@@ -1,0 +1,29 @@
+{
+  "name": "Ahi Akademi",
+  "short_name": "Ahi Akademi",
+  "description": "KPSS Genel Yetenek ve Genel Kültür hazırlık",
+  "lang": "tr",
+  "start_url": "./landing.php",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F5F5F7",
+  "theme_color": "#F5F5F7",
+  "icons": [
+    {
+      "src": "assets/simge/simge-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/simge/simge-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/simge/simge-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bileşen rehberi · Ahi Akademi</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:wght@400..700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="../../css/ahi.css">
+<script src="../../js/ahi.js" defer></script>
+</head>
+<body>
+<div class="kabuk">
+    <nav class="nav" id="ana-nav" aria-label="Ana menü" data-acik="false">
+        <a class="nav__marka" href="#"><span class="yildiz" aria-hidden="true"></span>Ahi Akademi</a>
+        <ul class="nav__liste">
+            <li><a class="nav__bag" href="#"><i class="fa-solid fa-shapes"></i>Diller</a></li>
+            <li><a class="nav__bag" href="#" aria-current="page"><i class="fa-solid fa-book-open"></i>Derslerim</a></li>
+            <li><a class="nav__bag" href="#"><i class="fa-solid fa-clipboard-list"></i>Ödevler</a></li>
+            <li><a class="nav__bag" href="#"><i class="fa-solid fa-terminal"></i>Kod alanı</a></li>
+            <li><a class="nav__bag" href="#"><i class="fa-solid fa-bell"></i>Bildirimler<span class="nav__sayac">3</span></a></li>
+        </ul>
+        <div class="nav__alt">
+            <a class="nav__kisi" href="#"><span class="yildiz yildiz--kucuk yildiz--pirinc">E</span><span>Ensar Kanoğlu<small>Kalfa · 640 XP</small></span></a>
+            <button class="nav__bag"><i class="fa-solid fa-arrow-right-from-bracket"></i>Çıkış yap</button>
+        </div>
+    </nav>
+    <div class="altcubuk">
+        <a class="altcubuk__bag" href="#"><i class="fa-solid fa-shapes"></i>Diller</a>
+        <a class="altcubuk__bag" href="#" aria-current="page"><i class="fa-solid fa-book-open"></i>Derslerim</a>
+        <a class="altcubuk__bag" href="#"><i class="fa-solid fa-clipboard-list"></i>Ödevler</a>
+        <a class="altcubuk__bag" href="#"><i class="fa-solid fa-terminal"></i>Kod alanı</a>
+        <button class="altcubuk__bag" type="button" data-nav-ac aria-controls="ana-nav" aria-expanded="false"><i class="fa-solid fa-bars"></i>Menü</button>
+    </div>
+
+    <main class="icerik">
+        <div class="icerik__sinir">
+            <a class="geri" href="#"><i class="fa-solid fa-arrow-left"></i>Dillere dön</a>
+            <header class="sayfa-bas">
+                <div>
+                    <h1>Python</h1>
+                    <p>18 dersin 5'ini sırladın. Sıradaki ders: Döngüler.</p>
+                </div>
+                <div class="sayfa-bas__eylem">
+                    <a class="dugme" href="#"><i class="fa-solid fa-terminal"></i>Kod alanını aç</a>
+                    <a class="dugme dugme--ana" href="#">Döngüler dersine devam et</a>
+                </div>
+            </header>
+
+            <div class="uyari uyari--basari"><i class="fa-solid fa-circle-check"></i><span>Ders kaydedildi.</span></div>
+
+            <section class="pano pano--koyu">
+                <dl class="olcu-sirasi">
+                    <div class="olcu"><dt>Sırlanan ders</dt><dd>5 / 18</dd></div>
+                    <div class="olcu"><dt>Kazanılan XP</dt><dd>640</dd></div>
+                    <div class="olcu"><dt>Seri</dt><dd>4 gün</dd></div>
+                    <div class="olcu"><dt>Mertebe</dt><dd>Kalfa</dd></div>
+                </dl>
+            </section>
+
+            <section class="bolum">
+                <div class="bolum__bas"><h2>Çini duvarı</h2><span class="soluk kucuk">Geçtiğin her ders bir çiniyi sırlar.</span></div>
+                <ol class="cini-duvar">
+                    <li><a class="cini cini--sirli" href="#"><div class="cini__ust"><span class="yildiz">1</span><i class="fa-solid fa-check"></i></div><div class="cini__baslik">Python'a giriş ve sözdizimi</div><div class="cini__alt"><span>Geçildi · 90</span><span>+10 XP</span></div></a></li>
+                    <li><a class="cini cini--sirli" href="#"><div class="cini__ust"><span class="yildiz">2</span><i class="fa-solid fa-check"></i></div><div class="cini__baslik">Değişkenler ve veri tipleri</div><div class="cini__alt"><span>Geçildi · 80</span><span>+15 XP</span></div></a></li>
+                    <li><a class="cini cini--sirada" href="#"><div class="cini__ust"><span class="yildiz">3</span></div><div class="cini__baslik">Operatörler ve matematik</div><div class="cini__alt"><span>Sıradaki ders</span><span>20 XP</span></div></a></li>
+                    <li><div class="cini cini--kilitli"><div class="cini__ust"><span class="yildiz">4</span><i class="fa-solid fa-lock"></i></div><div class="cini__baslik">String metotları</div><div class="cini__alt"><span>Önce 3. dersi geç</span><span>25 XP</span></div></div></li>
+                </ol>
+            </section>
+
+            <section class="bolum">
+                <h2>Düğmeler ve etiketler</h2>
+                <div class="sira">
+                    <button class="dugme dugme--ana">Değişiklikleri kaydet</button>
+                    <button class="dugme">Vazgeç</button>
+                    <button class="dugme dugme--firuze">Sınava başla</button>
+                    <button class="dugme dugme--sil"><i class="fa-solid fa-trash"></i>Dersi sil</button>
+                    <button class="dugme dugme--duz">Tümünü gör</button>
+                    <button class="dugme dugme--kucuk">Küçük</button>
+                    <button class="dugme dugme--simge" aria-label="Düzenle"><i class="fa-solid fa-pen"></i></button>
+                </div>
+                <div class="sira" style="margin-top:16px">
+                    <span class="etiketcik">Taslak</span>
+                    <span class="etiketcik etiketcik--firuze">Teslim edildi</span>
+                    <span class="etiketcik etiketcik--kobalt">Açık</span>
+                    <span class="etiketcik etiketcik--pirinc"><i class="fa-solid fa-star"></i>50 XP</span>
+                    <span class="etiketcik etiketcik--kiremit">Süresi doldu</span>
+                </div>
+                <div class="haplar" style="margin-top:16px">
+                    <a class="hap secili" href="#">Tümü</a><a class="hap" href="#">Python</a><a class="hap" href="#">JavaScript</a><a class="hap" href="#">SQL</a>
+                </div>
+            </section>
+
+            <section class="bolum izgara izgara--yan">
+                <div class="pano">
+                    <div class="pano__bas"><h2>Yeni ders ekle</h2></div>
+                    <form>
+                        <div class="form-izgara">
+                            <div class="alan"><label for="a1">Ders başlığı</label><input class="girdi" id="a1" placeholder="Örn. Döngüler"></div>
+                            <div class="alan"><label for="a2">Dil</label><select class="secim" id="a2"><option>Python</option><option>PHP</option></select></div>
+                        </div>
+                        <div class="alan"><label for="a3">İçerik</label><textarea class="metin" id="a3"></textarea><span class="alan__ipucu">HTML yazabilirsin; kod blokları için şablon düğmelerini kullan.</span></div>
+                        <div class="form-eylem"><button class="dugme dugme--ana" type="button">Dersi ekle</button><button class="dugme" type="button" data-pencere-ac="ornek">Pencere aç</button></div>
+                    </form>
+                </div>
+                <div class="pano">
+                    <div class="pano__bas"><h3>Son teslimler</h3><a class="dugme dugme--duz dugme--kucuk" href="#">Tümünü gör</a></div>
+                    <ul class="liste">
+                        <li class="liste__satir"><span class="yildiz yildiz--kucuk yildiz--bos">A</span><div class="liste__govde"><strong>Ayşe Demir</strong><span>Döngü ödevi · 2 saat önce</span></div><span class="etiketcik etiketcik--kobalt">Bekliyor</span></li>
+                        <li class="liste__satir"><span class="yildiz yildiz--kucuk yildiz--bos">M</span><div class="liste__govde"><strong>Mehmet Kaya</strong><span>Liste ödevi · dün</span></div><span class="etiketcik etiketcik--firuze">85</span></li>
+                    </ul>
+                </div>
+            </section>
+
+            <section class="bolum">
+                <h2>Tablo</h2>
+                <div class="tablo-sar"><table class="tablo">
+                    <thead><tr><th>Kullanıcı</th><th>Rol</th><th>Kayıt</th><th class="sag">XP</th><th></th></tr></thead>
+                    <tbody>
+                        <tr><td>ayse_demir</td><td><span class="etiketcik">Öğrenci</span></td><td>12 Ara 2026</td><td class="sag sayi">1.240</td><td><div class="tablo__eylem"><button class="dugme dugme--kucuk">Düzenle</button><button class="dugme dugme--kucuk dugme--sil">Sil</button></div></td></tr>
+                        <tr><td>ogretmen_ali</td><td><span class="etiketcik etiketcik--kobalt">Öğretmen</span></td><td>3 Kas 2026</td><td class="sag sayi">—</td><td><div class="tablo__eylem"><button class="dugme dugme--kucuk">Düzenle</button><button class="dugme dugme--kucuk dugme--sil">Sil</button></div></td></tr>
+                    </tbody>
+                </table></div>
+            </section>
+
+            <section class="bolum izgara izgara--2">
+                <div>
+                    <h2 style="margin-bottom:16px">Sınav seçeneği</h2>
+                    <div class="yigin" style="gap:8px">
+                        <label class="secenek"><input type="radio" name="q" checked><span class="secenek__kutu"><span class="secenek__harf">A</span>print("Merhaba")</span></label>
+                        <label class="secenek"><input type="radio" name="q"><span class="secenek__kutu"><span class="secenek__harf">B</span>echo "Merhaba"</span></label>
+                    </div>
+                </div>
+                <div>
+                    <h2 style="margin-bottom:16px">Kod</h2>
+                    <div class="kod-kutu"><div class="kod-kutu__bas"><span>python</span><button class="dugme dugme--kucuk">Kendin dene</button></div><pre><code>for i in range(3):
+    print("Ahi", i)</code></pre></div>
+                </div>
+            </section>
+
+            <section class="bolum">
+                <h2>Rozetler ve kurs kartı</h2>
+                <div class="izgara izgara--yan">
+                    <div class="pano"><div class="rozet-izgara">
+                        <div class="rozet"><span class="yildiz"><i class="fa-solid fa-bolt"></i></span><strong>İlk sınav</strong><span>12 Ara</span></div>
+                        <div class="rozet"><span class="yildiz"><i class="fa-solid fa-fire"></i></span><strong>7 günlük seri</strong><span>18 Ara</span></div>
+                        <div class="rozet rozet--kilitli"><span class="yildiz"><i class="fa-solid fa-lock"></i></span><strong>Python ustası</strong><span>10 ders geç</span></div>
+                    </div></div>
+                    <a class="kurs" href="#"><div class="kurs__bas"><span class="kurs__simge"><i class="fa-brands fa-python"></i></span><span class="kurs__ad">Python</span></div><p>Yapay zekâ ve verinin dili. Sıfırdan başlar.</p><div class="ilerleme"><span style="width:28%"></span></div><div class="kurs__alt"><span>5 / 18 ders</span><span>%28</span></div></a>
+                </div>
+            </section>
+
+            <section class="bolum"><div class="bos"><h3>Henüz ödev yok</h3><p>Öğretmenin bir ödev verdiğinde burada görünür.</p><a class="dugme" href="#">Derslere dön</a></div></section>
+        </div>
+    </main>
+</div>
+<dialog class="pencere" id="ornek">
+    <div class="pencere__bas"><h2>Şifreyi sıfırla</h2><button class="dugme dugme--simge dugme--duz" data-pencere-kapat aria-label="Kapat"><i class="fa-solid fa-xmark"></i></button></div>
+    <div class="pencere__govde"><div class="alan"><label for="p1">Yeni şifre</label><input class="girdi" id="p1" type="password"><span class="alan__ipucu">En az 8 karakter.</span></div></div>
+    <div class="pencere__alt"><button class="dugme" data-pencere-kapat>Vazgeç</button><button class="dugme dugme--ana">Şifreyi sıfırla</button></div>
+</dialog>
+</body>
+</html>

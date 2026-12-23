@@ -1,0 +1,52 @@
+/* Sıralama, arkadaşlar, bildirimler, rozetler — ahi.css'te olmayan parçalar. */
+
+/* Sıralama tablosu: sıra sütunu dar, kendi satırın belirgin */
+.siralama th:first-child, .siralama td:first-child { width: 4.5rem; text-align: center; }
+.siralama__kisi { display: flex; align-items: center; gap: var(--b-3); min-width: 0; color: inherit; text-decoration: none; font-weight: 600; }
+.siralama__kisi:hover { color: var(--kobalt); }
+.siralama .ben td, .siralama .ben:hover td { background: var(--kobalt-acik); }
+.siralama .ayri td { border-top: 2px solid var(--cizgi-koyu); }
+.siralama td .yildiz { margin-inline: auto; }
+
+/* Satır eylemleri: dar ekranda alt satıra iner */
+.satir-eylem { display: flex; flex-wrap: wrap; align-items: center; gap: var(--b-2); }
+.liste__govde strong a { color: inherit; text-decoration: none; }
+.liste__govde strong a:hover { color: var(--kobalt); }
+
+/* Arama: alan + düğme yan yana */
+.arama { display: flex; gap: var(--b-2); align-items: end; max-width: 520px; }
+.arama .alan { flex: 1; margin-bottom: 0; }
+
+/* Bildirim satırı: tüm satır, okundu sayıp hedefi açan bir düğme */
+.bildirim__ac { flex: 1 1 220px; min-width: 0; display: flex; align-items: flex-start; gap: var(--b-3); padding: var(--b-1) 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; border-radius: var(--kose); }
+.bildirim__ac:hover .bildirim__baslik { color: var(--kobalt); }
+.bildirim__simge { flex: none; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; background: var(--kirec-2); border: 1px solid var(--cizgi); color: var(--mangan-2); }
+.bildirim__govde { min-width: 0; display: grid; gap: 2px; }
+.bildirim__baslik { display: flex; flex-wrap: wrap; align-items: center; gap: var(--b-2); font-weight: 700; }
+.bildirim__metin { font-size: var(--t-sm); color: var(--mangan-2); overflow-wrap: anywhere; }
+.bildirim__zaman { font-size: var(--t-xs); color: var(--mangan-3); }
+.bildirim--okundu .bildirim__baslik { font-weight: 500; }
+
+/* Rozet açıklaması ızgarada daralınca taşmasın */
+.rozet strong, .rozet > span { overflow-wrap: anywhere; }
+.bildirim__form { flex: 1 1 220px; min-width: 0; display: flex; }
+.siralama__not { margin-top: var(--b-3); }
+
+/* Dar ekranda mertebe sütunu gizlenir, ad altında yazar; tablo yana kaymaz */
+.siralama__ad { min-width: 0; overflow-wrap: anywhere; }
+.siralama__ad small { display: none; font-weight: 400; font-size: var(--t-xs); color: var(--mangan-3); }
+@media (max-width: 620px) {
+    .siralama .siralama__mertebe { display: none; }
+    .siralama__ad small { display: block; }
+    .siralama th, .siralama td { padding-inline: var(--b-2); }
+    .siralama th:first-child, .siralama td:first-child { width: 3.25rem; }
+    .siralama td:last-child { white-space: nowrap; }
+}
+
+/* Dokunma hedefleri en az 44px (tablet ve telefon) */
+.siralama__kisi { min-height: 44px; }
+.hap { min-height: 44px; }
+.bildirim__sil { width: 44px; min-height: 44px; }
+
+/* Arkadaş satırındaki ad bağlantısı: dokunma alanı 44px */
+.liste__satir strong > a { display: inline-flex; align-items: center; min-height: 44px; }

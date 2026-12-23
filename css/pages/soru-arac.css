@@ -1,0 +1,32 @@
+/* Soru araçları: "Kaydet" ve "Hata bildir" düğmeleri, bildirim penceresi, kaydedilenler sayfası */
+
+.soru-arac { display: flex; flex-wrap: wrap; align-items: center; gap: var(--b-2); margin-top: var(--b-3); }
+.soru-arac__dugme { min-height: 44px; padding: 0 18px; font-size: var(--t-sm); }
+.soru-arac__dugme[aria-pressed="true"] { background: var(--kobalt-acik); color: var(--kobalt-koyu); }
+.soru-arac__dugme[aria-pressed="true"]:hover { background: var(--kobalt-acik); color: var(--kobalt-koyu); filter: brightness(.97); }
+.soru-arac__durum { font-size: var(--t-xs); color: var(--mangan-3); }
+.soru-arac__durum:empty { display: none; }
+.soru-arac__durum--hata { color: var(--kiremit); }
+.soru-arac .satir-form { display: contents; }
+
+/* Bildirim penceresi: neden seçimi */
+#soru-bildir { width: min(480px, calc(100vw - 32px)); }
+#soru-bildir .uyari { margin-bottom: var(--b-4); }
+#soru-bildir .uyari[hidden] { display: none; }
+.bildir-neden { border: 0; margin: 0 0 var(--b-4); padding: 0; min-width: 0; display: grid; gap: 2px; }
+.bildir-neden legend { padding: 0; margin-bottom: var(--b-2); font-size: var(--t-sm); font-weight: 600; }
+.bildir-neden__secenek { display: flex; align-items: center; gap: var(--b-3); min-height: 44px; padding: 0 var(--b-3); border-radius: var(--kose); cursor: pointer; }
+.bildir-neden__secenek:hover { background: rgba(0, 0, 0, .05); }
+.bildir-neden__secenek input { flex: none; width: 20px; height: 20px; accent-color: var(--kobalt); }
+.bildir-neden__secenek:has(input:checked) { background: var(--kobalt-acik); }
+
+/* Kaydedilenler */
+.kayit__ust { display: block; margin-bottom: var(--b-2); font-size: var(--t-xs); color: var(--mangan-3); }
+.kayit__siklar { list-style: none; margin: var(--b-3) 0 0; padding: 0; display: grid; gap: var(--b-1); font-size: var(--t-sm); }
+.kayit__siklar li { display: flex; gap: var(--b-2); overflow-wrap: anywhere; min-width: 0; }
+.kayit__siklar b { flex: none; width: 1.4em; color: var(--mangan-3); }
+.kayit__sayfa { display: flex; align-items: center; justify-content: space-between; gap: var(--b-3); margin-top: var(--b-5); }
+.kayit__sayfa > :only-child { margin-left: auto; }
+
+/* Süzgeç hapları her ekranda en az 44px */
+.haplar .hap { min-height: 44px; }

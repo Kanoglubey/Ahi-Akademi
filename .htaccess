@@ -1,0 +1,16 @@
+# Veritabanı dökümleri, ayar dosyaları ve notlar web'den okunamaz.
+Options -Indexes
+<FilesMatch "(?i)(\.(sql|md|rtf|log|example)$|^config(\.local|\.example)?\.php$|^\.)">
+    Require all denied
+</FilesMatch>
+
+# Noktayla başlayan klasörler (.git, .claude gibi) ve içindekiler hiç yokmuş gibi davranır.
+RedirectMatch 404 "(^|/)\.(?!well-known/)"
+
+# Tek seferlik kurulum ve göç betikleri: tarayıcıdan çalıştırılamaz (veritabanını değiştirirler).
+<FilesMatch "(?i)^((setup|migrate|update|retro)_[a-z_]+|add_badges|fix_slugs)\.php$">
+    Require all denied
+</FilesMatch>
+
+# Bulunamayan adresler için kendi sayfamız. Site alt klasörde çalışıyorsa yolu ona göre değiştir.
+ErrorDocument 404 /404.php

@@ -1,0 +1,9 @@
+/* Düz metin sayfaları: gizlilik, koşullar, bulunamadı */
+.belge__ust { display: flex; align-items: center; justify-content: space-between; gap: var(--b-4); width: min(calc(100% - 24px), 760px); margin: 12px auto 0; padding: 8px 10px 8px 20px; position: sticky; top: 12px; z-index: 20; background: var(--cam); -webkit-backdrop-filter: var(--cam-filtre); backdrop-filter: var(--cam-filtre); border: var(--cam-kenar); border-radius: 980px; box-shadow: var(--cam-golge); }
+.belge__govde { width: min(calc(100% - 32px), 720px); margin: var(--b-7) auto; padding: clamp(24px, 5vw, 56px); background: var(--kirec); border-radius: 30px; box-shadow: var(--kart-golge); }
+.belge__govde h1 { font-size: clamp(2rem, 1.4rem + 2.4vw, 2.8rem); margin-bottom: var(--b-2); }
+.belge__govde h2 { font-size: var(--t-xl); margin-top: var(--b-6); margin-bottom: var(--b-3); }
+.belge__govde ul { padding-left: 1.2em; display: grid; gap: var(--b-2); }
+.belge__alt { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--b-2) var(--b-5); padding: 0 var(--b-4) var(--b-7); font-size: var(--t-sm); }
+.belge__alt a { padding: 10px 0; }
+.belge--orta .belge__govde { text-align: center; display: grid; justify-items: center; gap: var(--b-4); }

@@ -1,0 +1,66 @@
+/* Yönetici sayfaları: genel bakış, kullanıcılar, ders ve karşılama ayarları. Renk ve boşluklar ahi.css değişkenlerinden. */
+
+.form-izgara > .alan { align-content: start; }
+.pencere form { margin: 0; }
+.bolum--yakin { margin-top: var(--b-4); }
+.grafik { position: relative; height: 240px; }
+
+/* Ölçü bağlantısı: sayı tıklanınca ilgili listeye gider */
+.olcu a { color: inherit; text-decoration: none; }
+.olcu a:hover { color: var(--kobalt); text-decoration: underline; text-decoration-thickness: 2px; }
+.olcu--uyari dd { color: var(--kiremit); }
+
+/* Ders sıralama listesi: sürükle ya da ok düğmeleriyle taşı */
+.sirala { list-style: none; margin: 0; padding: 0; }
+.sirala__satir { display: flex; align-items: center; gap: var(--b-2); padding: var(--b-2) 0; border-bottom: 1px solid var(--cizgi); background: var(--kirec); }
+.sirala__satir:last-child { border-bottom: 0; }
+.sirala__satir[data-suruklenen="true"] { opacity: .45; }
+.sirala__tut { flex: none; width: 28px; text-align: center; color: var(--mangan-3); cursor: grab; }
+.sirala__simge { flex: none; width: 32px; height: 32px; display: grid; place-items: center; border: 1px solid var(--cizgi); border-radius: var(--kose); background: var(--kirec-2); font-size: 1.05rem; }
+.sirala__ad { flex: 1; min-width: 0; }
+.sirala__ad strong { display: block; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sirala__ad span { font-size: var(--t-xs); color: var(--mangan-3); }
+.sirala__eylem { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px; }
+.sirala__alt { display: flex; flex-wrap: wrap; align-items: center; gap: var(--b-3); margin-top: var(--b-4); }
+.sirala__durum { font-size: var(--t-sm); font-weight: 600; color: var(--pirinc); }
+@media (max-width: 520px) {
+    .sirala__satir { flex-wrap: wrap; }
+    .sirala__eylem { flex-basis: 100%; justify-content: flex-start; padding-left: 36px; }
+}
+
+/* Simge sınıfı girdisi + önizleme */
+.simge-alan { display: flex; align-items: center; gap: var(--b-3); }
+.simge-alan .girdi { flex: 1; min-width: 0; }
+
+/* Kullanıcı tablosu */
+.kisi { display: flex; align-items: center; gap: var(--b-3); min-width: 200px; }
+.kisi__ad { display: block; font-weight: 600; }
+.kisi small { display: block; font-size: var(--t-xs); color: var(--mangan-3); }
+.kisi-arac { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--b-3); margin-bottom: var(--b-4); }
+.kisi-arac .haplar { margin-bottom: 0; }
+.kisi-ara { display: flex; gap: var(--b-2); flex: 1 1 260px; max-width: 380px; }
+.kisi-ara .girdi { flex: 1; min-width: 0; }
+.ders-etiket { display: inline-flex; align-items: center; gap: 2px; padding-right: 2px; }
+.ders-etiket button { width: 24px; height: 24px; display: grid; place-items: center; border: 0; border-radius: 50%; background: none; color: inherit; cursor: pointer; }
+.ders-etiket button:hover { background: var(--kiremit); color: #fff; }
+.ders-dizi { display: flex; flex-wrap: wrap; gap: 4px; }
+/* Dokunmatikte kaldırma düğmesi 44px'lik alan kaplar */
+@media (pointer: coarse) {
+    .ders-etiket { padding-block: 0; }
+    .ders-etiket button { width: 44px; height: 44px; margin-right: -8px; }
+}
+/* Tablet ve dar ekran: işlem düğmeleri görünür kalsın diye ikincil sütunlar gizlenir */
+@media (max-width: 1100px) {
+    .kisi-ek { display: none; }
+    .kisi { min-width: 0; }
+    .kisi-tablo th, .kisi-tablo td { padding-inline: var(--b-3); }
+    .kisi-tablo .tablo__eylem { flex-wrap: wrap; }
+    .kisi small { overflow-wrap: anywhere; }
+}
+
+/* Vitrin görselleri */
+.vitrin-satir img { width: 96px; height: 60px; object-fit: cover; border-radius: var(--kose); border: 1px solid var(--cizgi); flex: none; }
+.onizleme-cerceve { display: block; width: 100%; height: 640px; border: 1px solid var(--cizgi); border-radius: var(--kose-buyuk); background: var(--kirec); }
+
+/* hidden niteliği, display veren bileşen sınıflarına yenilmesin */
+.pencere [hidden] { display: none; }

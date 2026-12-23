@@ -1,0 +1,31 @@
+/* Odak sayfaları (ders okuma, sınav, sonuç, kod alanı): gezinme menüsü yerine sade üst çubuk */
+.odak .icerik { padding-top: var(--b-6); padding-bottom: var(--b-8); }
+
+.odak-bar {
+    position: sticky; top: 10px; z-index: 30; margin: 10px 12px 0;
+    background: var(--cam); -webkit-backdrop-filter: var(--cam-filtre); backdrop-filter: var(--cam-filtre);
+    border: var(--cam-kenar); border-radius: 980px; box-shadow: var(--cam-golge);
+}
+.odak-bar__ic {
+    display: flex; align-items: center; gap: var(--b-3) var(--b-5);
+    box-sizing: content-box; max-width: 1120px; margin-inline: auto; min-height: 48px;
+    padding: 4px clamp(var(--b-4), 3vw, var(--b-6));
+}
+.odak-bar .geri { margin: 0; min-height: 44px; flex: none; }
+.odak-bar__baslik { font-weight: 600; font-size: var(--t-sm); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.odak-bar__konum { margin-left: auto; flex: none; font-size: var(--t-sm); font-weight: 600; color: var(--mangan-2); font-variant-numeric: tabular-nums; }
+.odak-bar .ilerleme { flex: 0 1 180px; min-width: 64px; }
+
+@media (max-width: 600px) {
+    .odak-bar__baslik { display: none; }
+    .odak-bar .ilerleme { flex-basis: 96px; }
+}
+.odak--dar .odak-bar__ic { max-width: 760px; }
+/* Dar telefonda çubuk taşmasın: ilerleme çizgisi gerektiği kadar küçülür */
+.odak-bar__ic { min-width: 0; }
+@media (max-width: 480px) { .odak-bar .ilerleme { flex: 0 1 64px; min-width: 32px; } }
+@media (max-width: 400px) {
+    .odak-bar .ilerleme { display: none; }
+    .odak-bar .geri { flex: 0 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; }
+    .odak-bar .geri span, .odak-bar .geri { text-overflow: ellipsis; }
+}

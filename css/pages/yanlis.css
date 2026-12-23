@@ -1,0 +1,7 @@
+/* Yanlışlarım (yanlislarim.php) */
+.yanlis-konu { margin-bottom: var(--b-3); }
+.yanlis-bitti { margin-top: var(--b-4); font-weight: 600; color: var(--firuze-koyu); }
+.liste__satir .kurs__simge { font-size: 1.25rem; }
+@media (max-width: 520px) {
+    .liste__satir--sar .dugme { width: 100%; white-space: normal; line-height: 1.25; padding-block: var(--b-2); }
+}

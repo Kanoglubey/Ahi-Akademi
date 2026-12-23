@@ -1,0 +1,62 @@
+/* Sınav (quiz.php) ve sonuç (result.php) */
+
+.sinav-bas { margin-bottom: var(--b-5); }
+.sinav-bas p { color: var(--mangan-2); margin-top: var(--b-2); }
+
+.soru { border: 0; margin: 0; padding: 0; min-width: 0; }
+.soru[hidden] { display: none; }
+.soru__no { display: block; margin-bottom: var(--b-2); font-size: var(--t-sm); font-weight: 600; color: var(--mangan-3); }
+/* legend yalnızca soru numarasını taşır; kök, ek metnin altında ayrı paragraftır */
+.soru legend { padding: 0; }
+.soru__kok { margin: 0 0 var(--b-5); font: 700 var(--t-xl)/1.25 var(--font-baslik); letter-spacing: -0.01em; color: var(--mangan); overflow-wrap: anywhere; }
+.soru legend:focus { outline: none; }
+.soru__gorsel { display: block; max-height: 360px; width: auto; margin-bottom: var(--b-4); border: 1px solid var(--cizgi); border-radius: var(--kose); background: var(--kirec); }
+/* Ek metin / öncül: sorunun dayandığı paragraf, tablo ya da öncüller */
+.soru__kod { margin-bottom: var(--b-4); max-width: none; font-size: var(--t-md); line-height: 1.6; padding: var(--b-4); background: var(--kirec); border: 1px solid var(--cizgi); border-left: 4px solid var(--cizgi-koyu); border-radius: 0 var(--kose) var(--kose) 0; }
+.soru__secenekler { display: grid; gap: var(--b-2); }
+.secenek__kutu { overflow-wrap: anywhere; }
+
+.sinav-alt { display: flex; justify-content: space-between; gap: var(--b-3); margin-top: var(--b-6); padding-top: var(--b-4); border-top: 1px solid var(--cizgi); }
+.sinav-alt > :only-child { margin-left: auto; }
+
+/* Sonuç */
+.sonuc { display: grid; gap: var(--b-3); justify-items: start; }
+.sonuc__durum { display: inline-flex; align-items: center; gap: var(--b-2); font-weight: 600; }
+.sonuc--gecti .puan { color: var(--firuze-koyu); }
+.sonuc--gecti .sonuc__durum i { color: var(--firuze-koyu); }
+.sonuc--kaldi .sonuc__durum i { color: var(--kiremit); }
+.sonuc h1 { font-size: var(--t-xl); }
+.sonuc__eylem { display: flex; flex-wrap: wrap; gap: var(--b-2); margin-top: var(--b-3); }
+
+.yeni-rozetler { display: flex; flex-wrap: wrap; gap: var(--b-2); }
+.yeni-rozetler .rozet { min-width: 140px; }
+
+/* Soru dökümü: cevap, durum (yazıyla) ve çözüm. Konu testi, deneme ve yanlışlarım ortak kullanır. */
+.dokum { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--b-3); }
+.dokum__soru { background: var(--kirec); border: 1px solid var(--cizgi); border-radius: var(--kose-buyuk); padding: var(--b-4) var(--b-5); min-width: 0; }
+.dokum__ust { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--b-3); }
+.dokum__metin { font-weight: 600; overflow-wrap: anywhere; min-width: 0; }
+.dokum__cevap { margin-top: var(--b-1); font-size: var(--t-sm); color: var(--mangan-2); overflow-wrap: anywhere; }
+.dokum__durum { flex: none; display: inline-flex; align-items: center; gap: 6px; font-size: var(--t-xs); font-weight: 600; white-space: nowrap; }
+.dokum__durum--dogru { color: var(--firuze-koyu); }
+.dokum__durum--yanlis { color: var(--kiremit); }
+.dokum__cozum { margin-top: var(--b-3); padding: var(--b-3) var(--b-4); border-left: 4px solid var(--firuze); background: var(--firuze-acik); border-radius: 0 var(--kose) var(--kose) 0; font-size: var(--t-sm); overflow-wrap: anywhere; }
+.dokum__cozum h3 { font-size: var(--t-sm); margin-bottom: var(--b-1); }
+.dokum__cozum p + p { margin-top: var(--b-2); }
+details.dokum__cozum { padding: 0; }
+details.dokum__cozum > summary { min-height: 44px; display: flex; align-items: center; padding: 0 var(--b-4); cursor: pointer; font-weight: 600; color: var(--firuze-koyu); }
+details.dokum__cozum > p { padding: 0 var(--b-4); }
+details.dokum__cozum > p:last-child { padding-bottom: var(--b-3); }
+.dokum__son { margin-top: var(--b-4); font-size: var(--t-sm); }
+
+@media (max-width: 520px) {
+    .soru__kok { font-size: var(--t-lg); }
+    .sinav-alt .dugme { flex: 1; }
+    .dokum__soru { padding: var(--b-4); }
+}
+.dokum__soru .soru__kod { font-size: var(--t-sm); padding: var(--b-3); margin-bottom: var(--b-3); }
+.dokum__soru .soru__gorsel { margin-top: var(--b-3); max-width: 100%; }
+.soru__gorsel { max-width: 100%; height: auto; }
+
+/* Ek metin / öncül düz metindir: satır sonları korunur */
+.soru__kod { white-space: pre-line; }

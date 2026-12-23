@@ -1,0 +1,178 @@
+/* Ders içeriği: bölüm düzenleyicisinin ürettiği eski sınıf adları, ahi.css değişkenleriyle.
+   Her şey .yazi altında; öğrenci sayfası (lesson.php) ve düzenleyici önizlemesi aynı dosyayı yükler.
+   Kod vurgusu renkleri sınav sayfasındaki .kod-kutu için de geçerlidir. */
+
+:is(.yazi, .kod-kutu) {
+    --kod-yorum: #8E88A3;
+    --kod-anahtar: #A9B8F7;   /* kobaltın mangan üstünde okunan açığı */
+    --kod-metin: #5FD6D0;     /* firuzenin açığı */
+    --kod-sayi: #E3B866;      /* pirincin açığı */
+    --kod-ad: #F2A594;        /* kiremitin açığı */
+    --kod-cizgi: #3A2F52;
+    --kod-bas: #2B2140;
+}
+
+/* [container] kısa kodu: yalnızca gruplayan sarmalayıcı */
+.yazi .content-container { display: grid; gap: 1.1em; }
+.yazi .content-container > * { margin: 0; min-width: 0; }
+
+/* Kod kutusu */
+.yazi .vs-code-box {
+    border-radius: var(--kose); overflow: hidden; background: var(--mangan);
+    min-width: 0;
+}
+.yazi .vs-header {
+    display: flex; align-items: center; justify-content: space-between; gap: var(--b-3);
+    min-height: 42px; padding: 6px 6px 6px var(--b-4);
+    background: var(--kod-bas); color: #C9C5D6;
+    font: 600 var(--t-xs)/1 var(--font-govde); letter-spacing: .02em;
+}
+.yazi .vs-header::before, .yazi .vs-header::after { content: none; }
+.yazi .mac-dots, .yazi .vs-dots, .yazi .preview-mac-dots { display: none; }
+.yazi .header-play-btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    min-height: 30px; padding: 0 var(--b-3);
+    border: 1px solid #5A5070; border-radius: var(--kose);
+    background: transparent; color: #fff; text-decoration: none; cursor: pointer;
+    font: 600 var(--t-xs)/1 var(--font-govde); white-space: nowrap;
+}
+.yazi .header-play-btn:hover { background: var(--firuze); border-color: var(--firuze); color: #fff; }
+.yazi .header-play-btn:focus-visible { outline-color: #fff; }
+
+.yazi pre {
+    background: var(--mangan); color: #E9E6F2;
+    padding: var(--b-4); border-radius: var(--kose); margin-bottom: 0;
+    font: 400 var(--t-sm)/1.6 var(--font-kod);
+    overflow-x: auto; tab-size: 4; white-space: pre; text-shadow: none;
+}
+.yazi .vs-code-box pre { border-radius: 0; margin: 0; }
+.yazi pre code {
+    background: none; color: inherit; padding: 0; font: inherit;
+    white-space: inherit; text-shadow: none;
+}
+
+/* Prism satır numaraları */
+.yazi pre.line-numbers { position: relative; padding-left: 3.6em; counter-reset: linenumber; }
+.yazi pre.line-numbers > code { position: relative; white-space: inherit; }
+.yazi .line-numbers .line-numbers-rows {
+    position: absolute; top: 0; left: -3.6em; width: 2.8em;
+    border-right: 1px solid var(--kod-cizgi);
+    font-size: 100%; letter-spacing: 0; pointer-events: none; user-select: none;
+}
+.yazi .line-numbers-rows > span { display: block; counter-increment: linenumber; }
+.yazi .line-numbers-rows > span::before {
+    content: counter(linenumber); display: block; padding-right: .7em;
+    color: var(--kod-yorum); text-align: right;
+}
+
+/* Yan yana kod / kod + çıktı */
+.yazi .comparison-grid {
+    display: grid; gap: var(--b-3);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    align-items: stretch;
+}
+.yazi .comparison-grid > * { margin: 0; min-width: 0; display: flex; flex-direction: column; }
+.yazi .comparison-grid pre, .yazi .comparison-grid .output-content { flex: 1; }
+
+/* Çıktı kutusu: açık zemin, kodun "sonucu" olduğu başlıkta yazıyla belli */
+.yazi .output-box {
+    border: 1px solid var(--cizgi-koyu); border-radius: var(--kose);
+    background: var(--kirec); overflow: hidden; min-width: 0;
+}
+.yazi .output-header {
+    display: flex; align-items: center; gap: var(--b-2);
+    min-height: 42px; padding: 0 var(--b-4);
+    background: var(--kirec-2); border-bottom: 1px solid var(--cizgi);
+    color: var(--mangan-2); font: 600 var(--t-xs)/1 var(--font-govde); letter-spacing: .02em;
+}
+.yazi .output-header i { color: var(--firuze-koyu); }
+.yazi .output-content {
+    padding: var(--b-4); color: var(--mangan);
+    font: 400 var(--t-sm)/1.6 var(--font-kod);
+    white-space: pre-wrap; overflow-wrap: anywhere;
+}
+
+/* Bilgi notu */
+.yazi .info-note, .yazi .info-box {
+    display: flex; gap: var(--b-3); align-items: flex-start;
+    margin-inline: 0; padding: var(--b-3) var(--b-4);
+    border: 0; border-left: 4px solid var(--firuze);
+    border-radius: 0 var(--kose) var(--kose) 0;
+    background: var(--firuze-acik); color: var(--mangan);
+    font-size: var(--t-md); line-height: 1.55;
+}
+.yazi .info-note > i, .yazi .info-box > i { color: var(--firuze-koyu); margin-top: 4px; flex: none; }
+.yazi .info-note > div, .yazi .info-box > div { min-width: 0; }
+
+/* Kod vurgusu (Prism belirteçleri) */
+:is(.yazi, .kod-kutu) .token.comment,
+:is(.yazi, .kod-kutu) .token.prolog,
+:is(.yazi, .kod-kutu) .token.doctype,
+:is(.yazi, .kod-kutu) .token.cdata { color: var(--kod-yorum); font-style: italic; }
+:is(.yazi, .kod-kutu) .token.punctuation,
+:is(.yazi, .kod-kutu) .token.operator { color: #C9C5D6; background: none; }
+:is(.yazi, .kod-kutu) .token.keyword,
+:is(.yazi, .kod-kutu) .token.atrule,
+:is(.yazi, .kod-kutu) .token.important,
+:is(.yazi, .kod-kutu) .token.selector { color: var(--kod-anahtar); font-weight: 600; }
+:is(.yazi, .kod-kutu) .token.string,
+:is(.yazi, .kod-kutu) .token.char,
+:is(.yazi, .kod-kutu) .token.attr-value,
+:is(.yazi, .kod-kutu) .token.regex,
+:is(.yazi, .kod-kutu) .token.inserted { color: var(--kod-metin); }
+:is(.yazi, .kod-kutu) .token.number,
+:is(.yazi, .kod-kutu) .token.boolean,
+:is(.yazi, .kod-kutu) .token.constant,
+:is(.yazi, .kod-kutu) .token.symbol,
+:is(.yazi, .kod-kutu) .token.variable { color: var(--kod-sayi); }
+:is(.yazi, .kod-kutu) .token.function,
+:is(.yazi, .kod-kutu) .token.class-name,
+:is(.yazi, .kod-kutu) .token.builtin,
+:is(.yazi, .kod-kutu) .token.tag,
+:is(.yazi, .kod-kutu) .token.attr-name,
+:is(.yazi, .kod-kutu) .token.property,
+:is(.yazi, .kod-kutu) .token.deleted { color: var(--kod-ad); }
+:is(.yazi, .kod-kutu) .token.bold { font-weight: 600; }
+:is(.yazi, .kod-kutu) .token.italic { font-style: italic; }
+
+/* Personelin yazdığı içerikteki eski satır içi süsler taşmasın */
+.yazi :is(img, video, iframe, table, pre) { max-width: 100%; }
+.yazi .tablo-sar { overflow-x: auto; }
+/* Geniş tablo sayfayı taşırmaz; kendi içinde yatay kayar */
+.yazi table { display: block; width: max-content; max-width: 100%; overflow-x: auto; background: var(--kirec); }
+.yazi th { background: var(--kirec-2); font-weight: 600; color: var(--mangan-2); }
+.yazi th, .yazi td { vertical-align: top; }
+
+@media (max-width: 520px) {
+    .yazi pre { padding: var(--b-3); font-size: var(--t-xs); }
+    .yazi pre.line-numbers { padding-left: 3.2em; }
+    .yazi .line-numbers .line-numbers-rows { left: -3.2em; width: 2.5em; }
+}
+
+/* Görsel ve video (düzenleyicinin "Görsel" / "Video" şablonları): yerleşim align-*, zemin bg-* sınıfıyla seçilir */
+.yazi .media-wrapper { display: flex; flex-direction: column; align-items: center; gap: var(--b-3); max-width: 100%; }
+.yazi .media-wrapper > :is(img, video, iframe) { max-width: 100%; }
+.yazi .media-wrapper > iframe { width: 100%; height: auto; aspect-ratio: 16 / 9; }
+.yazi .media-caption { max-width: 60ch; font-size: var(--t-sm); color: var(--mangan-2); text-align: center; }
+.yazi .media-wrapper:is(.align-left, .align-right) { flex-direction: row; gap: var(--b-5); }
+.yazi .media-wrapper.align-right { flex-direction: row-reverse; }
+.yazi .media-wrapper:is(.align-left, .align-right) > :is(img, video, iframe) { flex: 0 0 50%; max-width: 50%; min-width: 0; }
+.yazi .media-wrapper:is(.align-left, .align-right) .media-caption { flex: 1; text-align: left; font-size: inherit; color: inherit; }
+.yazi .media-wrapper:is(.bg-dark, .bg-gray, .bg-blue, .bg-green, .bg-orange) { padding: var(--b-4); border-radius: var(--kose-buyuk); }
+.yazi .media-wrapper.bg-dark { background: var(--mangan); }
+.yazi .media-wrapper.bg-dark .media-caption { color: #E9E6F2; }
+.yazi .media-wrapper.bg-gray { background: var(--kirec-2); border: 1px solid var(--cizgi); }
+.yazi .media-wrapper.bg-blue { background: var(--kobalt-acik); }
+.yazi .media-wrapper.bg-green { background: var(--firuze-acik); }
+.yazi .media-wrapper.bg-orange { background: var(--pirinc-acik); }
+@media (max-width: 640px) {
+    .yazi .media-wrapper:is(.align-left, .align-right) { flex-direction: column; }
+    .yazi .media-wrapper:is(.align-left, .align-right) > :is(img, video, iframe) { flex: none; max-width: 100%; }
+    .yazi .media-wrapper:is(.align-left, .align-right) .media-caption { text-align: center; }
+}
+
+/* Konu anlatımı h2'den başlar: başlık basamakları büyükten küçüğe */
+.yazi h2 { font-size: var(--t-xl); }
+.yazi h3 { font-size: var(--t-lg); }
+.yazi h4 { font-size: var(--t-md); }
+.yazi > :first-child { margin-top: 0; }

@@ -1,0 +1,49 @@
+/* İstatistik (istatistik.php) */
+
+.ist-dogru { color: var(--firuze); }
+.ist-yanlis { color: var(--kiremit); }
+.ist-basari { flex: 1 1 180px; max-width: 320px; }
+.ist-basari .ilerleme { margin-top: var(--b-2); }
+.ist-not { margin-top: var(--b-4); }
+.ist-haplar { margin-bottom: var(--b-3); }
+.ist-bos { gap: var(--b-2); }
+.ist-tek { font-size: var(--t-lg); color: var(--mangan-3); }
+.ist-tek strong { font-size: var(--t-2xl); font-weight: 700; letter-spacing: -0.03em; color: var(--mangan); font-variant-numeric: tabular-nums; }
+.izgara > .pano { min-width: 0; }
+
+/* Son 14 gün: günlük çözülen soru çubukları */
+.gunluk { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(14, minmax(0, 1fr)); gap: 4px; }
+.gunluk__gun { display: grid; grid-template-rows: 18px 120px auto; justify-items: center; gap: 4px; min-width: 0; font-size: var(--t-xs); color: var(--mangan-3); font-variant-numeric: tabular-nums; }
+.gunluk__deger { font-weight: 600; color: var(--mangan); line-height: 18px; }
+.gunluk__cubuk { display: flex; align-items: flex-end; width: 100%; max-width: 28px; height: 100%; border-radius: 6px; background: rgba(0, 0, 0, .05); overflow: hidden; }
+.gunluk__cubuk > span { display: block; width: 100%; border-radius: 6px; background: var(--kobalt); }
+.gunluk__gun--bugun .gunluk__ad { font-weight: 700; color: var(--mangan); }
+@media (max-width: 420px) {
+    .gunluk { gap: 2px; }
+    .gunluk__deger { letter-spacing: -0.04em; }
+}
+
+/* Deneme netleri: çizgi grafik. Yatay konumlar yüzde, yazılar sabit boyutta. */
+.grafik-sar { position: relative; }
+.grafik { overflow-x: auto; }
+.grafik__dikey { list-style: none; margin: 0; padding: 0; }
+.grafik__dikey li { position: absolute; left: 0; transform: translateY(-100%); padding: 0 6px 1px 0; border-radius: 0 6px 0 0; background: var(--kirec); font-size: 13px; line-height: 1.3; color: var(--mangan-3); font-variant-numeric: tabular-nums; pointer-events: none; }
+.grafik__cizim { display: block; overflow: visible; }
+.grafik__izgara { stroke: var(--cizgi); stroke-width: 1; }
+.grafik__izgara--sifir { stroke: var(--cizgi-koyu); }
+.grafik__cizgi { stroke: var(--kobalt); stroke-width: 2.5; stroke-linecap: round; }
+.grafik__nokta { fill: var(--kirec); stroke: var(--kobalt); stroke-width: 2.5; }
+.grafik__eksen { font-size: 13px; fill: var(--mangan-3); font-variant-numeric: tabular-nums; }
+.grafik__deger { font-size: 13px; font-weight: 600; fill: var(--mangan); font-variant-numeric: tabular-nums; }
+
+/* Ders bazında */
+.ders-ozet { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--b-4); }
+.ders-ozet li { display: grid; gap: 6px; min-width: 0; }
+.ders-ozet__ust { display: flex; align-items: baseline; justify-content: space-between; gap: var(--b-3); }
+.ders-ozet__ust a { font-weight: 600; color: var(--mangan); min-height: 44px; display: inline-flex; align-items: center; }
+.ders-ozet__ust span { font-size: var(--t-sm); color: var(--mangan-3); white-space: nowrap; }
+.ders-ozet__alt { font-size: var(--t-xs); }
+
+.liste__satir .etiketcik { flex: none; white-space: nowrap; }
+
+.ist-haplar .hap { min-height: 44px; }

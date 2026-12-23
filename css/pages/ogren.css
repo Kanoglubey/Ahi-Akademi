@@ -1,0 +1,49 @@
+/* Öğrencinin ana sayfası (landing.php) ve dil sayfası (index.php) */
+
+/* Koyu özet panosu: ölçüler solda, haftanın günleri sağda */
+.ozet { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--b-5) var(--b-7); }
+.ozet__mertebe { min-width: 180px; }
+.ozet__mertebe .ilerleme { margin: var(--b-2) 0 var(--b-1); }
+.pano--koyu .ilerleme { background: rgba(255, 255, 255, .18); }
+.pano--koyu .ilerleme > span { background: var(--pirinc-parlak); }
+
+.hafta { display: grid; gap: var(--b-2); }
+.hafta__gunler { display: flex; gap: var(--b-3); list-style: none; margin: 0; padding: 0; }
+.hafta__gunler li { display: grid; justify-items: center; gap: var(--b-1); font-size: var(--t-xs); font-weight: 600; color: rgba(255,255,255,.85); }
+.hafta__gunler .yildiz--bos { background: rgba(255, 255, 255, .2); }
+.hafta__gunler .yildiz--firuze { background: var(--pirinc-parlak); }
+.hafta__bugun { color: #fff !important; }
+
+/* Dil kartları */
+.kurs-izgara { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: var(--b-3); }
+.kurs { align-content: start; grid-template-rows: auto 1fr auto auto; }
+
+/* Çini duvarı: durum satırı ve simgeler */
+.cini__ust > i { font-size: var(--t-sm); }
+.cini__alt span:last-child { white-space: nowrap; }
+.cini--kilitli .cini__baslik { color: var(--mangan-2); }
+.duvar-ozet { margin-bottom: var(--b-4); max-width: 420px; }
+.duvar-ozet .ilerleme { margin-top: var(--b-2); }
+
+.dil-bas { display: flex; align-items: center; gap: var(--b-3); }
+.dil-bas .kurs__simge { width: 52px; height: 52px; font-size: 1.4rem; }
+.ozet .olcu { align-content: start; }
+
+.kisayollar { margin-top: var(--b-4); }
+
+/* Günlük hedef: özet panosundaki ölçü, altında ince ilerleme */
+.ozet__hedef { min-width: 180px; }
+.ozet__hedef dd small { font-size: var(--t-sm); font-weight: 500; letter-spacing: 0; color: #A1A1A6; }
+.ozet__hedef .ilerleme { margin: var(--b-2) 0 var(--b-1); }
+
+/* Özet panosu iki sıra: üstte dört ölçü yan yana, altta hedef, sınav sayacı ve haftanın günleri */
+.ozet { display: grid; gap: var(--b-5); }
+.ozet > .olcu-sirasi { display: grid; grid-template-columns: minmax(180px, 1.5fr) repeat(3, minmax(0, 1fr)); gap: var(--b-5); }
+.ozet__alt { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--b-5) var(--b-7); padding-top: var(--b-5); border-top: 1px solid rgba(255, 255, 255, .12); }
+.ozet__alt .olcu dd { font-size: var(--t-xl); }
+@media (max-width: 640px) {
+    .ozet > .olcu-sirasi { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .ozet__mertebe { grid-column: 1 / -1; }
+}
+.ozet > .olcu-sirasi, .ozet__alt { max-width: none; width: 100%; justify-self: stretch; }
+.ozet { grid-template-columns: minmax(0, 1fr); }

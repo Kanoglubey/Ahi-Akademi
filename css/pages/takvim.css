@@ -1,0 +1,40 @@
+/* Takvim (calendar.php) — ay ızgarası. */
+
+.takvim-sar { position: relative; border: 1px solid var(--cizgi); border-radius: var(--kose-buyuk); background: var(--kirec); overflow: hidden; }
+.takvim { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.takvim caption { padding: var(--b-3) var(--b-4); text-align: left; font: 700 var(--t-lg)/1.2 var(--font-baslik); border-bottom: 1px solid var(--cizgi); }
+.takvim th { padding: var(--b-2) 0; background: var(--kirec-2); font-size: var(--t-xs); font-weight: 600; color: var(--mangan-2); border-bottom: 1px solid var(--cizgi); }
+.takvim td { height: 104px; padding: var(--b-2); vertical-align: top; border: 1px solid var(--cizgi); font-size: var(--t-xs); overflow: hidden; }
+.takvim tr > :first-child { border-left: 0; }
+.takvim tr > :last-child { border-right: 0; }
+.takvim tbody tr:last-child td { border-bottom: 0; }
+.takvim__bos { background: var(--kirec-2); }
+
+.takvim__ust { display: flex; align-items: center; justify-content: space-between; gap: var(--b-1); min-height: 1.5rem; }
+.takvim__gun { font: 600 var(--t-sm)/1 var(--font-baslik); font-variant-numeric: tabular-nums; }
+.takvim__bugun { box-shadow: inset 0 0 0 2px var(--kobalt); }
+.takvim__bugun .takvim__gun { color: var(--kobalt); font-weight: 800; }
+.takvim__ust .yildiz { width: 1.125rem; }
+
+.takvim__dersler { list-style: none; margin: var(--b-1) 0 0; padding: 0; display: grid; gap: 2px; }
+.takvim__dersler li { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--mangan-2); }
+.takvim__sayi { display: none; margin-top: var(--b-1); font-weight: 600; color: var(--firuze-koyu); text-decoration: none; }
+
+.takvim-aciklama { display: flex; flex-wrap: wrap; gap: var(--b-2) var(--b-5); margin-top: var(--b-3); font-size: var(--t-xs); color: var(--mangan-3); }
+.takvim-aciklama span { display: inline-flex; align-items: center; gap: 6px; }
+.takvim-aciklama .yildiz { width: 1rem; }
+.takvim-aciklama__bugun { width: 1rem; height: 1rem; border: 2px solid var(--kobalt); border-radius: 2px; }
+
+@media (max-width: 760px) {
+    .takvim td { height: 64px; padding: 6px 4px; }
+    .takvim caption { font-size: var(--t-md); }
+    .takvim__dersler { display: none; }
+    .takvim__sayi { display: block; }
+    .takvim__ust .yildiz { width: .875rem; }
+}
+
+/* Izgaranın altındaki gün gün ders listesi */
+.takvim-gun { align-items: flex-start; scroll-margin-top: var(--b-5); }
+.takvim-gun__tarih { flex: none; width: 7.5rem; font-weight: 600; }
+.takvim-gun__dersler { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--b-1); flex-basis: 200px; }
+.takvim-gun:target { box-shadow: inset 3px 0 0 var(--firuze); padding-left: var(--b-3); }

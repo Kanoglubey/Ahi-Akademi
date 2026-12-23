@@ -1,0 +1,42 @@
+/* Not çizelgesi (öğrenci × ders) ve öğrenci ayrıntısı. Renk ve boşluklar ahi.css değişkenlerinden. */
+
+.karne th, .karne td { text-align: center; }
+.karne th:first-child, .karne td:first-child { text-align: left; min-width: 180px; }
+.karne__ders { display: block; max-width: 8.5rem; margin-inline: auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-decoration: none; cursor: help; }
+.karne__sira { display: block; font-weight: 400; color: var(--mangan-3); }
+.karne__ogrenci { display: inline-flex; align-items: center; gap: var(--b-2); min-height: 44px; font-weight: 600; text-decoration: none; color: var(--mangan); }
+.karne__ogrenci:hover { color: var(--kobalt); text-decoration: underline; }
+.karne__ort { font-weight: 700; }
+.karne__hucre { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.karne__son { font-size: var(--t-xs); color: var(--mangan-3); }
+
+/* Puan: durum hem biçimle (dolu / çerçeveli) hem simgeyle ayrılır, yalnız renkle değil */
+.not {
+    display: inline-flex; align-items: center; gap: 5px; min-width: 3.4rem; justify-content: center;
+    padding: 2px 8px; border-radius: 99px; border: 1px solid transparent;
+    font-weight: 700; font-variant-numeric: tabular-nums; font-size: var(--t-sm); white-space: nowrap;
+}
+.not i { font-size: .7em; }
+.not--gecti { background: var(--firuze-acik); color: var(--firuze-koyu); }
+.not--kaldi { background: var(--kirec); border-color: #E3B6AD; color: #8E2A1A; }
+.not--basladi { background: var(--pirinc-acik); color: #7A5510; font-weight: 600; font-size: var(--t-xs); }
+.not--yok { color: var(--mangan-3); font-weight: 400; min-width: 0; }
+
+.karne-aciklama { display: flex; flex-wrap: wrap; align-items: center; gap: var(--b-2) var(--b-4); margin: 0 0 var(--b-4); padding: 0; list-style: none; font-size: var(--t-sm); color: var(--mangan-2); }
+.karne-aciklama li { display: inline-flex; align-items: center; gap: var(--b-2); }
+
+/* Öğrenci ayrıntısı */
+.ogrenci-bas { display: flex; align-items: center; gap: var(--b-4); }
+.grafik { position: relative; height: 280px; }
+.grafik--kisa { height: 220px; }
+
+/* Satır başlığı (öğrenci adı) gövdede normal hücre gibi görünür */
+/* ahi.css satır başlığının zeminini kaldırıyor; yapışık sütunda zemin şart, yoksa kayan hücreler altından görünür */
+.karne tbody th[scope="row"] { background: var(--kirec); font-weight: 400; white-space: nowrap; }
+.karne tbody tr:hover th[scope="row"] { background: #FAFBFB; }
+
+/* Yapışık sütunun çizgileri kaydırırken yerinde kalsın */
+.karne { border-collapse: separate; border-spacing: 0; }
+.karne tbody tr:last-child th { border-bottom: 0; }
+.not + .soluk { vertical-align: middle; }
+@media (max-width: 600px) { .karne th:first-child, .karne td:first-child { min-width: 0; } }

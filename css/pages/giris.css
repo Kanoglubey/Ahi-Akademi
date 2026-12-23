@@ -1,0 +1,4 @@
+/* Giriş sayfaları: tek sütuna düşünce (tablet dikey, telefon) duvar yalnızca içeriği kadar yer tutar */
+@media (max-width: 820px) {
+    .kapi { grid-template-rows: auto 1fr; }
+}

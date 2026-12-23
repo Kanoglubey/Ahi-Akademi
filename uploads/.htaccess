@@ -1,0 +1,9 @@
+# Yükleme klasöründe hiçbir betik çalıştırılmaz ve klasör listelenmez.
+Options -Indexes -ExecCGI
+<FilesMatch "(?i)\.(php\d?|phtml|phar|pht|cgi|pl|py|sh|asp|aspx|jsp)$">
+    SetHandler none
+    ForceType text/plain
+</FilesMatch>
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+</IfModule>

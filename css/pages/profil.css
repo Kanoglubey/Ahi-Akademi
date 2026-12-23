@@ -1,0 +1,40 @@
+/* Profil sayfaları (profile.php, public_profile.php) — ahi.css'te olmayan parçalar. */
+
+/* Başlık: fotoğraf, ad ve mertebe, yanında eylem */
+.profil-bas { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--b-4) var(--b-5); margin-bottom: var(--b-5); }
+.profil-bas__govde { flex: 1 1 260px; min-width: 0; display: grid; gap: var(--b-2); }
+.profil-bas__govde h1 { overflow-wrap: anywhere; }
+.profil-bas__govde p { color: var(--mangan-2); max-width: 62ch; }
+
+/* Bir sonraki mertebeye ilerleme (koyu pano içinde) */
+.mertebe-yol { margin-top: var(--b-5); display: grid; gap: var(--b-2); }
+.pano--koyu .ilerleme { background: rgba(255, 255, 255, .18); }
+.pano--koyu .ilerleme > span { background: var(--pirinc-parlak); }
+
+/* Dil satırı: simge + ad + ilerleme */
+.profil-dil { flex: none; width: 40px; height: 40px; display: grid; place-items: center; border-radius: var(--kose); background: var(--kirec-2); border: 1px solid var(--cizgi); font-size: 1.25rem; color: var(--mangan-2); }
+.profil-ilerleme { margin: 6px 0 4px; }
+
+/* Sınav geçmişi: dil başına açılır bölüm */
+.acilir { border: 1px solid var(--cizgi); border-radius: var(--kose-buyuk); background: var(--kirec); }
+.acilir + .acilir { margin-top: var(--b-3); }
+.acilir > summary { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--b-2) var(--b-4); min-height: 52px; padding: var(--b-3) var(--b-4); cursor: pointer; font-weight: 600; list-style: none; border-radius: var(--kose-buyuk); }
+.acilir > summary::-webkit-details-marker { display: none; }
+.acilir > summary::after { content: "\f078"; font: var(--fa-font-solid); font-size: var(--t-xs); color: var(--mangan-3); }
+.acilir[open] > summary::after { content: "\f077"; }
+.acilir > summary span { font-weight: 400; font-size: var(--t-sm); color: var(--mangan-3); margin-left: auto; }
+.acilir .tablo-sar { border: 0; border-top: 1px solid var(--cizgi); border-radius: 0 0 var(--kose-buyuk) var(--kose-buyuk); }
+
+/* Düzenleme penceresinde ara başlık */
+.profil-ara { font-size: var(--t-md); margin-top: var(--b-5); padding-top: var(--b-4); border-top: 1px solid var(--cizgi); }
+.profil-ara__ipucu { display: block; margin: var(--b-1) 0 var(--b-4); }
+
+/* Dokunma hedefi: geri bağlantısı ve süzgeç hapları en az 44px */
+.geri { min-height: 44px; margin-bottom: var(--b-1); }
+.hap { min-height: 44px; }
+
+/* Günlük hedef formu */
+.hedef-form { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--b-3) var(--b-4); max-width: 640px; }
+.hedef-form .alan { flex: 1 1 260px; margin: 0; }
+.hedef-form .dugme { margin-top: 30px; }
+@media (max-width: 520px) { .hedef-form .dugme { margin-top: 0; width: 100%; } }

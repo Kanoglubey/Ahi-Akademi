@@ -1,0 +1,30 @@
+/* Ders okuma sayfası (lesson.php): makale + notlar */
+.okuma { grid-template-areas: "bas yan" "metin yan" "son yan"; gap: var(--b-5) var(--b-7); }
+.okuma__bas { grid-area: bas; }
+.okuma__bas p { margin-top: var(--b-2); }
+.okuma__yan { grid-area: yan; min-width: 0; }
+.okuma__metin { grid-area: metin; min-width: 0; }
+.okuma__son { grid-area: son; max-width: 70ch; padding-top: var(--b-5); border-top: 1px solid var(--cizgi); display: grid; gap: var(--b-4); }
+.okuma__son .dugme { white-space: normal; text-align: left; line-height: 1.25; padding-block: var(--b-2); }
+
+.notlar { background: var(--kirec); border: 1px solid var(--cizgi); border-radius: var(--kose-buyuk); }
+.notlar summary {
+    display: flex; align-items: center; justify-content: space-between; gap: var(--b-3);
+    min-height: 48px; padding: 0 var(--b-4); cursor: pointer; list-style: none;
+    font: 700 var(--t-md)/1 var(--font-baslik);
+}
+.notlar summary::-webkit-details-marker { display: none; }
+.notlar summary > span:first-child { display: inline-flex; align-items: center; gap: var(--b-2); }
+.notlar summary > span:first-child::after { content: "Aç"; font: 600 var(--t-xs)/1 var(--font-govde); color: var(--kobalt); margin-left: var(--b-2); }
+.notlar[open] summary > span:first-child::after { content: "Kapat"; }
+.notlar__govde { padding: 0 var(--b-4) var(--b-4); display: grid; gap: var(--b-2); }
+.notlar .metin { min-height: 200px; }
+
+@media (min-width: 981px) {
+    .notlar summary { cursor: default; }
+    .notlar summary > span:first-child::after, .notlar[open] summary > span:first-child::after { content: none; }
+    .notlar .metin { min-height: 320px; }
+}
+@media (max-width: 980px) {
+    .okuma { grid-template-areas: "bas" "yan" "metin" "son"; }
+}
