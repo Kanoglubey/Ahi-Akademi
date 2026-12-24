@@ -59,3 +59,23 @@
     .deneme-bar .odak-bar__baslik { display: none; }
     .deneme__yan { top: 96px; }
 }
+
+/* Telefon: geçmiş denemeler tablosu karta döner; net ve "Sonucu gör" yana kaydırmadan görünür */
+@media (max-width: 620px) {
+    .gecmis-tablo, .gecmis-tablo tbody { display: block; }
+    .gecmis-tablo thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .gecmis-tablo tr { display: grid; grid-template-columns: repeat(3, auto) minmax(0, 1fr); align-items: baseline; gap: 6px var(--b-4); padding: var(--b-4); border-bottom: 1px solid var(--cizgi); }
+    .gecmis-tablo tbody tr:last-child { border-bottom: 0; }
+    .gecmis-tablo td { display: block; padding: 0; border: 0; text-align: left; }
+    .gecmis-tablo td:nth-child(1) { grid-column: 1 / 4; grid-row: 1; font-weight: 600; }
+    .gecmis-tablo td:nth-child(2) { grid-column: 4; grid-row: 1; justify-self: end; color: var(--mangan-3); }
+    .gecmis-tablo td:nth-child(3)::after { content: " doğru"; }
+    .gecmis-tablo td:nth-child(4)::after { content: " yanlış"; }
+    .gecmis-tablo td:nth-child(5)::after { content: " boş"; }
+    .gecmis-tablo td:nth-child(n+3):nth-child(-n+5) { grid-row: 2; color: var(--mangan-2); }
+    .gecmis-tablo td:nth-child(6) { grid-column: 4; grid-row: 2; justify-self: end; font-size: var(--t-md); }
+    .gecmis-tablo td:nth-child(6)::before { content: "Net "; color: var(--mangan-3); font-size: var(--t-sm); }
+    .gecmis-tablo td:nth-child(7) { grid-column: 1 / -1; }
+    .gecmis-tablo .tablo__eylem { justify-content: stretch; }
+    .gecmis-tablo .tablo__eylem .dugme { flex: 1; justify-content: center; }
+}

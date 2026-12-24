@@ -1079,3 +1079,18 @@ body.ks::after { z-index: 19; }
     .altcubuk__bag > span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
 }
 @media (max-width: 420px) { .altcubuk__bag { font-size: .6875rem; } }
+
+/* Dosya seçme düğmesi: tarayıcının gri düğmesi yerine sitenin küçük düğmesi */
+input[type="file"]::file-selector-button {
+    margin-right: var(--b-3); padding: 6px 14px; border: 0; border-radius: 980px;
+    background: var(--ortu-2); color: var(--mangan); font: 500 var(--t-sm)/1.4 var(--font-govde); cursor: pointer;
+}
+
+/* Telefon: konu tablosu yana kaymaz. Konu adı zaten düzenlemeye gider, "Düzenle" düğmesi gizlenir; "Sil" görünür kalır */
+@media (max-width: 560px) {
+    .konu-tablo th, .konu-tablo td { padding-inline: var(--b-2); }
+    .konu-tablo th:first-child, .konu-tablo td:first-child { padding-left: var(--b-3); width: 1%; }
+    .konu-tablo th:last-child, .konu-tablo td:last-child { padding-right: var(--b-3); width: 1%; }
+    .konu-tablo .tablo__eylem > a.dugme { display: none; }
+    .konu-tablo .ders-ad { min-width: 0; overflow-wrap: anywhere; }
+}

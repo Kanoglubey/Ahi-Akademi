@@ -138,7 +138,7 @@ $extra_css = ['css/pages/editor.css'];
                 <button class="dugme" type="button" data-pencere-ac="pencere-ders" data-dil="<?= (int) $lang['id'] ?>">Yeni konu</button>
             </div>
             <?php else: ?>
-            <div class="tablo-sar"><table class="tablo">
+            <div class="tablo-sar"><table class="tablo konu-tablo">
                 <thead><tr><th class="sag">Sıra</th><th>Konu</th><th>Sorular</th><th><span class="gorunmez">İşlemler</span></th></tr></thead>
                 <tbody>
                     <?php foreach ($g['chapters'] as $ch): $qn = (int) ($question_counts[$ch['id']] ?? 0); ?>

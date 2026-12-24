@@ -169,7 +169,7 @@ $extra_css = ['css/pages/deneme.css'];
             <?php if (!$history): ?>
                 <div class="bos"><h3>Henüz deneme bitirmedin</h3><p>Bitirdiğin denemeler, netleriyle birlikte burada listelenir.</p></div>
             <?php else: ?>
-                <div class="tablo-sar"><table class="tablo">
+                <div class="tablo-sar"><table class="tablo gecmis-tablo">
                     <thead><tr><th>Tarih</th><th>Tür</th><th class="sag">Doğru</th><th class="sag">Yanlış</th><th class="sag">Boş</th><th class="sag">Net</th><th></th></tr></thead>
                     <tbody>
                         <?php foreach ($history as $h): ?>

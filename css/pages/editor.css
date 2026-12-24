@@ -97,3 +97,4 @@
 .soru-onizleme__cozum { padding: var(--b-3) var(--b-4); border: 1px dashed var(--cizgi-koyu); border-radius: var(--kose); background: var(--kirec-2); color: var(--mangan-2); font-size: var(--t-sm); }
 .soru-onizleme__cozum strong { display: block; margin-bottom: 4px; font-size: var(--t-xs); color: var(--mangan-3); }
 .soru-onizleme__cozum p { margin: 0; white-space: pre-line; overflow-wrap: anywhere; }
+@media (max-width: 560px) { .konu-tablo .ders-ad { min-width: 0; } }

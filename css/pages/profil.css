@@ -38,3 +38,11 @@
 .hedef-form .alan { flex: 1 1 260px; margin: 0; }
 .hedef-form .dugme { margin-top: 30px; }
 @media (max-width: 520px) { .hedef-form .dugme { margin-top: 0; width: 100%; } }
+
+/* Telefon: konu testi geçmişi yana kaymasın; deneme sayısı sütunu gizlenir, boşluklar daralır */
+@media (max-width: 480px) {
+    .acilir .tablo th, .acilir .tablo td { padding-inline: var(--b-2); }
+    .acilir .tablo th:first-child, .acilir .tablo td:first-child { padding-left: var(--b-4); }
+    .acilir .tablo th:last-child, .acilir .tablo td:last-child { padding-right: var(--b-4); }
+    .acilir .tablo th:nth-child(4), .acilir .tablo td:nth-child(4) { display: none; }
+}
