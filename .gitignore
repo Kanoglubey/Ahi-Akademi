@@ -22,3 +22,6 @@ uploads/assignments/*
 !uploads/media/
 uploads/media/*
 !uploads/media/.gitkeep
+
+# Composer bağımlılıkları (composer install ile kurulur)
+vendor/

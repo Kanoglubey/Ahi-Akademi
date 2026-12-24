@@ -155,13 +155,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             . "Görevin: Her soru için doğru cevabın neden doğru olduğunu bir iki cümleyle açıkla. Ardından adayın bu konuda hangi alt başlıkları "
             . "tekrar etmesi gerektiğini ve nasıl çalışması gerektiğini en çok üç maddelik somut bir öneri listesiyle yaz. "
             . "Kısa ve sade yaz, Türkçe yaz, ikinci tekil kişiyle hitap et, övgü ve giriş cümlesi kullanma. Markdown biçiminde yaz.";
-        $ai_message = (string) askGemini($prompt);
-        // askGemini hata durumunda da metin döndürür; ham hata öğrenciye gösterilmez
-        if ($ai_message === '' || preg_match('/^(API Hatası|Bağlantı Hatası|AI yanıt veremedi|Yapay zeka analizi şu an kullanılamıyor|Yapay zeka analizine şu an ulaşılamıyor)/u', $ai_message)) {
-            error_log('Yapay zeka değerlendirmesi alınamadı: ' . $ai_message);
-            $ai_message = '';
-            $ai_failed = true;
-        }
+        // Hata durumunda boş metin döner; ayrıntı sunucu günlüğüne yazılır
+        $ai_message = askAi($prompt);
+        $ai_failed = ($ai_message === "");
     }
 
     $_SESSION['quiz_result'] = [

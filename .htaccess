@@ -7,6 +7,9 @@ Options -Indexes
 # Noktayla başlayan klasörler (.git, .claude gibi) ve içindekiler hiç yokmuş gibi davranır.
 RedirectMatch 404 "(^|/)\.(?!well-known/)"
 
+# Composer klasörü ve dosyaları web'den açılamaz.
+RedirectMatch 404 "(^|/)(vendor/|composer\.(json|lock)$)"
+
 # Tek seferlik kurulum ve göç betikleri: tarayıcıdan çalıştırılamaz (veritabanını değiştirirler).
 <FilesMatch "(?i)^((setup|migrate|update|retro)_[a-z_]+|add_badges|fix_slugs)\.php$">
     Require all denied

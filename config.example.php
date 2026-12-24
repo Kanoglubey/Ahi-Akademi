@@ -12,7 +12,11 @@ return [
     // true: PHP hataları ekrana yazılır. Canlı ortamda false olmalı.
     'debug'   => false,
 
-    'gemini_api_key' => '',
+    // Yapay zekâ yorumu. Claude anahtarı doluysa o kullanılır (vendor/ için: composer install), yoksa Gemini.
+    // İkisi de boşsa yorum bölümü görünmez, site çalışmaya devam eder.
+    'anthropic_api_key' => '',
+    'anthropic_model'   => 'claude-opus-5-6',
+    'gemini_api_key'    => '',
 
     'smtp_host' => 'smtp.gmail.com',
     'smtp_port' => 587,
