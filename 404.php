@@ -2,7 +2,6 @@
 // Bulunamayan adresler için sayfa (.htaccess içindeki ErrorDocument buraya yönlendirir).
 require __DIR__ . '/db.php';
 require __DIR__ . '/functions.php';
-session_start();
 http_response_code(404);
 $page_title = 'Sayfa bulunamadı';
 $extra_css = ['css/pages/belge.css'];

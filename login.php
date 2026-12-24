@@ -1,13 +1,15 @@
 <?php
 require 'db.php';
 require 'functions.php';
-session_start();
 $error = "";
 $success = "";
 
 // Zaten giriş yapmış kullanıcı formu görmez
 if (isset($_SESSION['user_id']) && $_SERVER['REQUEST_METHOD'] !== 'POST') {
-    header("Location: landing.php");
+    $stmt = $pdo->prepare("SELECT role FROM users WHERE id = ?");
+    $stmt->execute([(int) $_SESSION['user_id']]);
+    $role = $stmt->fetchColumn();
+    header("Location: " . ($role === 'admin' ? 'admin/admin.php' : ($role === 'teacher' ? 'teacher/index.php' : 'landing.php')));
     exit;
 }
 
@@ -19,16 +21,19 @@ if (isset($_GET['reset']) && $_GET['reset'] === 'success') {
 
 $username = '';
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    csrf_verify();
     $username = trim((string) ($_POST['username'] ?? ''));
     $password = (string) ($_POST['password'] ?? '');
 
-    if ($username === '' || $password === '') {
+    if (!csrf_check()) {
+        // Sayfa uzun süre açık kalıp oturum yenilendiyse çıplak hata yerine form yeniden gösterilir
+        http_response_code(403);
+        $error = "Sayfa uzun süre açık kaldığı için oturum yenilendi. Lütfen tekrar dene.";
+    } elseif ($username === '' || $password === '') {
         $error = "Kullanıcı adı ve şifre gerekli.";
     } elseif (loginIsLocked($pdo, $username)) {
         $error = "Çok fazla hatalı deneme yapıldı. " . LOGIN_LOCK_MINUTES . " dakika sonra tekrar dene.";
     } else {
-        $stmt = $pdo->prepare("SELECT id, password, role FROM users WHERE username = ?");
+        $stmt = $pdo->prepare("SELECT id, password, role, session_version FROM users WHERE username = ?");
         $stmt->execute([$username]);
         $user = $stmt->fetch();
 
@@ -37,7 +42,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
             // Oturum sabitlemeye karşı kimlik yenilenir
             session_regenerate_id(true);
-            $_SESSION = ['user_id' => (int) $user['id']];
+            $_SESSION = ['user_id' => (int) $user['id'], 'sv' => (int) $user['session_version']];
 
             $pdo->prepare("UPDATE users SET last_login = NOW() WHERE id = ?")->execute([$user['id']]);
             logLoginAndCheckStreak($pdo, $user['id']);
@@ -64,6 +69,7 @@ $extra_css = ['css/pages/giris.css'];
 <html lang="tr">
 <head><?php include __DIR__ . '/partials/head.php'; ?></head>
 <body>
+<button class="tema-dugme tema-dugme--sabit" type="button" data-tema-dugme aria-label="Koyu görünüme geç"><i class="fa-solid fa-moon tema-ikon--acik" aria-hidden="true"></i><i class="fa-solid fa-sun tema-ikon--koyu" aria-hidden="true"></i></button>
 <div class="kapi">
     <section class="kapi__duvar">
         <a class="marka" href="welcome.php"><span class="yildiz" aria-hidden="true"></span>Ahi Akademi</a>

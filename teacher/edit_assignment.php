@@ -2,7 +2,6 @@
 require '../db.php';
 require '../functions.php';
 require '../assignment_access.php';
-session_start();
 
 $user = requireRole($pdo, ['teacher']);
 
@@ -31,7 +30,7 @@ $form = [
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     csrf_verify();
-    [$data, $errors] = validateAssignmentInput($pdo, $user, $_POST);
+    [$data, $errors] = validateAssignmentInput($pdo, $user, $_POST, $assignment);
     $form = $data;
 
     $attachment_path = $assignment['attachment_path'];

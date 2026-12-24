@@ -1,7 +1,6 @@
 <?php
 require 'db.php';
 require 'functions.php';
-session_start();
 $msg = "";
 $msg_type = "";
 
@@ -32,8 +31,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !$invalid_link) {
         $msg_type = "error";
     } else {
         $email = $resetInfo['email'];
-        $pdo->prepare("UPDATE users SET password = ? WHERE email = ?")
+        $pdo->prepare("UPDATE users SET password = ?, session_version = session_version + 1 WHERE email = ?")
             ->execute([password_hash($pass, PASSWORD_DEFAULT), $email]);
+        $pdo->prepare("DELETE la FROM login_attempts la JOIN users u ON u.username = la.username WHERE u.email = ?")->execute([$email]);
         $pdo->prepare("DELETE FROM password_resets WHERE email = ?")->execute([$email]);
         header("Location: login.php?reset=success");
         exit;
@@ -48,6 +48,7 @@ $extra_css = ['css/pages/giris.css'];
 <head><?php include __DIR__ . '/partials/head.php'; ?>
 <meta name="referrer" content="no-referrer"></head>
 <body>
+<button class="tema-dugme tema-dugme--sabit" type="button" data-tema-dugme aria-label="Koyu görünüme geç"><i class="fa-solid fa-moon tema-ikon--acik" aria-hidden="true"></i><i class="fa-solid fa-sun tema-ikon--koyu" aria-hidden="true"></i></button>
 <div class="kapi">
     <section class="kapi__duvar">
         <a class="marka" href="welcome.php"><span class="yildiz" aria-hidden="true"></span>Ahi Akademi</a>

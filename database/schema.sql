@@ -1,5 +1,5 @@
 -- Ahi Akademi (KPSS hazırlık): temiz kurulum şeması (yapı + başlangıç verisi).
--- 001-026 numaralı göçler bu dosyaya dahildir. Kullanıcı ve ilerleme verisi içermez.
+-- 001-027 numaralı göçler bu dosyaya dahildir. Kullanıcı ve ilerleme verisi içermez.
 -- İçerik: 6 ders, 77 konu anlatımı, 770 çözümlü soru, rozetler ve site ayarları.
 -- Kurulum: boş bir veritabanı oluşturup bu dosyayı içe aktarın.
 
@@ -103,7 +103,7 @@ DROP TABLE IF EXISTS `chapters`;
 CREATE TABLE `chapters` (
   `id` int NOT NULL AUTO_INCREMENT,
   `title` varchar(100) COLLATE utf8mb4_general_ci NOT NULL,
-  `content` text COLLATE utf8mb4_general_ci,
+  `content` mediumtext COLLATE utf8mb4_general_ci,
   `list_order` int DEFAULT '0',
   `language_id` int NOT NULL DEFAULT '1',
   `xp_reward` int DEFAULT '10',
@@ -328,6 +328,19 @@ CREATE TABLE `showcase_images` (
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
+DROP TABLE IF EXISTS `rate_limits`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `rate_limits` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `bucket` varchar(30) COLLATE utf8mb4_general_ci NOT NULL,
+  `subject` varchar(190) COLLATE utf8mb4_general_ci NOT NULL,
+  `created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  KEY `idx_bucket_subject_time` (`bucket`,`subject`,`created_at`),
+  KEY `idx_time` (`created_at`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
 DROP TABLE IF EXISTS `site_settings`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!50503 SET character_set_client = utf8mb4 */;
@@ -404,6 +417,7 @@ CREATE TABLE `users` (
   `last_login` datetime DEFAULT NULL,
   `score` int DEFAULT '0',
   `daily_goal` int NOT NULL DEFAULT '20',
+  `session_version` int NOT NULL DEFAULT '0',
   PRIMARY KEY (`id`),
   UNIQUE KEY `username` (`username`),
   UNIQUE KEY `email` (`email`)
@@ -1317,9 +1331,9 @@ UNLOCK TABLES;
 
 LOCK TABLES `badges` WRITE;
 /*!40000 ALTER TABLE `badges` DISABLE KEYS */;
-INSERT INTO `badges` (`id`, `slug`, `name`, `description`, `icon`, `color`, `xp_reward`) VALUES (1,'ilk_quiz','İlk Adım','İlk konu testini tamamladın!','fa-rocket','#2ecc71',10);
-INSERT INTO `badges` (`id`, `slug`, `name`, `description`, `icon`, `color`, `xp_reward`) VALUES (2,'bes_ders','5 Konu','5 farklı konu tamamladın!','fa-book','#9b59b6',25);
-INSERT INTO `badges` (`id`, `slug`, `name`, `description`, `icon`, `color`, `xp_reward`) VALUES (3,'on_ders','10 Konu','10 farklı konu tamamladın!','fa-book-open','#9b59b6',50);
+INSERT INTO `badges` (`id`, `slug`, `name`, `description`, `icon`, `color`, `xp_reward`) VALUES (1,'ilk_quiz','İlk Adım','İlk konu testini geçtin!','fa-rocket','#2ecc71',10);
+INSERT INTO `badges` (`id`, `slug`, `name`, `description`, `icon`, `color`, `xp_reward`) VALUES (2,'bes_ders','5 Konu','5 farklı konunun testini geçtin!','fa-book','#9b59b6',25);
+INSERT INTO `badges` (`id`, `slug`, `name`, `description`, `icon`, `color`, `xp_reward`) VALUES (3,'on_ders','10 Konu','10 farklı konunun testini geçtin!','fa-book-open','#9b59b6',50);
 INSERT INTO `badges` (`id`, `slug`, `name`, `description`, `icon`, `color`, `xp_reward`) VALUES (4,'yuz_xp','Kalfa','100 XP topladın!','fa-star','#2ecc71',10);
 INSERT INTO `badges` (`id`, `slug`, `name`, `description`, `icon`, `color`, `xp_reward`) VALUES (5,'besyuz_xp','Usta','500 XP topladın!','fa-crown','#f1c40f',25);
 INSERT INTO `badges` (`id`, `slug`, `name`, `description`, `icon`, `color`, `xp_reward`) VALUES (6,'tam_puan','Mükemmeliyetçi','Bir konu testinde 100 aldın!','fa-check-circle','#e74c3c',15);

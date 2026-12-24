@@ -2,7 +2,6 @@
 require '../db.php';
 require '../functions.php';
 require '../panel/_helpers.php';
-session_start();
 
 // Site ayarları: yalnız yönetici
 $user = requireRole($pdo, ['admin']);

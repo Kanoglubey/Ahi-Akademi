@@ -2,7 +2,6 @@
 // DOCX dosyasındaki paragraf, başlık ve listeleri HTML'e çevirir (konu editörü kullanır).
 require 'db.php';
 require 'functions.php';
-session_start();
 
 header('Content-Type: application/json; charset=utf-8');
 
@@ -91,6 +90,9 @@ function docxXmlToHtml(string $xml): string
                 $html .= flushList($listBuffer);
                 $listBuffer = [];
             }
+            if ($node->localName === 'tbl') {
+                $html .= tableToHtml($node, $ns);
+            }
             continue;
         }
 
@@ -112,7 +114,8 @@ function docxXmlToHtml(string $xml): string
 
         $headingStyles = ['Heading1','Heading2','Heading3','1','2','3',
                           'Başlık1','Başlık2','Başlık3','Ba_lk1','Ba_lk2','Ba_lk3'];
-        if (in_array($style, $headingStyles, true)) {
+        // Türkçe Word stil kimliğini "Balk1" diye yazar (ş ve ı düşer)
+        if (in_array($style, $headingStyles, true) || preg_match('/^(heading|ba.?l.?k)\s*[1-3]$/iu', $style)) {
             $html .= "<h3>$text</h3>\n";
         } else {
             $html .= "<p>$text</p>\n";
@@ -132,6 +135,32 @@ function flushList(array $items): string
     foreach ($items as $li) $out .= "  <li>$li</li>\n";
     $out .= "</ul>\n";
     return $out;
+}
+
+// Word tablosu: ilk satır başlık sayılır, hücredeki paragraflar satır sonuyla birleşir.
+function tableToHtml(DOMNode $tbl, string $ns): string
+{
+    $rows = '';
+    $first = true;
+    foreach ($tbl->childNodes as $tr) {
+        if ($tr->localName !== 'tr') continue;
+        $cells = '';
+        foreach ($tr->childNodes as $tc) {
+            if ($tc->localName !== 'tc') continue;
+            $parts = [];
+            foreach ($tc->childNodes as $p) {
+                if ($p->localName !== 'p') continue;
+                $t = getParagraphText($p, $ns);
+                if ($t !== '') $parts[] = $t;
+            }
+            $tag = $first ? 'th' : 'td';
+            $cells .= "<$tag>" . implode('<br>', $parts) . "</$tag>";
+        }
+        if ($cells === '') continue;
+        $rows .= $first ? "<thead><tr>$cells</tr></thead>\n<tbody>\n" : "<tr>$cells</tr>\n";
+        $first = false;
+    }
+    return $rows === '' ? '' : "<table>\n$rows</tbody>\n</table>\n";
 }
 
 function getParagraphStyle(DOMNode $p, string $ns): string

@@ -4,7 +4,6 @@
 require 'db.php';
 require 'functions.php';
 require 'assignment_access.php';
-session_start();
 
 if (!isset($_SESSION['user_id'])) {
     header('Location: ' . app_path('login.php'));

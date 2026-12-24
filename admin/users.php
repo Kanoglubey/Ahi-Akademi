@@ -2,7 +2,6 @@
 require '../db.php';
 require '../functions.php';
 require '../panel/_helpers.php';
-session_start();
 
 // Sadece Admin
 $user = requireRole($pdo, ['admin']);
@@ -73,6 +72,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if ((int) $target['id'] === $me) {
             panel_redirect('users.php', 'error', 'Kendi rolünü değiştiremezsin.');
         }
+        if ((int) $target['id'] === 1 && $new_role !== 'admin') {
+            panel_redirect('users.php', 'error', 'Kurucu hesabın yöneticiliği kaldırılamaz.');
+        }
         if ($target['role'] === 'admin' && $new_role !== 'admin' && $admin_count() <= 1) {
             panel_redirect('users.php', 'error', 'Son yöneticinin yetkisi kaldırılamaz. Önce başka birini yönetici yap.');
         }
@@ -80,6 +82,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         // Ogretmenlikten cikan kullanicinin ders atamalari da kalkar
         if ($target['role'] === 'teacher' && $new_role !== 'teacher') {
             $pdo->prepare("DELETE FROM teacher_courses WHERE teacher_id = ?")->execute([$target['id']]);
+            // Artık kimsenin yönetemeyeceği ödevler teslime kapanır
+            $pdo->prepare("UPDATE assignments SET status = 'closed' WHERE teacher_id = ? AND status <> 'closed'")->execute([$target['id']]);
         }
         panel_redirect('users.php', 'success', $target['username'] . ' kullanıcısının rolü güncellendi.');
     }
@@ -93,23 +97,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if ((int) $target['id'] === $me) {
             panel_redirect('users.php', 'error', 'Kendi hesabını silemezsin.');
         }
+        if ((int) $target['id'] === 1) {
+            panel_redirect('users.php', 'error', 'Kurucu hesap buradan silinemez.');
+        }
         if ($target['role'] === 'admin' && $admin_count() <= 1) {
             panel_redirect('users.php', 'error', 'Son yönetici hesabı silinemez. Önce başka birini yönetici yap.');
         }
 
         // Bagli satirlar FK ile silinir; diskteki dosyalar once kaldirilir
-        $files = $pdo->prepare("
-            SELECT attachment_path AS f FROM assignments WHERE teacher_id = :id AND attachment_path IS NOT NULL
-            UNION ALL
-            SELECT s.file_path FROM assignment_submissions s JOIN assignments a ON s.assignment_id = a.id
-                WHERE (s.student_id = :id2 OR a.teacher_id = :id3) AND s.file_path IS NOT NULL");
-        $files->execute(['id' => $target['id'], 'id2' => $target['id'], 'id3' => $target['id']]);
-        foreach ($files->fetchAll(PDO::FETCH_COLUMN) as $f) {
-            delete_upload($f);
-        }
-        if (!empty($target['avatar']) && basename($target['avatar']) !== 'default.png') {
-            delete_upload($target['avatar']);
-        }
+        deleteUserUploads($pdo, $target);
 
         $pdo->prepare("DELETE FROM users WHERE id = ?")->execute([$target['id']]);
         panel_redirect('users.php', 'success', $target['username'] . ' silindi.');

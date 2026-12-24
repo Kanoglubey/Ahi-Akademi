@@ -1,7 +1,6 @@
 <?php
 require 'db.php';
 require 'functions.php';
-session_start();
 if (!isset($_SESSION['user_id'])) {
     header("Location: welcome.php");
     exit;
@@ -148,7 +147,7 @@ $extra_css = ['css/pages/ogren.css'];
                 <h2><?= e($lang_name) ?> dersi hakkında</h2>
                 <div class="yazi">
                     <?php // Yönetici tarafından yazılan tanıtım metni (HTML içerebilir, bilerek ham basılır) ?>
-                    <?= $current_lang['long_description'] ?>
+                    <?= sanitizeContentHtml($current_lang['long_description']) ?>
                 </div>
             </section>
         <?php endif; ?>

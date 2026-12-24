@@ -78,7 +78,7 @@ if (($_GET['export'] ?? '') === 'csv') {
         $header[] = panel_csv_cell($ch['title'] . ' (Son)');
     }
     $header[] = 'Ortalama (İlk)';
-    fputcsv($output, $header, ',', '"', '');
+    fputcsv($output, $header, ';', '"', '');
 
     foreach ($students as $stu) {
         $row = [panel_csv_cell($stu['username'])];
@@ -92,7 +92,7 @@ if (($_GET['export'] ?? '') === 'csv') {
             }
         }
         $row[] = $first_scores ? round(array_sum($first_scores) / count($first_scores), 1) : '';
-        fputcsv($output, $row, ',', '"', '');
+        fputcsv($output, $row, ';', '"', '');
     }
     fclose($output);
     exit;

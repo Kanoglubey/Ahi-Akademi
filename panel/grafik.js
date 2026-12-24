@@ -3,13 +3,23 @@
     'use strict';
     if (!window.Chart) return;
 
-    var palette = { kobalt: '#0071E3', firuze: '#248A3D', pirinc: '#FF9F0A' };
-    var grid = '#D5DBDD';
-    var text = '#4A4458';
-    var fontFamily = '"Instrument Sans", system-ui, sans-serif';
+    // Renkler tasarım değişkenlerinden okunur; görünüm (açık/koyu) değişince yeniden uygulanır
+    function renk(ad, yedek) {
+        var v = getComputedStyle(document.documentElement).getPropertyValue(ad).trim();
+        return v || yedek;
+    }
+    function paletOku() {
+        return {
+            kobalt: renk('--kobalt', '#0071E3'), firuze: renk('--firuze', '#248A3D'), pirinc: renk('--pirinc-parlak', '#FF9F0A'),
+            izgara: renk('--cizgi', '#E5E5EA'), yazi: renk('--mangan-3', '#6E6E73')
+        };
+    }
+    var palette = paletOku();
+    var grid = palette.izgara;
+    var grafikler = [];
 
-    Chart.defaults.font.family = fontFamily;
-    Chart.defaults.color = text;
+    Chart.defaults.font.family = '-apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif';
+    Chart.defaults.color = palette.yazi;
 
     document.querySelectorAll('canvas[data-grafik]').forEach(function (canvas) {
         var cfg;
@@ -27,7 +37,7 @@
         if (cfg.ust) valueAxis.max = cfg.ust;
         var labelAxis = { grid: { display: false }, border: { color: grid }, ticks: { maxRotation: 0, autoSkip: !horizontal } };
 
-        new Chart(canvas, {
+        var grafik = new Chart(canvas, {
             type: line ? 'line' : 'bar',
             data: {
                 labels: cfg.etiketler,
@@ -59,6 +69,23 @@
                 },
                 scales: horizontal ? { x: valueAxis, y: labelAxis } : { x: labelAxis, y: valueAxis }
             }
+        });
+        grafikler.push({ grafik: grafik, renk: cfg.renk });
+    });
+
+    document.addEventListener('ahi-tema', function () {
+        var p = paletOku();
+        grafikler.forEach(function (g) {
+            var c = p[g.renk] || p.kobalt, o = g.grafik.options;
+            g.grafik.data.datasets[0].borderColor = c;
+            g.grafik.data.datasets[0].backgroundColor = c;
+            ['x', 'y'].forEach(function (eksen) {
+                var s = o.scales[eksen];
+                if (s.grid && s.grid.color) s.grid.color = p.izgara;
+                if (s.border && s.border.color) s.border.color = p.izgara;
+                s.ticks.color = p.yazi;
+            });
+            g.grafik.update();
         });
     });
 })();

@@ -1,7 +1,6 @@
 <?php
 require 'db.php';
 require 'functions.php';
-session_start();
 if (!isset($_SESSION['user_id'])) {
     header("Location: login.php");
     exit;
@@ -50,7 +49,7 @@ $pdo->prepare("INSERT IGNORE INTO chapter_starts (user_id, chapter_id) VALUES (?
     ->execute([$user_id, $chapter_id]);
 
 // Konu anlatımı öğretmen/yönetici tarafından yazılan HTML'dir; bilerek ham basılır.
-$content = str_replace(['[container]', '[/container]'], ['<div class="content-container">', '</div>'], (string) $chapter['content']);
+$content = sanitizeContentHtml(str_replace(['[container]', '[/container]'], ['<div class="content-container">', '</div>'], (string) $chapter['content']));
 $has_content = trim(strip_tags($content, '<img><table><iframe><video>')) !== '';
 
 // Tahmini okuma süresi (200 kelime/dakika). str_word_count Türkçe harflerde kelimeyi böldüğü için boşluğa göre sayılır.

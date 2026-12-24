@@ -1,20 +1,26 @@
 <?php
 require 'db.php';
 require 'functions.php';
-session_start();
 $error = "";
 $full_name = $username = $email = '';
 
-if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    csrf_verify();
+// Giriş yapmış kullanıcı kayıt formunu görmez
+if (isset($_SESSION['user_id']) && $_SERVER['REQUEST_METHOD'] !== 'POST') {
+    header("Location: login.php");
+    exit;
+}
 
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $full_name = trim((string) ($_POST['full_name'] ?? ''));
     $username = trim((string) ($_POST['username'] ?? ''));
     $email = trim((string) ($_POST['email'] ?? ''));
     $password = (string) ($_POST['password'] ?? '');
     $password_confirm = (string) ($_POST['password_confirm'] ?? '');
 
-    if ($full_name === '' || mb_strlen($full_name) > 100) {
+    if (!csrf_check()) {
+        http_response_code(403);
+        $error = "Sayfa uzun süre açık kaldığı için oturum yenilendi. Lütfen tekrar dene.";
+    } elseif ($full_name === '' || mb_strlen($full_name) > 100) {
         $error = "Ad soyad gerekli (en fazla 100 karakter).";
     } elseif ($msg = validateUsername($username)) {
         $error = $msg;
@@ -55,6 +61,7 @@ $extra_css = ['css/pages/giris.css'];
 <html lang="tr">
 <head><?php include __DIR__ . '/partials/head.php'; ?></head>
 <body>
+<button class="tema-dugme tema-dugme--sabit" type="button" data-tema-dugme aria-label="Koyu görünüme geç"><i class="fa-solid fa-moon tema-ikon--acik" aria-hidden="true"></i><i class="fa-solid fa-sun tema-ikon--koyu" aria-hidden="true"></i></button>
 <div class="kapi">
     <section class="kapi__duvar">
         <a class="marka" href="welcome.php"><span class="yildiz" aria-hidden="true"></span>Ahi Akademi</a>

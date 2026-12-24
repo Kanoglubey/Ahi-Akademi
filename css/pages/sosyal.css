@@ -34,7 +34,7 @@
 
 /* Dar ekranda mertebe sütunu gizlenir, ad altında yazar; tablo yana kaymaz */
 .siralama__ad { min-width: 0; overflow-wrap: anywhere; }
-.siralama__ad small { display: none; font-weight: 400; font-size: var(--t-xs); color: var(--mangan-3); }
+.siralama__ad small { display: none; font-weight: 400; font-size: var(--t-xs); color: var(--mangan-2); }
 @media (max-width: 620px) {
     .siralama .siralama__mertebe { display: none; }
     .siralama__ad small { display: block; }

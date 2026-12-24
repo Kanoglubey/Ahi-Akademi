@@ -2,7 +2,6 @@
 require 'db.php';
 require 'functions.php';
 require 'send_mail.php';
-session_start();
 
 if ($_SERVER["REQUEST_METHOD"] !== "POST") {
     header("Location: welcome.php#iletisim");
@@ -27,7 +26,7 @@ if ($honeypot !== '') {
     flash_set('error', 'Geçerli bir e-posta adresi girin.');
 } elseif (mb_strlen($message) < 10 || mb_strlen($message) > 3000) {
     flash_set('error', 'Mesajınız 10 ile 3000 karakter arasında olmalı.');
-} elseif (count($sent) >= 3 || ($sent && max($sent) > time() - 60)) {
+} elseif (count($sent) >= 3 || ($sent && max($sent) > time() - 60) || !rateLimitAllow($pdo, 'iletisim_ip', clientIp(), 5, 3600)) {
     flash_set('error', 'Çok sık mesaj gönderiyorsunuz. Lütfen biraz sonra tekrar deneyin.');
 } else {
     // Önce kutuya kaydedilir; e-posta yalnızca habercidir, gitmese de mesaj kaybolmaz.

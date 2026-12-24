@@ -139,7 +139,7 @@ function assignmentLanguageOptions($pdo, array $user)
  * Ödev formunu doğrular. [$data, $errors] döndürür.
  * Yönetilmeyen bir dil ya da ders gönderilirse 403 ile keser (form bunu sunmaz; elle kurcalanmış istektir).
  */
-function validateAssignmentInput($pdo, array $user, array $post)
+function validateAssignmentInput($pdo, array $user, array $post, ?array $existing = null)
 {
     $errors = [];
     $data = [
@@ -183,11 +183,14 @@ function validateAssignmentInput($pdo, array $user, array $post)
         if ($user['role'] !== 'admin') {
             $errors[] = 'Bir ders seç.';
         }
-    } else {
+    } elseif (!$existing || (int) ($existing['language_id'] ?? 0) !== (int) $data['language_id']) {
+        // Düzenlemede ödevin kendi dersi değişmiyorsa (atama sonradan kalkmış olsa da) yeniden yetki aranmaz
         denyUnless(canManageLanguage($pdo, $user, $data['language_id']));
     }
     if ($data['chapter_id'] !== null) {
-        denyUnless(canManageChapter($pdo, $user, $data['chapter_id']));
+        if (!$existing || (int) ($existing['chapter_id'] ?? 0) !== (int) $data['chapter_id']) {
+            denyUnless(canManageChapter($pdo, $user, $data['chapter_id']));
+        }
         $stmt = $pdo->prepare("SELECT language_id FROM chapters WHERE id = ?");
         $stmt->execute([$data['chapter_id']]);
         if ((int) $stmt->fetchColumn() !== (int) $data['language_id']) {

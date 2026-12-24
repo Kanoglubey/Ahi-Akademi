@@ -2,7 +2,6 @@
 require '../db.php';
 require '../functions.php';
 require __DIR__ . '/_helpers.php';
-session_start();
 
 // Öğrencilerin bildirdiği soru hataları. Admin hepsini, öğretmen yalnız kendi derslerinin sorularını görür.
 $user = requireRole($pdo, ['admin', 'teacher']);

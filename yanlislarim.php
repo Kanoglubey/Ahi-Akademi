@@ -1,7 +1,6 @@
 <?php
 require 'db.php';
 require 'functions.php';
-session_start();
 if (!isset($_SESSION['user_id'])) {
     header("Location: login.php");
     exit;
@@ -81,14 +80,28 @@ if ($solving && isset($_GET['sonuc']) && is_array($_SESSION['yanlis_sonuc'] ?? n
     unset($_SESSION['yanlis_sonuc']);
     // En uzun süredir bekleyen soru öne gelir; yanlış cevaplanan soru sıranın sonuna düşer.
     // "Geç" denirse o an sunulan soru atlanır.
-    $skip = isset($_GET['gec']) ? (int) ($_SESSION['yanlis_soru'] ?? 0) : 0;
-    $sql = "SELECT w.question_id FROM wrong_answers w
-            JOIN questions q ON q.id = w.question_id JOIN chapters c ON c.id = q.chapter_id
-            WHERE w.user_id = ?" . ($lang_filter ? " AND c.language_id = ?" : "") . "
-            ORDER BY (w.question_id = ?) ASC, w.last_wrong_at ASC, w.question_id ASC LIMIT 1";
-    $stmt = $pdo->prepare($sql);
-    $stmt->execute($lang_filter ? [$user_id, $lang_filter, $skip] : [$user_id, $skip]);
-    $next_id = (int) $stmt->fetchColumn();
+    // Geçilen sorular bu oturumda sona kalır; hepsi geçildiyse liste sıfırlanıp baştan başlanır.
+    $skipped = array_values(array_unique(array_map('intval', (array) ($_SESSION['yanlis_gecilen'] ?? []))));
+    if (isset($_GET['gec']) && !empty($_SESSION['yanlis_soru'])) {
+        $skipped[] = (int) $_SESSION['yanlis_soru'];
+        $skipped = array_slice(array_values(array_unique($skipped)), -1000);
+    }
+    $pick = function (array $except) use ($pdo, $user_id, $lang_filter) {
+        $sql = "SELECT w.question_id FROM wrong_answers w
+                JOIN questions q ON q.id = w.question_id JOIN chapters c ON c.id = q.chapter_id
+                WHERE w.user_id = ?" . ($lang_filter ? " AND c.language_id = ?" : "")
+                . ($except ? " AND w.question_id NOT IN (" . implode(',', $except) . ")" : "") . "
+                ORDER BY w.last_wrong_at ASC, w.question_id ASC LIMIT 1";
+        $stmt = $pdo->prepare($sql);
+        $stmt->execute($lang_filter ? [$user_id, $lang_filter] : [$user_id]);
+        return (int) $stmt->fetchColumn();
+    };
+    $next_id = $pick($skipped);
+    if (!$next_id && $skipped) {
+        $skipped = [];
+        $next_id = $pick([]);
+    }
+    $_SESSION['yanlis_gecilen'] = $skipped;
     $question = $next_id ? $find_in_pool($next_id) : null;
     if ($question) {
         $_SESSION['yanlis_soru'] = $next_id;
@@ -126,7 +139,7 @@ $extra_css = ['css/pages/sinav.css', 'css/pages/ders.css', 'css/pages/yanlis.css
                 </div>
                 <p class="soluk kucuk yanlis-konu"><?= e($feedback['lang_name']) ?> · <?= e($feedback['chapter_title']) ?></p>
                 <ol class="dokum">
-                    <?= renderReviewItem(['ok' => false] + $feedback, 1, questionToolState($pdo, $user_id)) ?>
+                    <?= renderReviewItem($feedback, 1, questionToolState($pdo, $user_id), true) ?>
                 </ol>
                 <div class="sinav-alt">
                     <a class="dugme" href="yanlislarim.php">Bitir</a>

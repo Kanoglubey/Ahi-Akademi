@@ -18,7 +18,7 @@
 
 /* Kod kutusu */
 .yazi .vs-code-box {
-    border-radius: var(--kose); overflow: hidden; background: var(--mangan);
+    border-radius: var(--kose); overflow: hidden; background: var(--koyu-yuzey);
     min-width: 0;
 }
 .yazi .vs-header {
@@ -36,11 +36,11 @@
     background: transparent; color: #fff; text-decoration: none; cursor: pointer;
     font: 600 var(--t-xs)/1 var(--font-govde); white-space: nowrap;
 }
-.yazi .header-play-btn:hover { background: var(--firuze); border-color: var(--firuze); color: #fff; }
+.yazi .header-play-btn:hover { background: var(--firuze-dolgu); border-color: var(--firuze); color: #fff; }
 .yazi .header-play-btn:focus-visible { outline-color: #fff; }
 
 .yazi pre {
-    background: var(--mangan); color: #E9E6F2;
+    background: var(--koyu-yuzey); color: #E9E6F2;
     padding: var(--b-4); border-radius: var(--kose); margin-bottom: 0;
     font: 400 var(--t-sm)/1.6 var(--font-kod);
     overflow-x: auto; tab-size: 4; white-space: pre; text-shadow: none;
@@ -159,7 +159,7 @@
 .yazi .media-wrapper:is(.align-left, .align-right) > :is(img, video, iframe) { flex: 0 0 50%; max-width: 50%; min-width: 0; }
 .yazi .media-wrapper:is(.align-left, .align-right) .media-caption { flex: 1; text-align: left; font-size: inherit; color: inherit; }
 .yazi .media-wrapper:is(.bg-dark, .bg-gray, .bg-blue, .bg-green, .bg-orange) { padding: var(--b-4); border-radius: var(--kose-buyuk); }
-.yazi .media-wrapper.bg-dark { background: var(--mangan); }
+.yazi .media-wrapper.bg-dark { background: var(--koyu-yuzey); }
 .yazi .media-wrapper.bg-dark .media-caption { color: #E9E6F2; }
 .yazi .media-wrapper.bg-gray { background: var(--kirec-2); border: 1px solid var(--cizgi); }
 .yazi .media-wrapper.bg-blue { background: var(--kobalt-acik); }

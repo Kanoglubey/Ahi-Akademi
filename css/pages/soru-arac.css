@@ -16,7 +16,7 @@
 .bildir-neden { border: 0; margin: 0 0 var(--b-4); padding: 0; min-width: 0; display: grid; gap: 2px; }
 .bildir-neden legend { padding: 0; margin-bottom: var(--b-2); font-size: var(--t-sm); font-weight: 600; }
 .bildir-neden__secenek { display: flex; align-items: center; gap: var(--b-3); min-height: 44px; padding: 0 var(--b-3); border-radius: var(--kose); cursor: pointer; }
-.bildir-neden__secenek:hover { background: rgba(0, 0, 0, .05); }
+.bildir-neden__secenek:hover { background: var(--ortu); }
 .bildir-neden__secenek input { flex: none; width: 20px; height: 20px; accent-color: var(--kobalt); }
 .bildir-neden__secenek:has(input:checked) { background: var(--kobalt-acik); }
 

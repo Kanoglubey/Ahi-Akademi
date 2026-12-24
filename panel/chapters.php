@@ -16,7 +16,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         denyUnless($lang_id > 0 && canManageLanguage($pdo, $user, $lang_id));
 
         $title = panel_post_str('title');
-        $content = isset($_POST['content']) && is_string($_POST['content']) ? $_POST['content'] : '';
+        $content = sanitizeContentHtml(isset($_POST['content']) && is_string($_POST['content']) ? $_POST['content'] : '');
 
         $exists = $pdo->prepare("SELECT COUNT(*) FROM languages WHERE id = ?");
         $exists->execute([$lang_id]);

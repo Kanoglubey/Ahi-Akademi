@@ -1,7 +1,6 @@
 <?php
 require 'db.php';
 require 'functions.php';
-session_start();
 if (!isset($_SESSION['user_id'])) {
     header("Location: login.php");
     exit;
@@ -86,7 +85,7 @@ foreach ($stmt->fetchAll() as $row) {
         $exam_types[$row['exam_type']] = $row;
     }
 }
-$exam_type = (string) ($_GET['deneme'] ?? '');
+$exam_type = is_string($_GET['deneme'] ?? null) ? $_GET['deneme'] : '';
 if (!isset($exam_types[$exam_type])) {
     // Varsayılan: en son çözülen tür
     $exam_type = '';

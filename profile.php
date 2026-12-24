@@ -2,7 +2,6 @@
 require 'db.php';
 require 'functions.php';
 require __DIR__ . '/view_helpers.php';
-session_start();
 
 if (!isset($_SESSION['user_id'])) {
     header("Location: login.php");
@@ -24,6 +23,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update_goal'])) {
         flash_set('success', $goal > 0 ? 'Günlük hedefin ' . $goal . ' soru olarak kaydedildi.' : 'Günlük hedef kapatıldı.');
     }
     header("Location: profile.php#gunluk-hedef");
+    exit;
+}
+
+if (postTooLarge()) {
+    flash_set('error', 'Seçtiğin dosya sunucunun kabul ettiği boyuttan büyük. Daha küçük bir fotoğraf seç.');
+    header('Location: profile.php');
     exit;
 }
 
@@ -69,6 +74,8 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['update_profile'])) {
         } else {
             $sets[] = 'password = ?';
             $params[] = password_hash($new_password, PASSWORD_DEFAULT);
+            $sets[] = 'session_version = session_version + 1';
+            $password_changed = true;
         }
     }
 
@@ -90,6 +97,11 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['update_profile'])) {
         $params[] = $user_id;
         try {
             $pdo->prepare("UPDATE users SET " . implode(', ', $sets) . " WHERE id = ?")->execute($params);
+            if (!empty($password_changed)) {
+                $sv = $pdo->prepare("SELECT session_version FROM users WHERE id = ?");
+                $sv->execute([$user_id]);
+                $_SESSION['sv'] = (int) $sv->fetchColumn();
+            }
             // Eski avatar ancak kayıt güncellendikten sonra silinir
             if ($new_avatar !== null && !empty($current['avatar']) && $current['avatar'] !== $new_avatar) {
                 delete_upload($current['avatar']);

@@ -29,7 +29,7 @@ $video_exts = ['mp4', 'webm'];
 $ext = strtolower(pathinfo((string) $_FILES['file']['name'], PATHINFO_EXTENSION));
 
 if (in_array($ext, $video_exts, true)) {
-    $result = safe_upload($_FILES['file'], 'uploads/media', $video_exts, 50 * 1048576, 'media');
+    $result = safe_upload($_FILES['file'], 'uploads/media', $video_exts, uploadLimitBytes(50 * 1048576), 'media');
 } else {
     $result = safe_upload($_FILES['file'], 'uploads/media', $image_exts, 5 * 1048576, 'media');
 }

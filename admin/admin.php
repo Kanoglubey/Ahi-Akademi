@@ -2,7 +2,6 @@
 require '../db.php';
 require '../functions.php';
 require '../panel/_helpers.php';
-session_start();
 
 // Sadece Admin
 $user = requireRole($pdo, ['admin']);
@@ -30,6 +29,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     // Ders silme: konular ve sorular FK ile silinir, soru görselleri önce diskten kaldırılır
     if (isset($_POST['delete_lang'])) {
         $lid = (int) $_POST['delete_lang'];
+        // Dersin ödevleri dersiz kalınca herkese açılmasın: silmeden önce kapatılır
+        $pdo->prepare("UPDATE assignments SET status = 'closed' WHERE language_id = ? AND status <> 'closed'")->execute([$lid]);
         panel_delete_question_images($pdo, 'language_id', $lid);
         $del = $pdo->prepare("DELETE FROM languages WHERE id = ?");
         $del->execute([$lid]);

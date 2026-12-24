@@ -27,11 +27,11 @@
         byId('previewCozum').hidden = !cozum;
         byId('previewCozum').querySelector('[data-metin]').textContent = cozum;
 
-        // Ek metin öğrenciye HTML olarak gösterilir
+        // Ek metin öğrenciye düz metin olarak gösterilir
         var extra = byId('codeSnippet').value;
         var extraBox = byId('previewCodeContent');
         extraBox.hidden = !extra.trim();
-        extraBox.innerHTML = extra;
+        extraBox.textContent = extra;
     }
 
     function renderImage() {

@@ -2,7 +2,6 @@
 require '../db.php';
 require '../functions.php';
 require '../assignment_access.php';
-session_start();
 
 $user = requireRole($pdo, ['teacher']);
 $extra_css = ['css/pages/odev.css'];

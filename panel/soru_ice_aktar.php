@@ -2,7 +2,6 @@
 require '../db.php';
 require '../functions.php';
 require __DIR__ . '/_helpers.php';
-session_start();
 
 // CSV'den toplu soru yükleme. Admin her konuya, öğretmen yalnız kendi derslerinin konularına yükler.
 $user = requireRole($pdo, ['admin', 'teacher']);

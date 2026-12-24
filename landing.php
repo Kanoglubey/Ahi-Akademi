@@ -1,7 +1,6 @@
 <?php
 require 'db.php';
 require 'functions.php';
-session_start();
 
 // Giriş kontrolü
 if (!isset($_SESSION['user_id'])) {
@@ -20,8 +19,11 @@ if (!$user) {
     exit;
 }
 
-checkDailyMotivation($pdo, $user_id);
-logLoginAndCheckStreak($pdo, $user_id);
+// Öğrenci görünümüne bakan öğretmen/yöneticiye bildirim ve seri yazılmaz
+if ($user['role'] === 'student') {
+    checkDailyMotivation($pdo, $user_id);
+    logLoginAndCheckStreak($pdo, $user_id);
+}
 
 $first_name = strtok(trim((string) ($user['full_name'] ?: $user['username'])), ' ');
 $xp = (int) $user['score'];

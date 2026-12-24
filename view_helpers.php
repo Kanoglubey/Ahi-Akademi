@@ -108,7 +108,7 @@ function ahi_profil_rozetler(array $badges, $limit = null, $own = true)
         ?>
         <div class="yigin">
             <?php if ($own): ?>
-                <p class="soluk">Henüz rozetin yok. İlk konu testini tamamladığında ilk rozetini kazanırsın.</p>
+                <p class="soluk">Henüz rozetin yok. İlk konu testini geçtiğinde ilk rozetini kazanırsın.</p>
                 <div><a class="dugme" href="badges.php">Rozetlere bak</a></div>
             <?php else: ?>
                 <p class="soluk">Bu öğrenci henüz rozet kazanmadı.</p>

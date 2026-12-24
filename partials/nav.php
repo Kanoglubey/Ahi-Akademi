@@ -89,6 +89,9 @@ $__display = $__me ? ($__me['full_name'] ?: $__me['username']) : '';
                 <span><?= e($__display) ?><small><?= e($__role_label) ?><?= $__role === 'student' ? ' · ' . (int) $__me['score'] . ' XP' : '' ?></small></span>
             </a>
         <?php endif; ?>
+        <button class="nav__bag" type="button" data-tema-dugme>
+            <i class="fa-solid fa-moon tema-ikon--acik" aria-hidden="true"></i><i class="fa-solid fa-sun tema-ikon--koyu" aria-hidden="true"></i><span data-tema-yazi>Koyu görünüm</span>
+        </button>
         <form method="post" action="<?= e(app_path('logout.php')) ?>">
             <?= csrf_field() ?>
             <button class="nav__bag" type="submit"><i class="fa-solid fa-arrow-right-from-bracket" aria-hidden="true"></i>Çıkış yap</button>

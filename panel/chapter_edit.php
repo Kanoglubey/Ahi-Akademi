@@ -22,7 +22,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     $title = panel_post_str('title');
     $order = (int) ($_POST['list_order'] ?? 0);
-    $content = isset($_POST['content']) && is_string($_POST['content']) ? $_POST['content'] : '';
+    $content = sanitizeContentHtml(isset($_POST['content']) && is_string($_POST['content']) ? $_POST['content'] : '');
 
     if ($title === '' || mb_strlen($title) > 100) {
         panel_redirect($self, 'error', 'Konu başlığını yaz (en fazla 100 karakter).');
@@ -131,7 +131,7 @@ $close_btn = '<button type="button" class="dugme dugme--simge dugme--duz" data-p
 // Görsel ve video pencereleri aynı alanları kullanır
 $media = [
     'gorsel' => ['Görsel ekle', 'Görsel adresi', 'https://… ya da dosya yükle', '.jpg,.jpeg,.png,.gif,.webp', 'JPG, PNG, GIF ya da WEBP; en fazla 5 MB.', 'Görseli ekle'],
-    'video' => ['Video ekle', 'Video adresi', 'YouTube bağlantısı ya da .mp4 adresi', '.mp4,.webm', 'YouTube bağlantısı yapıştır ya da MP4 / WEBM yükle; en fazla 50 MB.', 'Videoyu ekle'],
+    'video' => ['Video ekle', 'Video adresi', 'YouTube bağlantısı ya da .mp4 adresi', '.mp4,.webm', 'YouTube bağlantısı yapıştır ya da MP4 / WEBM yükle; en fazla ' . (int) floor(uploadLimitBytes(50 * 1048576) / 1048576) . ' MB.', 'Videoyu ekle'],
 ];
 foreach ($media as $key => [$m_title, $m_label, $m_ph, $m_accept, $m_hint, $m_submit]):
 ?>

@@ -2,23 +2,29 @@
 require 'db.php';
 require 'functions.php';
 require 'send_mail.php';
-session_start();
 
 $message = "";
 $msg_type = ""; // success veya error
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    csrf_verify();
     $email = trim((string) ($_POST['email'] ?? ''));
 
     // Oturum başına kısa aralıklarla tekrar istek yapılamaz (posta bombardımanına karşı)
     $last = (int) ($_SESSION['reset_requested_at'] ?? 0);
 
-    if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+    if (!csrf_check()) {
+        http_response_code(403);
+        $message = "Sayfa uzun süre açık kaldığı için oturum yenilendi. Lütfen tekrar dene.";
+        $msg_type = "error";
+    } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
         $message = "Geçerli bir e-posta adresi yaz.";
         $msg_type = "error";
     } elseif (time() - $last < 60) {
         $message = "Az önce bir istek gönderdin. Bir dakika sonra tekrar dene.";
+        $msg_type = "error";
+    } elseif (!rateLimitAllow($pdo, 'sifre_ip', clientIp(), 5, 3600)) {
+        // Çerezi atarak oturum sınırını aşmaya karşı: IP başına saatte 5 istek
+        $message = "Çok fazla istek gönderildi. Bir saat sonra tekrar dene.";
         $msg_type = "error";
     } else {
         $_SESSION['reset_requested_at'] = time();
@@ -27,7 +33,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $stmt = $pdo->prepare("SELECT id FROM users WHERE email = ?");
         $stmt->execute([$email]);
 
-        if ($stmt->fetch()) {
+        // Aynı adrese 2 dakikada bir, saatte en çok 3 posta gider (yanıt yine aynıdır)
+        if ($stmt->fetch() && rateLimitAllow($pdo, 'sifre_eposta_kisa', $email, 1, 120) && rateLimitAllow($pdo, 'sifre_eposta', $email, 3, 3600)) {
             $token = bin2hex(random_bytes(32));
             $pdo->prepare("DELETE FROM password_resets WHERE email = ?")->execute([$email]);
             // Veritabanında belirtecin yalnızca özeti tutulur
@@ -49,6 +56,7 @@ $extra_css = ['css/pages/giris.css'];
 <html lang="tr">
 <head><?php include __DIR__ . '/partials/head.php'; ?></head>
 <body>
+<button class="tema-dugme tema-dugme--sabit" type="button" data-tema-dugme aria-label="Koyu görünüme geç"><i class="fa-solid fa-moon tema-ikon--acik" aria-hidden="true"></i><i class="fa-solid fa-sun tema-ikon--koyu" aria-hidden="true"></i></button>
 <div class="kapi">
     <section class="kapi__duvar">
         <a class="marka" href="welcome.php"><span class="yildiz" aria-hidden="true"></span>Ahi Akademi</a>

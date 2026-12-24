@@ -3,7 +3,6 @@
 // Hesaba bağlı kayıtlar veritabanındaki ON DELETE CASCADE kurallarıyla birlikte silinir.
 require 'db.php';
 require 'functions.php';
-session_start();
 
 if (!isset($_SESSION['user_id'])) {
     header('Location: login.php');
@@ -15,7 +14,8 @@ $stmt = $pdo->prepare("SELECT id, username, password, role, avatar FROM users WH
 $stmt->execute([$user_id]);
 $user = $stmt->fetch();
 if (!$user) {
-    header('Location: logout.php');
+    session_destroy();
+    header('Location: login.php');
     exit;
 }
 
@@ -36,14 +36,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } elseif (empty($_POST['onay'])) {
         $hata = 'Devam etmek için onay kutusunu işaretle.';
     } else {
-        // Yüklediği profil fotoğrafı da silinir (yalnızca uploads/ altındaki kendi dosyası)
-        $avatar = (string) ($user['avatar'] ?? '');
-        if ($avatar !== '' && strpos($avatar, 'uploads/') === 0 && strpos($avatar, '..') === false) {
-            $yol = APP_ROOT . '/' . $avatar;
-            if (is_file($yol)) {
-                @unlink($yol);
-            }
-        }
+        // Diskteki dosyaları da silinir: profil fotoğrafı, ödev teslimleri, (öğretmense) ödev ekleri
+        deleteUserUploads($pdo, $user);
         $pdo->prepare("DELETE FROM users WHERE id = ?")->execute([$user_id]);
         $_SESSION = [];
         session_regenerate_id(true);

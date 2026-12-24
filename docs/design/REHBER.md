@@ -51,6 +51,7 @@ Mertebeler (XP'ye göre, `getRank()`): Çırak → Kalfa → Usta → Ahi.
 11. Erişilebilirlik: simge-yalnız düğmede `aria-label`; süs simgelerde `aria-hidden="true"`; görsellerde `alt`; tıklanabilir şey `<a>` ya da `<button>`'dır (`<div onclick>`, `<tr onclick>` yok); durum yalnız renkle anlatılmaz (metin de olur).
 12. Dar ekran: 360px genişlikte yatay kaydırma çıkmamalı (tablolar `.tablo-sar` içinde kayar). Dokunma hedefi en az 44px.
 13. Hareket: yalnızca kullanıcının eylemine yanıt olarak (açılma, seçme). Sayfa yüklenince süzülen kartlar yok.
+14. **Koyu görünüm:** renkler `ahi.css` sonundaki iki eş blokta (`[data-tema="koyu"]` ve `prefers-color-scheme`) yeniden tanımlanır; ikisi birlikte güncellenir. Üstüne beyaz yazı gelen dolgular için `--kobalt-dolgu` gibi `-dolgu` değişkenleri, yarı saydam katmanlar için `--ortu`, `--secili` kullanılır. Sabit `#fff` zemin ya da `rgba(0,0,0,…)` yazma.
 
 ## Yazı dili
 - Türkçe, sade, cümle düzeni ("Dersi ekle", "DERSİ EKLE" değil). Emir kipi, ikinci tekil ("Sınava başla").

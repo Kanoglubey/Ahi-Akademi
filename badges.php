@@ -2,7 +2,6 @@
 require 'db.php';
 require 'functions.php';
 require __DIR__ . '/view_helpers.php';
-session_start();
 
 if (!isset($_SESSION['user_id'])) {
     header("Location: login.php");

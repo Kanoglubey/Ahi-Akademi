@@ -2,7 +2,6 @@
 // Herkese açık karşılama sayfası.
 require 'db.php';
 require 'functions.php';
-session_start();
 
 $flash = flash_get();
 $logged_in = isset($_SESSION['user_id']);
@@ -62,6 +61,7 @@ $extra_css = ['css/pages/karsilama.css'];
         <a href="#iletisim">İletişim</a>
     </nav>
     <div class="ks-ust__eylem">
+        <button class="tema-dugme" type="button" data-tema-dugme aria-label="Koyu görünüme geç"><i class="fa-solid fa-moon tema-ikon--acik" aria-hidden="true"></i><i class="fa-solid fa-sun tema-ikon--koyu" aria-hidden="true"></i></button>
         <?php if ($logged_in): ?>
             <a class="dugme dugme--ana dugme--kucuk" href="landing.php">Konularıma git</a>
         <?php else: ?>

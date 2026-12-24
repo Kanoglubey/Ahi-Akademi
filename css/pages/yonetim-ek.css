@@ -14,7 +14,7 @@
 .mesaj-bag:hover { text-decoration: none; }
 .mesaj-bag:hover .mesaj-ad { color: var(--kobalt); }
 .mesaj-nokta { flex: none; width: 10px; height: 10px; border-radius: 50%; background: transparent; }
-.mesaj-satir--yeni .mesaj-nokta { background: var(--kobalt); }
+.mesaj-satir--yeni .mesaj-nokta { background: var(--kobalt-dolgu); }
 .mesaj-ozet { flex: 1; min-width: 0; display: grid; gap: 2px; }
 .mesaj-ad { font-weight: 400; color: var(--mangan-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .mesaj-satir--yeni .mesaj-ad { font-weight: 700; color: var(--mangan); }

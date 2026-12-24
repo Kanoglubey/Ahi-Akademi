@@ -34,6 +34,7 @@ Sürüm durumu: **beta**. PHP 8 ve MySQL 8 ile yazılmıştır, çatı (framewor
 - XP, mertebeler (Çırak, Kalfa, Usta, Ahi), rozetler, liderlik tablosu, arkadaşlar
 - Ödev teslimi, takvim, bildirimler
 - Hesabını ve verilerini kendi silebilme
+- Koyu görünüm: cihaz ayarını izler, menüdeki düğmeyle elle de değiştirilir
 
 **Öğretmen**
 
@@ -95,6 +96,8 @@ Eski bir kurulumu güncellemek için `database/migrations/` altındaki dosyalar�
 
 - Bütün formlarda CSRF belirteci, çıktıda kaçış (`e()`), hazırlanmış SQL sorguları
 - Şifreler `password_hash` ile saklanır; giriş denemeleri sınırlanır
+- Şifre değişince diğer cihazlardaki oturumlar kapanır; şifre sıfırlama ve iletişim formu IP başına sınırlıdır
+- Öğretmenin yazdığı konu anlatımı kaydedilirken ve gösterilirken izinli HTML etiketlerine indirgenir
 - Dosya yüklemede tür ve boyut denetimi; yüklenen dosyalar çalıştırılamaz
 - Öğretmen yalnızca kendisine atanan dersleri yönetebilir
 - Gizli bilgiler depoya girmeyen `config.local.php` dosyasındadır

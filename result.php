@@ -2,7 +2,6 @@
 require 'db.php';
 require 'functions.php';
 require 'ai_config.php';
-session_start();
 
 if (!isset($_SESSION['user_id'])) {
     header("Location: login.php");
@@ -121,7 +120,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $stmt->execute([$user_id, $chapter_id]);
     $attempt_number = (int) $stmt->fetchColumn() + 1;
     $pdo->prepare("INSERT INTO quiz_attempts (user_id, chapter_id, score, correct_count, total_questions, attempt_number, is_first_attempt) VALUES (?, ?, ?, ?, ?, ?, ?)")
-        ->execute([$user_id, $chapter_id, $score, $correct, $total, $attempt_number, $attempt_number === 1 ? 1 : 0]);
+        // Sayaçlara bu denemede gerçekten sorulan sorular yazılır (telafide yalnızca yanlışlar); puan birleşik kalır
+        ->execute([$user_id, $chapter_id, $score, $asked_correct, count($questions), $attempt_number, $attempt_number === 1 ? 1 : 0]);
 
     // Rozetler geçilen bölümlere bakar; tam puan rozeti telafi denemesiyle kazanılamaz.
     checkLanguageBadges($pdo, $user_id, $chapter_id);

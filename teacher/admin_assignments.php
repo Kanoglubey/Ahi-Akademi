@@ -2,7 +2,6 @@
 require '../db.php';
 require '../functions.php';
 require '../assignment_access.php';
-session_start();
 
 $user = requireRole($pdo, ['teacher']);
 
@@ -78,7 +77,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 $messages = ['created' => 'Ödev oluşturuldu.', 'deleted' => 'Ödev silindi.', 'status' => 'Ödev durumu güncellendi.'];
-$success = $messages[$_GET['msg'] ?? ''] ?? '';
+$success = $messages[is_string($_GET['msg'] ?? null) ? $_GET['msg'] : ''] ?? '';
 
 // Sadece bu öğretmenin ödevleri
 $stmt = $pdo->prepare("

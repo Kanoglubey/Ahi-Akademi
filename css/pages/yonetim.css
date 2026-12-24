@@ -42,7 +42,7 @@
 .kisi-ara .girdi { flex: 1; min-width: 0; }
 .ders-etiket { display: inline-flex; align-items: center; gap: 2px; padding-right: 2px; }
 .ders-etiket button { width: 24px; height: 24px; display: grid; place-items: center; border: 0; border-radius: 50%; background: none; color: inherit; cursor: pointer; }
-.ders-etiket button:hover { background: var(--kiremit); color: #fff; }
+.ders-etiket button:hover { background: var(--kiremit-dolgu); color: #fff; }
 .ders-dizi { display: flex; flex-wrap: wrap; gap: 4px; }
 /* Dokunmatikte kaldırma düğmesi 44px'lik alan kaplar */
 @media (pointer: coarse) {

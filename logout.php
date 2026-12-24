@@ -1,7 +1,6 @@
 <?php
 require 'db.php';
 require 'functions.php';
-session_start();
 
 // Çıkış da durum değiştirir: belirteç formdan ya da bağlantıdaki csrf_token parametresinden gelir.
 if (isset($_SESSION['user_id'])) {

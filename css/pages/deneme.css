@@ -41,7 +41,7 @@
 .gezgin__liste { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)); gap: 6px; }
 .gezgin__no { display: grid; place-items: center; min-height: 44px; border: 1px solid var(--cizgi-koyu); border-radius: var(--kose); background: var(--kirec); color: var(--mangan); text-decoration: none; font: 600 var(--t-sm)/1 var(--font-govde); font-variant-numeric: tabular-nums; }
 .gezgin__no:hover { border-color: var(--mangan); color: var(--mangan); }
-.gezgin__no--dolu { background: var(--kobalt); border-color: var(--kobalt); color: #fff; }
+.gezgin__no--dolu { background: var(--kobalt-dolgu); border-color: var(--kobalt); color: #fff; }
 .gezgin__no--dolu:hover { color: #fff; }
 
 @media (min-width: 981px) {

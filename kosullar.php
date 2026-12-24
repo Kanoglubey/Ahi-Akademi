@@ -1,7 +1,6 @@
 <?php
 require 'db.php';
 require 'functions.php';
-session_start();
 $page_title = 'Kullanım koşulları';
 $extra_css = ['css/pages/belge.css'];
 ?>

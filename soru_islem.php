@@ -3,7 +3,6 @@
 // POST: action=kaydet|kaldir|bildir, question_id; bildirimde reason ve isteğe bağlı note.
 require 'db.php';
 require 'functions.php';
-session_start();
 
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');

@@ -6,7 +6,20 @@ $__title = isset($page_title) && $page_title !== '' ? $page_title . ' · Ahi Aka
 ?>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#F5F5F7">
+<script>
+// Görünüm tercihi ilk boyamadan önce uygulanır (yanıp sönme olmasın)
+(function () {
+    var d = document.documentElement, t = null;
+    try { t = localStorage.getItem("ahi-tema"); } catch (e) {}
+    if (t === "koyu" || t === "acik") d.setAttribute("data-tema", t);
+    var koyu = t ? t === "koyu" : (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches);
+    d.setAttribute("data-tema-etkin", koyu ? "koyu" : "acik");
+    var m = document.querySelector('meta[name="theme-color"]');
+    if (m) m.content = koyu ? "#000000" : "#F5F5F7";
+})();
+</script>
 <title><?= e($__title) ?></title>
 <link rel="icon" type="image/svg+xml" href="<?= e(app_path('uploads/ahi-mark.svg')) ?>">
 <link rel="apple-touch-icon" href="<?= e(app_path('assets/simge/apple-touch-icon.png')) ?>">

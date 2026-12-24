@@ -74,7 +74,7 @@ $q_image = $is_edit && !empty($q['image_url']) ? app_path($q['image_url']) : '';
         <div class="alan">
             <label for="codeSnippet">Ek metin / öncül (isteğe bağlı)</label>
             <textarea class="metin" id="codeSnippet" name="code_snippet" rows="5" aria-describedby="kodIpucu"><?= e($q['code_snippet'] ?? '') ?></textarea>
-            <span class="alan__ipucu" id="kodIpucu">Sorunun dayandığı paragraf, tablo ya da öncüller (I, II, III). Soru kökünün üstünde gösterilir; HTML yazabilirsin.</span>
+            <span class="alan__ipucu" id="kodIpucu">Sorunun dayandığı paragraf, tablo ya da öncüller (I, II, III). Soru kökünün üstünde, yazdığın gibi düz metin olarak gösterilir.</span>
         </div>
 
         <div class="form-eylem">

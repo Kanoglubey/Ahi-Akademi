@@ -57,12 +57,199 @@ function csrf_check()
     return is_string($sent) && $sent !== '' && hash_equals(csrf_token(), $sent);
 }
 
+// Oturumdan bağımsız hız sınırı. $max kez / $window saniye aşılmışsa false döner (kayıt eklemez);
+// aşılmamışsa bu isteği kaydeder ve true döner. $subject: IP, e-posta gibi sınırlanan şey.
+function rateLimitAllow($pdo, $bucket, $subject, $max, $window)
+{
+    $subject = mb_substr(mb_strtolower((string) $subject), 0, 190);
+    try {
+        if (random_int(1, 50) === 1) {
+            $pdo->exec('DELETE FROM rate_limits WHERE created_at < DATE_SUB(NOW(), INTERVAL 1 DAY)');
+        }
+        $stmt = $pdo->prepare('SELECT COUNT(*) FROM rate_limits WHERE bucket = ? AND subject = ? AND created_at > DATE_SUB(NOW(), INTERVAL ? SECOND)');
+        $stmt->execute([$bucket, $subject, (int) $window]);
+        if ((int) $stmt->fetchColumn() >= $max) {
+            return false;
+        }
+        $pdo->prepare('INSERT INTO rate_limits (bucket, subject) VALUES (?, ?)')->execute([$bucket, $subject]);
+    } catch (PDOException $e) {
+        error_log('Hız sınırı kaydı yazılamadı: ' . $e->getMessage());
+    }
+    return true;
+}
+
 // Belirteç yanlışsa isteği 403 ile keser.
 function csrf_verify()
 {
+    if (postTooLarge()) {
+        http_response_code(413);
+        exit('Gönderdiğin dosya sunucunun kabul ettiği boyuttan büyük. Geri dönüp daha küçük bir dosya seç.');
+    }
     if (!csrf_check()) {
         http_response_code(403);
         exit('Oturum doğrulaması başarısız. Sayfayı yenileyip tekrar deneyin.');
+    }
+}
+
+// Gövde sunucu sınırını (post_max_size) aşınca PHP $_POST ve $_FILES'ı boş bırakır.
+function postTooLarge()
+{
+    return ($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' && !$_POST && !$_FILES
+        && (int) ($_SERVER['CONTENT_LENGTH'] ?? 0) > 0;
+}
+
+// php.ini boyut değerini ("48M", "1G") bayta çevirir.
+function iniBytes($key)
+{
+    $raw = trim((string) ini_get($key));
+    $n = (float) $raw;
+    switch (strtolower(substr($raw, -1))) {
+        case 'g': $n *= 1024;
+        case 'm': $n *= 1024;
+        case 'k': $n *= 1024;
+    }
+    return (int) $n;
+}
+
+// İstenen yükleme sınırını sunucunun gerçekten kabul ettiği boyuta indirir.
+function uploadLimitBytes($wanted)
+{
+    $limits = array_filter([(int) $wanted, iniBytes('upload_max_filesize'), iniBytes('post_max_size')], fn($v) => $v > 0);
+    return min($limits);
+}
+
+// Öğretmenin/yöneticinin yazdığı konu anlatımı HTML'ini izinli etiket ve özniteliklere indirger.
+// Betik, olay öznitelikleri (onerror…), javascript: adresleri ve YouTube dışı iframe atılır.
+function sanitizeContentHtml($html)
+{
+    $html = (string) $html;
+    if (trim($html) === '' || !class_exists('DOMDocument')) {
+        return class_exists('DOMDocument') ? $html : strip_tags($html, '<p><br><h2><h3><h4><strong><em><ul><ol><li><table><thead><tbody><tr><th><td><sup><sub>');
+    }
+    static $allowed = null, $drop = null;
+    if ($allowed === null) {
+        $plain = ['p', 'br', 'hr', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'strong', 'b', 'em', 'i', 'u', 's', 'mark', 'small', 'sub', 'sup',
+            'ul', 'li', 'blockquote', 'pre', 'code', 'div', 'span', 'table', 'thead', 'tbody', 'tfoot', 'tr', 'caption',
+            'figure', 'figcaption', 'details', 'summary', 'dl', 'dt', 'dd'];
+        $allowed = array_fill_keys($plain, []) + [
+            'ol' => ['start', 'type'],
+            'a' => ['href', 'target', 'rel'],
+            'img' => ['src', 'alt', 'width', 'height', 'loading'],
+            'td' => ['colspan', 'rowspan'],
+            'th' => ['colspan', 'rowspan', 'scope'],
+            'iframe' => ['src', 'allow', 'allowfullscreen', 'frameborder', 'width', 'height', 'loading'],
+            'video' => ['src', 'controls', 'poster', 'width', 'height', 'preload', 'playsinline', 'muted', 'loop'],
+            'source' => ['src', 'type'],
+        ];
+        $drop = array_flip(['script', 'style', 'object', 'embed', 'applet', 'form', 'input', 'button', 'textarea', 'select', 'option',
+            'link', 'meta', 'base', 'svg', 'math', 'template', 'noscript', 'frame', 'frameset', 'title', 'head']);
+    }
+    $safe_url = function ($url, $link) {
+        $url = trim(preg_replace('/[\x00-\x20\x7F]+/', '', (string) $url));
+        if ($url === '') {
+            return null;
+        }
+        if (preg_match('/^([a-z][a-z0-9+.\-]*):/i', $url, $m)) {
+            $scheme = strtolower($m[1]);
+            $ok = $link ? ['http', 'https', 'mailto', 'tel'] : ['http', 'https'];
+            return in_array($scheme, $ok, true) ? $url : null;
+        }
+        return strncmp($url, '//', 2) === 0 ? 'https:' . $url : $url;
+    };
+
+    $doc = new DOMDocument();
+    $prev = libxml_use_internal_errors(true);
+    $doc->loadHTML('<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"></head><body><div data-ahi-kok="1">' . $html . '</div></body></html>');
+    libxml_clear_errors();
+    libxml_use_internal_errors($prev);
+    $body = $doc->getElementsByTagName('body')->item(0);
+    if (!$body) {
+        return '';
+    }
+
+    $walk = function (DOMNode $parent) use (&$walk, $allowed, $drop, $safe_url) {
+        foreach (iterator_to_array($parent->childNodes) as $node) {
+            if ($node instanceof DOMText) {
+                continue;
+            }
+            if (!($node instanceof DOMElement)) {
+                $parent->removeChild($node); // yorum, işlem yönergesi, CDATA
+                continue;
+            }
+            $tag = strtolower($node->nodeName);
+            if (isset($drop[$tag])) {
+                $parent->removeChild($node);
+                continue;
+            }
+            $walk($node);
+            if (!isset($allowed[$tag])) {
+                // Tanınmayan etiket atılır, içindeki metin kalır
+                while ($node->firstChild) {
+                    $parent->insertBefore($node->firstChild, $node);
+                }
+                $parent->removeChild($node);
+                continue;
+            }
+            foreach (iterator_to_array($node->attributes) as $attr) {
+                $name = strtolower($attr->nodeName);
+                if (!in_array($name, $allowed[$tag], true) && !in_array($name, ['class', 'title', 'lang', 'dir'], true)) {
+                    $node->removeAttributeNode($attr);
+                    continue;
+                }
+                if (in_array($name, ['href', 'src', 'poster'], true)) {
+                    $url = $safe_url($attr->value, $name === 'href');
+                    if ($url === null) {
+                        $node->removeAttributeNode($attr);
+                    } else {
+                        $node->setAttribute($attr->nodeName, $url);
+                    }
+                }
+            }
+            if ($tag === 'iframe' && !preg_match('~^https://www\.youtube(-nocookie)?\.com/embed/[\w\-]{5,20}(\?[\w=&;\-]*)?$~', $node->getAttribute('src'))) {
+                $parent->removeChild($node);
+                continue;
+            }
+            if ($tag === 'img' && $node->getAttribute('src') === '') {
+                $parent->removeChild($node);
+                continue;
+            }
+            if ($tag === 'a' && $node->getAttribute('target') !== '') {
+                $node->setAttribute('target', '_blank');
+                $node->setAttribute('rel', 'noopener noreferrer');
+            }
+        }
+    };
+    $root = $body->firstChild; // sarmalayıcı div; dengesiz </div> varsa içerik gövdeye taşabilir
+    $walk($body);
+
+    $out = '';
+    foreach ($body->childNodes as $child) {
+        if ($child === $root) {
+            foreach ($child->childNodes as $inner) {
+                $out .= $doc->saveHTML($inner);
+            }
+        } else {
+            $out .= $doc->saveHTML($child);
+        }
+    }
+    return trim(str_replace('</source>', '', $out));
+}
+
+// Silinecek kullanıcının diskteki dosyaları: ödev ekleri, teslim dosyaları, profil fotoğrafı.
+// Satırlar FK ile silindiği için bu, DELETE FROM users'tan ÖNCE çağrılır.
+function deleteUserUploads($pdo, array $user)
+{
+    $files = $pdo->prepare("
+        SELECT attachment_path AS f FROM assignments WHERE teacher_id = :id AND attachment_path IS NOT NULL
+        UNION ALL
+        SELECT s.file_path FROM assignment_submissions s JOIN assignments a ON s.assignment_id = a.id
+            WHERE (s.student_id = :id2 OR a.teacher_id = :id3) AND s.file_path IS NOT NULL");
+    $files->execute(['id' => $user['id'], 'id2' => $user['id'], 'id3' => $user['id']]);
+    foreach ($files->fetchAll(PDO::FETCH_COLUMN) as $f) {
+        delete_upload($f);
+    }
+    if (!empty($user['avatar']) && basename($user['avatar']) !== 'default.png') {
+        delete_upload($user['avatar']);
     }
 }
 
@@ -314,6 +501,11 @@ function awardBadge($pdo, $user_id, $badge_slug)
         }
 
         addNotification($pdo, $user_id, 'badge', 'Yeni rozet kazandın: ' . $badge['name'] . ' (+' . $xp . ' XP)', 'Yeni rozet', 'badges.php');
+
+        // Rozetin verdiği XP bir XP eşiğini geçirmiş olabilir (XP rozetlerinin kendisi için yeniden bakılmaz)
+        if ($xp > 0 && !in_array($badge_slug, ['yuz_xp', 'besyuz_xp'], true)) {
+            checkXpBadges($pdo, $user_id);
+        }
 
         return true;
     } catch (PDOException $e) {
@@ -1036,7 +1228,7 @@ function getWrongAnswerCount($pdo, $user_id)
 // Soru dökümündeki bir satır: cevap, durum (yazıyla), doğru şık ve çözüm.
 // Yanlış ve boşta çözüm açık durur; doğruda <details> içinde kapalıdır.
 // $tools (questionToolState çıktısı) verilirse kartın altına "Kaydet" ve "Hata bildir" düğmeleri eklenir.
-function renderReviewItem(array $item, $no, $tools = null)
+function renderReviewItem(array $item, $no, $tools = null, $open_solution = false)
 {
     $blank = $item['given'] === null;
     if ($item['ok']) {
@@ -1049,7 +1241,7 @@ function renderReviewItem(array $item, $no, $tools = null)
             ? '<p class="duz-metin">' . e($item['explanation']) . '</p>'
             : '<p class="soluk kucuk">Bu sorunun çözümü henüz yazılmadı.</p>');
 
-    // Ek metin / öncül kökten önce gelir; öğretmenin yazdığı HTML olduğu için ham basılır.
+    // Ek metin / öncül kökten önce gelir; düz metin olarak basılır.
     $snippet = trim((string) ($item['snippet'] ?? ''));
     $image = (string) ($item['image'] ?? '');
     $html = '<li class="dokum__soru">'
@@ -1057,7 +1249,7 @@ function renderReviewItem(array $item, $no, $tools = null)
         . '<div class="dokum__ust"><p class="dokum__metin">' . (int) $no . '. ' . e($item['text']) . '</p>' . $state . '</div>'
         . ($image !== '' ? '<img class="soru__gorsel" src="' . e($image) . '" alt="Soruya ait görsel">' : '')
         . '<p class="dokum__cevap">' . ($blank ? 'Boş bıraktın' : 'Cevabın: ' . e($item['given'])) . '</p>';
-    if ($item['ok']) {
+    if ($item['ok'] && !$open_solution) {
         $html .= '<details class="dokum__cozum"><summary>Çözümü göster</summary>' . $solution . '</details>';
     } else {
         $html .= '<div class="dokum__cozum"><h3>Çözüm</h3>' . $solution . '</div>';
@@ -1143,9 +1335,27 @@ function mockExamCreate($pdo, $user_id, $type)
     if (!$ids) {
         return null;
     }
-    $pdo->prepare("INSERT INTO mock_exams (user_id, exam_type, question_ids, answers, duration_sec) VALUES (?, ?, ?, '{}', ?)")
-        ->execute([$user_id, $type, json_encode($ids), (int) round(MOCK_EXAM_TYPES[$type]['minutes'] * 60 * count($ids) / $availability['need'])]);
-    return (int) $pdo->lastInsertId();
+    // Çift tıklamada iki açık deneme oluşmasın: kullanıcı satırı kilitlenir, açık deneme varsa o döner
+    $pdo->beginTransaction();
+    try {
+        $pdo->prepare('SELECT id FROM users WHERE id = ? FOR UPDATE')->execute([$user_id]);
+        $open = $pdo->prepare('SELECT id FROM mock_exams WHERE user_id = ? AND finished_at IS NULL ORDER BY id DESC LIMIT 1');
+        $open->execute([$user_id]);
+        $open_id = $open->fetchColumn();
+        if ($open_id !== false) {
+            $pdo->commit();
+            return (int) $open_id;
+        }
+        $pdo->prepare("INSERT INTO mock_exams (user_id, exam_type, question_ids, answers, duration_sec) VALUES (?, ?, ?, '{}', ?)")
+            ->execute([$user_id, $type, json_encode($ids), (int) round(MOCK_EXAM_TYPES[$type]['minutes'] * 60 * count($ids) / $availability['need'])]);
+        $id = (int) $pdo->lastInsertId();
+        $pdo->commit();
+        return $id;
+    } catch (PDOException $e) {
+        $pdo->rollBack();
+        error_log('Deneme oluşturulamadı: ' . $e->getMessage());
+        return null;
+    }
 }
 
 // Denemenin sorularını, denemedeki sırayla ve ders bilgisiyle getirir (silinmiş sorular atlanır).
@@ -1344,18 +1554,9 @@ function questionImportParse($text)
     $first = strtok(ltrim($text, "\n"), "\n");
     $delimiter = substr_count((string) $first, "\t") > substr_count((string) $first, ';') ? "\t" : ';';
 
-    $stream = fopen('php://temp', 'r+');
-    fwrite($stream, $text);
-    rewind($stream);
-
     $rows = [];
-    $line = 0;
     $first_seen = false;
-    while (($cells = fgetcsv($stream, null, $delimiter, '"', '')) !== false) {
-        $line++;
-        if ($cells === [null]) {
-            continue; // boş satır
-        }
+    foreach (questionImportSplit($text, $delimiter) as [$line, $cells]) {
         $cells = array_map(fn($c) => trim((string) $c), $cells);
         if (implode('', $cells) === '') {
             continue;
@@ -1370,17 +1571,75 @@ function questionImportParse($text)
             }
         }
         if (count($rows) >= QUESTION_IMPORT_MAX_ROWS) {
-            fclose($stream);
             return ['error' => 'Bir seferde en çok ' . QUESTION_IMPORT_MAX_ROWS . ' soru yüklenebilir. Dosyayı bölerek yükle.'];
         }
         $rows[] = questionImportRow($cells, $line);
     }
-    fclose($stream);
 
     if (!$rows) {
         return ['error' => 'Başlık dışında satır bulunamadı.'];
     }
     return ['rows' => $rows];
+}
+
+// Metni kayıtlara böler: [[dosyadaki satır no, [hücreler]], ...].
+// Tırnak yalnızca ; ayraçlı dosyada ve kurallı kullanıldıysa (alanın tamamını sarıyorsa) CSV tırnağı sayılır;
+// "Sinekli Bakkal" adlı eser… gibi tırnakla başlayan düz metin olduğu gibi kalır. Sekmeli yapıştırmada tırnak işlenmez.
+function questionImportSplit($text, $delimiter)
+{
+    $records = [];
+    $len = strlen($text);
+    $i = 0;
+    $line = 1;
+    $quotes = $delimiter !== "\t";
+    while ($i < $len) {
+        $start_line = $line;
+        $cells = [];
+        while (true) {
+            $field = null;
+            if ($quotes && $i < $len && $text[$i] === '"') {
+                $j = $i + 1;
+                $buf = '';
+                $closed = false;
+                while ($j < $len) {
+                    if ($text[$j] === '"') {
+                        if ($j + 1 < $len && $text[$j + 1] === '"') {
+                            $buf .= '"';
+                            $j += 2;
+                            continue;
+                        }
+                        $closed = true;
+                        $j++;
+                        break;
+                    }
+                    $buf .= $text[$j];
+                    $j++;
+                }
+                if ($closed && ($j >= $len || $text[$j] === $delimiter || $text[$j] === "\n")) {
+                    $field = $buf;
+                    $line += substr_count($buf, "\n");
+                    $i = $j;
+                }
+            }
+            if ($field === null) {
+                $end = $i + strcspn($text, $delimiter . "\n", $i);
+                $field = substr($text, $i, $end - $i);
+                $i = $end;
+            }
+            $cells[] = $field;
+            if ($i >= $len) {
+                break;
+            }
+            if ($text[$i] === "\n") {
+                $i++;
+                $line++;
+                break;
+            }
+            $i++; // ayraç
+        }
+        $records[] = [$start_line, $cells];
+    }
+    return $records;
 }
 
 // Tek satırı doğrular; hatalar Türkçe kısa nedenler olarak döner.
@@ -1515,6 +1774,9 @@ function getExamCountdown($pdo)
     }
     if (preg_match('/[aıoueiöüAIOUEİÖÜ]$/u', $name)) {
         $suffix = 'y' . $suffix;
+    } elseif (preg_match('/^[A-ZÇĞİÖŞÜ]+$/u', $name) && !preg_match('/[AEIİOÖUÜ]/u', $name)) {
+        // Ünlüsüz kısaltma harf harf okunur: KPSS (ka-pe-se-se) → KPSS’ye
+        $suffix = 'ye';
     }
     return ['name' => $name, 'label' => $name . '’' . $suffix, 'days' => (int) $today->diff($day)->days, 'date' => $date];
 }
