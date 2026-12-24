@@ -78,11 +78,87 @@
         var koyu = kok.getAttribute('data-tema-etkin') !== 'koyu';
         kok.setAttribute('data-tema', koyu ? 'koyu' : 'acik');
         try { localStorage.setItem('ahi-tema', koyu ? 'koyu' : 'acik'); } catch (err) {}
-        temaUygula(koyu);
+        // Destekleyen tarayıcıda renkler birden değil, yumuşak geçişle değişir
+        var azalt = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (document.startViewTransition && !azalt) {
+            kok.setAttribute('data-tema', koyu ? 'acik' : 'koyu');
+            document.startViewTransition(function () { kok.setAttribute('data-tema', koyu ? 'koyu' : 'acik'); temaUygula(koyu); });
+        } else {
+            temaUygula(koyu);
+        }
     });
     if (sorgu && sorgu.addEventListener) {
         sorgu.addEventListener('change', function (e) {
             if (!kok.hasAttribute('data-tema')) temaUygula(e.matches);
+        });
+    }
+
+    // ---- Hareket: sıra numaraları, görünüme girince belirme, sayıların sayarak gelmesi ----
+    var hareketYok = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function siraVer(secici, ust) {
+        document.querySelectorAll(secici).forEach(function (kap) {
+            Array.prototype.forEach.call(kap.children, function (c, i) { c.style.setProperty('--sira', Math.min(i, ust)); });
+        });
+    }
+    if (!hareketYok) {
+        siraVer('.kurs-izgara, .cini-duvar, .rozet-izgara, .izgara', 10);
+        siraVer('.gunluk', 14);
+        document.querySelectorAll('.hafta__gunler li').forEach(function (li, i) {
+            var y = li.querySelector('.yildiz');
+            if (y) y.style.setProperty('--sira', i);
+        });
+
+        // Ekranın altında kalan bölümler kaydırınca belirir. Ekranda olanlara dokunulmaz;
+        // betik çalışmazsa hiçbir şey gizli kalmaz.
+        if ('IntersectionObserver' in window) {
+            var adaylar = document.querySelectorAll('.icerik__sinir .pano, .icerik__sinir .tablo-sar, .bolum > h2, .bolum__bas, .cini, .kurs, .rozet, .dokum__soru, .acilir, .liste__satir, .bos, .ks-kutu, .yazi > h2, .yazi > table');
+            var gozcu = new IntersectionObserver(function (kayitlar) {
+                var n = 0;
+                kayitlar.forEach(function (k) {
+                    if (!k.isIntersecting) return;
+                    var el = k.target;
+                    gozcu.unobserve(el);
+                    el.style.setProperty('--sira', Math.min(n++, 6));
+                    el.classList.remove('belir-bekle');
+                    el.classList.add('belir-gel');
+                    el.addEventListener('animationend', function () { el.classList.remove('belir-gel'); }, { once: true });
+                });
+            }, { rootMargin: '0px 0px -5% 0px', threshold: 0.02 });
+            var yukseklik = window.innerHeight;
+            adaylar.forEach(function (el) {
+                if (el.closest('dialog, [hidden], .belir-bekle')) return;
+                if (el.getBoundingClientRect().top > yukseklik * 0.97) { el.classList.add('belir-bekle'); gozcu.observe(el); }
+            });
+            var hepsiniGoster = function () {
+                document.querySelectorAll('.belir-bekle').forEach(function (el) { el.classList.remove('belir-bekle'); });
+            };
+            window.addEventListener('beforeprint', hepsiniGoster);
+            // Sayfa içi bağlantıyla (#bölüm) gidilen yer gizli kalmasın
+            window.addEventListener('hashchange', hepsiniGoster);
+        }
+
+        // Sayılar: ekrandaki ölçüler sıfırdan değerine sayarak gelir
+        document.querySelectorAll('.olcu dd:not(.olcu__ek), .puan').forEach(function (el) {
+            var dugum = null;
+            for (var i = 0; i < el.childNodes.length; i++) {
+                var d = el.childNodes[i];
+                if (d.nodeType === 3 && /\d/.test(d.nodeValue)) { dugum = d; break; }
+            }
+            if (!dugum || el.getBoundingClientRect().top > window.innerHeight) return;
+            var es = dugum.nodeValue.match(/^(\D*?)(\d+)(?:,(\d+))?([\s\S]*)$/);
+            if (!es) return;
+            var hedef = parseFloat(es[2] + (es[3] ? '.' + es[3] : '')), basamak = es[3] ? es[3].length : 0;
+            if (!(hedef > 0) || hedef > 100000) return;
+            var son = dugum.nodeValue, bas = null, sure = 650 + Math.min(450, hedef * 4);
+            function yaz(v) { dugum.nodeValue = es[1] + v.toFixed(basamak).replace('.', ',') + es[4]; }
+            el.style.minWidth = el.getBoundingClientRect().width + 'px';
+            yaz(0);
+            function adim(t) {
+                if (bas === null) bas = t;
+                var p = Math.min(1, (t - bas) / sure), e = 1 - Math.pow(1 - p, 4);
+                if (p < 1) { yaz(hedef * e); requestAnimationFrame(adim); } else { dugum.nodeValue = son; el.style.minWidth = ''; }
+            }
+            setTimeout(function () { requestAnimationFrame(adim); }, 160);
         });
     }
 

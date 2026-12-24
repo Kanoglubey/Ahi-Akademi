@@ -64,3 +64,19 @@
 
 /* hidden niteliği, display veren bileşen sınıflarına yenilmesin */
 .pencere [hidden] { display: none; }
+
+/* Telefon: kullanıcı tablosu satırları karta döner; yana kaydırma ve boş yüksek satır kalmaz */
+@media (max-width: 700px) {
+    .kisi-tablo, .kisi-tablo tbody { display: block; }
+    .kisi-tablo thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .kisi-tablo tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--b-3); padding: var(--b-4); border-bottom: 1px solid var(--cizgi); }
+    .kisi-tablo tbody tr:last-child { border-bottom: 0; }
+    .kisi-tablo td { display: block; padding: 0; border: 0; min-width: 0; }
+    .kisi-tablo td.kisi-ek { display: none; }
+    .kisi-tablo td:nth-child(3), .kisi-tablo td:last-child { grid-column: 1 / -1; }
+    .kisi-tablo td:nth-child(3):not(:has(.ders-dizi)) { display: none; }
+    .kisi-tablo .tablo__eylem { justify-content: flex-start; }
+    .kisi-tablo .tablo__eylem .dugme { flex: 1 1 auto; justify-content: center; }
+    .kisi small { overflow-wrap: normal; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .kisi > div { min-width: 0; }
+}

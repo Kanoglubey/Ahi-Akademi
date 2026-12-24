@@ -18,11 +18,11 @@
 /* Sınav geçmişi: dil başına açılır bölüm */
 .acilir { border: 1px solid var(--cizgi); border-radius: var(--kose-buyuk); background: var(--kirec); }
 .acilir + .acilir { margin-top: var(--b-3); }
-.acilir > summary { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--b-2) var(--b-4); min-height: 52px; padding: var(--b-3) var(--b-4); cursor: pointer; font-weight: 600; list-style: none; border-radius: var(--kose-buyuk); }
+.acilir > summary { display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between; gap: var(--b-2) var(--b-4); min-height: 52px; padding: var(--b-3) var(--b-4); cursor: pointer; font-weight: 600; list-style: none; border-radius: var(--kose-buyuk); }
 .acilir > summary::-webkit-details-marker { display: none; }
 .acilir > summary::after { content: "\f078"; font: var(--fa-font-solid); font-size: var(--t-xs); color: var(--mangan-3); }
-.acilir[open] > summary::after { content: "\f077"; }
-.acilir > summary span { font-weight: 400; font-size: var(--t-sm); color: var(--mangan-3); margin-left: auto; }
+.acilir[open] > summary::after { transform: rotate(180deg); }
+.acilir > summary span { font-weight: 400; font-size: var(--t-sm); color: var(--mangan-3); margin-left: auto; min-width: 0; text-align: right; }
 .acilir .tablo-sar { border: 0; border-top: 1px solid var(--cizgi); border-radius: 0 0 var(--kose-buyuk) var(--kose-buyuk); }
 
 /* Düzenleme penceresinde ara başlık */
