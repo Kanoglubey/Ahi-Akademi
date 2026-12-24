@@ -23,7 +23,7 @@ function askClaude(string $prompt): string
     }
     require_once $autoload;
 
-    $model = (string) (app_config('anthropic_model') ?: 'claude-opus-5-6');
+    $model = (string) (app_config('anthropic_model') ?: 'claude-haiku-5-5');
 
     try {
         // Sayfa yüklenirken beklendiği için süre sınırlı tutulur ve yeniden deneme yapılmaz.

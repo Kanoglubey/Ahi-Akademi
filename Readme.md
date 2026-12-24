@@ -65,7 +65,7 @@ Gerekenler: PHP 8.1 veya üstü (`pdo_mysql`, `mbstring`, `fileinfo`), MySQL 8, 
 1. Depoyu web sunucusunun kök klasörüne koyun.
 2. Boş bir veritabanı (utf8mb4) oluşturup `database/schema.sql` dosyasını içe aktarın. Dosya tablo yapısını, dersleri, konuları, soruları ve rozetleri içerir; kullanıcı içermez.
 3. `config.example.php` dosyasını `config.local.php` adıyla kopyalayın ve doldurun: veritabanı bilgileri, `app_url`, e-posta (SMTP) bilgileri ve yapay zekâ anahtarı (`anthropic_api_key` ya da `gemini_api_key`). `config.local.php` depoya girmez.
-   Claude kullanılacaksa proje kökünde `composer install` çalıştırın (resmî Anthropic PHP kütüphanesi `vendor/` altına kurulur). Varsayılan model `claude-opus-5-6`; `anthropic_model` ile değiştirilebilir.
+   Claude kullanılacaksa proje kökünde `composer install` çalıştırın (resmî Anthropic PHP kütüphanesi `vendor/` altına kurulur). Varsayılan model `claude-haiku-5-5`; `anthropic_model` ile değiştirilebilir.
 4. `uploads/` klasörünün sunucu tarafından yazılabilir olduğundan emin olun.
 5. Siteye kayıt olun, ardından ilk yöneticiyi veritabanından atayın:
    `UPDATE users SET role = 'admin' WHERE username = '...';`
