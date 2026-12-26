@@ -71,7 +71,7 @@ $extra_css = ['css/pages/odak.css', 'css/pages/sinav.css', 'css/pages/ders.css',
 
     <section class="bolum">
         <h2>Ders bazında</h2>
-        <div class="tablo-sar"><table class="tablo">
+        <div class="tablo-sar"><table class="tablo ders-net-tablo">
             <thead><tr><th>Ders</th><th class="sag">Soru</th><th class="sag">Doğru</th><th class="sag">Yanlış</th><th class="sag">Boş</th><th class="sag">Net</th></tr></thead>
             <tbody>
                 <?php foreach ($by_lang as $name => $row): ?>

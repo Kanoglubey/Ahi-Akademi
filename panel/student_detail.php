@@ -156,7 +156,7 @@ $extra_css = ['css/pages/karne.css'];
         <section class="bolum">
             <div class="bolum__bas"><h2>Test geçmişi</h2><span class="soluk kucuk">Yeniden eskiye</span></div>
             <?php if ($attempts): ?>
-            <div class="tablo-sar"><table class="tablo">
+            <div class="tablo-sar"><table class="tablo test-tablo">
                 <thead><tr><th>Konu</th><th>Ders</th><th>Deneme</th><th>Puan</th><th class="sag">Doğru</th><th>Tarih</th></tr></thead>
                 <tbody>
                     <?php foreach ($attempts as $a): [$st, $st_text] = panel_score_status((int) $a['score']); ?>

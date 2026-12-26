@@ -79,3 +79,11 @@
     .gecmis-tablo .tablo__eylem { justify-content: stretch; }
     .gecmis-tablo .tablo__eylem .dugme { flex: 1; justify-content: center; }
 }
+
+/* Telefon: sonuç sayfasındaki ders tablosu sığar; "Soru" sütunu gizlenir (doğru + yanlış + boş zaten onu verir) */
+@media (max-width: 620px) {
+    .ders-net-tablo th, .ders-net-tablo td { padding-inline: var(--b-2); }
+    .ders-net-tablo th:first-child, .ders-net-tablo td:first-child { padding-inline-start: var(--b-4); }
+    .ders-net-tablo th:last-child, .ders-net-tablo td:last-child { padding-inline-end: var(--b-4); }
+    .ders-net-tablo th:nth-child(2), .ders-net-tablo td:nth-child(2) { display: none; }
+}

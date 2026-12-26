@@ -40,3 +40,19 @@
 .karne tbody tr:last-child th { border-bottom: 0; }
 .not + .soluk { vertical-align: middle; }
 @media (max-width: 600px) { .karne th:first-child, .karne td:first-child { min-width: 0; } }
+
+/* Telefon: öğrenci detayındaki test geçmişi karta döner; puan ve tarih yana kaydırmadan görünür */
+@media (max-width: 620px) {
+    .test-tablo, .test-tablo tbody { display: block; }
+    .test-tablo thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .test-tablo tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 6px var(--b-4); padding: var(--b-4); border-bottom: 1px solid var(--cizgi); }
+    .test-tablo tbody tr:last-child { border-bottom: 0; }
+    .test-tablo td { display: block; padding: 0; border: 0; text-align: left; }
+    .test-tablo td:nth-child(1) { grid-area: 1 / 1; font-weight: 600; }
+    .test-tablo td:nth-child(4) { grid-area: 1 / 2; justify-self: end; }
+    .test-tablo td:nth-child(2) { grid-area: 2 / 1; color: var(--mangan-2); }
+    .test-tablo td:nth-child(3) { grid-area: 2 / 2; justify-self: end; color: var(--mangan-2); }
+    .test-tablo td.sag:nth-child(5) { grid-area: 3 / 1; color: var(--mangan-2); text-align: left; }
+    .test-tablo td:nth-child(5)::after { content: " doğru"; }
+    .test-tablo td:nth-child(6) { grid-area: 3 / 2; justify-self: end; color: var(--mangan-3); font-size: var(--t-sm); }
+}
