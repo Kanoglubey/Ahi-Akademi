@@ -24,7 +24,7 @@ if (!canOpenChapter($pdo, $user_id, $chapter_id)) {
 }
 
 $stmt = $pdo->prepare("SELECT id, question_text, code_snippet, image_url, option_a, option_b, option_c, option_d, option_e
-                       FROM questions WHERE chapter_id = ? ORDER BY id");
+                       FROM questions WHERE chapter_id = ? AND style = 'konu' ORDER BY id");
 $stmt->execute([$chapter_id]);
 $sorular = $stmt->fetchAll();
 

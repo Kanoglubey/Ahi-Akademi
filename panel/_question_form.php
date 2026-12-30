@@ -77,6 +77,16 @@ $q_image = $is_edit && !empty($q['image_url']) ? app_path($q['image_url']) : '';
             <span class="alan__ipucu" id="kodIpucu">Sorunun dayandığı paragraf, tablo ya da öncüller (I, II, III). Soru kökünün üstünde, yazdığın gibi düz metin olarak gösterilir.</span>
         </div>
 
+        <div class="alan">
+            <label for="soruTarzi">Soru tarzı</label>
+            <?php $q_style = ($q['style'] ?? 'konu') === 'osym' ? 'osym' : 'konu'; ?>
+            <select class="secim" id="soruTarzi" name="style" aria-describedby="tarzIpucu">
+                <option value="konu"<?= $q_style === 'konu' ? ' selected' : '' ?>>Konu testi sorusu</option>
+                <option value="osym"<?= $q_style === 'osym' ? ' selected' : '' ?>>ÖSYM tarzı deneme sorusu</option>
+            </select>
+            <span class="alan__ipucu" id="tarzIpucu">Konu testi soruları konunun testinde, mini ve tam denemede çıkar. ÖSYM tarzı sorular yalnızca ÖSYM tarzı denemede çıkar. Gerçek sınav sorusu ekleme; soruların telif hakkı ÖSYM'dedir.</span>
+        </div>
+
         <div class="form-eylem">
             <button class="dugme dugme--ana" type="submit" name="<?= e($qf['submit_name']) ?>" value="1"><?= e($qf['submit_label']) ?></button>
             <a class="dugme" href="<?= e($qf['cancel_url']) ?>">Vazgeç</a>

@@ -1,0 +1,30 @@
+/* Sınav rehberi (sinav_rehberi.php) */
+.rehber-not { margin: var(--b-5) 0 0; max-width: 62ch; color: var(--mangan-2); }
+.rehber-tablo + .rehber-tablo { margin-top: var(--b-5); }
+.rehber-tablo caption { caption-side: top; text-align: left; padding: var(--b-4) var(--b-4) var(--b-2); font: 700 var(--t-md)/1.3 var(--font-baslik); color: var(--mangan); }
+.rehber-ana td { font-weight: 600; }
+.rehber-ana td a { color: inherit; text-decoration-color: var(--cizgi-koyu); text-underline-offset: 3px; }
+.rehber-alt td { color: var(--mangan-2); font-size: var(--t-sm); padding-block: var(--b-2); }
+.rehber-alt td:first-child { padding-inline-start: var(--b-6); }
+.rehber-kaynak { margin-top: var(--b-4); max-width: 75ch; }
+.rehber-giris { max-width: 68ch; margin-bottom: var(--b-4); }
+
+.rehber-deneme { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--b-5); }
+.rehber-deneme p { margin: 0; max-width: 62ch; }
+.rehber-deneme p + p { margin-top: var(--b-3); }
+
+.rehber-liste { list-style: none; margin: 0; padding: 0; background: var(--kirec); border-radius: var(--kose-buyuk); box-shadow: var(--kart-golge); overflow: hidden; }
+.rehber-liste li + li { border-top: 1px solid var(--cizgi); }
+.rehber-liste a { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr) auto; align-items: center; gap: var(--b-4); padding: var(--b-4) var(--b-5); min-height: 56px; color: inherit; text-decoration: none; }
+.rehber-liste a:hover { background: color-mix(in srgb, var(--kobalt) 6%, transparent); }
+.rehber-liste a:active { background: color-mix(in srgb, var(--kobalt) 12%, transparent); }
+.rehber-liste__yil { font: 700 var(--t-lg)/1 var(--font-baslik); font-variant-numeric: tabular-nums; }
+.rehber-liste__ad small { display: block; margin-top: 2px; font-size: var(--t-sm); color: var(--mangan-3); }
+.rehber-liste i { color: var(--mangan-3); font-size: var(--t-sm); }
+
+@media (max-width: 620px) {
+    .rehber-deneme { grid-template-columns: 1fr; }
+    .rehber-deneme .dugme { justify-content: center; }
+    .rehber-liste a { grid-template-columns: 3.5rem minmax(0, 1fr) auto; gap: var(--b-3); padding-inline: var(--b-4); }
+    .rehber-alt td:first-child { padding-inline-start: var(--b-5); }
+}

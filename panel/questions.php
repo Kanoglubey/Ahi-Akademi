@@ -27,8 +27,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             panel_redirect($form_url, 'error', $img['error']);
         }
 
-        $stmt = $pdo->prepare("INSERT INTO questions (chapter_id, question_text, code_snippet, image_url, option_a, option_b, option_c, option_d, option_e, correct_option, explanation) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
-        $stmt->execute([$d['chapter_id'], $d['question_text'], $d['code_snippet'], $img['path'], $d['option_a'], $d['option_b'], $d['option_c'], $d['option_d'], $d['option_e'], $d['correct_option'], $d['explanation']]);
+        $stmt = $pdo->prepare("INSERT INTO questions (chapter_id, question_text, code_snippet, image_url, option_a, option_b, option_c, option_d, option_e, correct_option, explanation, style) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
+        $stmt->execute([$d['chapter_id'], $d['question_text'], $d['code_snippet'], $img['path'], $d['option_a'], $d['option_b'], $d['option_c'], $d['option_d'], $d['option_e'], $d['correct_option'], $d['explanation'], $d['style']]);
         panel_redirect($self . '?chapter_id=' . $d['chapter_id'], 'success', 'Soru eklendi.');
     }
 
@@ -213,8 +213,10 @@ $extra_css = ['css/pages/ders.css', 'css/pages/editor.css'];
                                 <?php endforeach; ?>
                             </ol>
                             <?php $no_explanation = trim((string) $q['explanation']) === ''; ?>
-                            <?php if ($q['code_snippet'] || $q['image_url'] || $no_explanation): ?>
+                            <?php $is_osym = ($q['style'] ?? 'konu') === 'osym'; ?>
+                            <?php if ($q['code_snippet'] || $q['image_url'] || $no_explanation || $is_osym): ?>
                             <div class="soru-ek">
+                                <?php if ($is_osym): ?><span class="etiketcik etiketcik--firuze"><i class="fa-solid fa-stopwatch" aria-hidden="true"></i>ÖSYM tarzı</span><?php endif; ?>
                                 <?php if ($no_explanation): ?><span class="etiketcik etiketcik--kiremit"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>Çözümü yok</span><?php endif; ?>
                                 <?php if ($q['code_snippet']): ?><span class="etiketcik"><i class="fa-solid fa-align-left" aria-hidden="true"></i>Ek metin var</span><?php endif; ?>
                                 <?php if ($q['image_url']): ?><span class="etiketcik"><i class="fa-solid fa-image" aria-hidden="true"></i>Görsel var</span><?php endif; ?>

@@ -1264,10 +1264,14 @@ function renderReviewItem(array $item, $no, $tools = null, $open_solution = fals
 // Süreli deneme
 // ==========================================
 
-// Dağılım: languages.id => soru sayısı
+// Dağılım: languages.id => soru sayısı. style: havuzun alındığı soru tarzı (questions.style).
 const MOCK_EXAM_TYPES = [
-    'mini' => ['label' => 'Mini deneme', 'minutes' => 25, 'dist' => [1 => 5, 2 => 5, 3 => 4, 4 => 3, 5 => 2, 6 => 1]],
-    'tam' => ['label' => 'Tam deneme', 'minutes' => 130, 'dist' => [1 => 30, 2 => 30, 3 => 27, 4 => 18, 5 => 9, 6 => 6]],
+    'mini' => ['label' => 'Mini deneme', 'minutes' => 25, 'style' => 'konu', 'dist' => [1 => 5, 2 => 5, 3 => 4, 4 => 3, 5 => 2, 6 => 1]],
+    'tam' => ['label' => 'Tam deneme', 'minutes' => 130, 'style' => 'konu', 'dist' => [1 => 30, 2 => 30, 3 => 27, 4 => 18, 5 => 9, 6 => 6]],
+    // Yalnızca ÖSYM tarzı sorulardan (questions.style = 'osym') kurulur
+    'osym' => ['label' => 'ÖSYM tarzı deneme', 'minutes' => 130, 'style' => 'osym',
+        'note' => 'Soru kalıpları ve konu ağırlıkları gerçek sınava göre kuruldu: paragraf, öncüllü ve çıkarım soruları. Soruların hepsi özgündür, çıkmış soru değildir.',
+        'dist' => [1 => 30, 2 => 30, 3 => 27, 4 => 18, 5 => 9, 6 => 6]],
 ];
 // Süre bittikten sonra gelen son isteğe tanınan pay (ağ gecikmesi)
 const MOCK_EXAM_GRACE_SEC = 15;
@@ -1277,8 +1281,10 @@ const MOCK_EXAM_GRACE_SEC = 15;
 function mockExamAvailability($pdo, $type)
 {
     $def = MOCK_EXAM_TYPES[$type];
-    $counts = $pdo->query("SELECT c.language_id, COUNT(*) FROM questions q JOIN chapters c ON c.id = q.chapter_id GROUP BY c.language_id")
-        ->fetchAll(PDO::FETCH_KEY_PAIR);
+    $stmt = $pdo->prepare("SELECT c.language_id, COUNT(*) FROM questions q JOIN chapters c ON c.id = q.chapter_id
+                           WHERE (? = '' OR q.style = ?) GROUP BY c.language_id");
+    $stmt->execute([$def['style'] ?? '', $def['style'] ?? '']);
+    $counts = $stmt->fetchAll(PDO::FETCH_KEY_PAIR);
     $per_lang = [];
     $have = 0;
     foreach ($def['dist'] as $lang_id => $need) {
@@ -1298,7 +1304,7 @@ function mockExamAvailability($pdo, $type)
 // Tam deneme yalnızca dağılımın tamamı karşılanıyorsa başlar; mini eldeki sorularla başlar.
 function mockExamCanStart($type, array $availability)
 {
-    return $type === 'tam' ? $availability['have'] >= $availability['need'] : $availability['have'] > 0;
+    return $type === 'mini' ? $availability['have'] > 0 : $availability['have'] >= $availability['need'];
 }
 
 // Öğrencinin bitmemiş denemesi (en fazla bir tane olur) ya da null
@@ -1322,13 +1328,22 @@ function mockExamCreate($pdo, $user_id, $type)
         return null;
     }
     $ids = [];
-    $stmt = $pdo->prepare("SELECT q.id FROM questions q JOIN chapters c ON c.id = q.chapter_id WHERE c.language_id = ?");
+    $style = MOCK_EXAM_TYPES[$type]['style'] ?? '';
+    $stmt = $pdo->prepare("SELECT q.id FROM questions q JOIN chapters c ON c.id = q.chapter_id
+                           WHERE c.language_id = ? AND (? = '' OR q.style = ?) ORDER BY c.list_order, c.id, q.id");
     foreach ($availability['per_lang'] as $lang_id => $info) {
         if ($info['have'] < 1) {
             continue;
         }
-        $stmt->execute([$lang_id]);
+        $stmt->execute([$lang_id, $style, $style]);
         $pool = array_map('intval', $stmt->fetchAll(PDO::FETCH_COLUMN));
+        if ($style === 'osym') {
+            // Konu sırası korunur (ortak öncüllü sorular art arda kalır); havuz büyükse rastgele alt küme seçilir
+            $keys = (array) array_rand($pool, min($info['have'], count($pool)));
+            sort($keys);
+            $ids = array_merge($ids, array_map(fn($k) => $pool[$k], $keys));
+            continue;
+        }
         shuffle($pool);
         $ids = array_merge($ids, array_slice($pool, 0, $info['have']));
     }

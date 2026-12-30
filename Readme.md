@@ -27,6 +27,8 @@ Sürüm durumu: **beta**. PHP 8 ve MySQL 8 ile yazılmıştır, çatı (framewor
 - 6 ders, 77 konu: her konuda anlatım, çözümlü örnek ve 10 soruluk konu testi
 - Test sonunda her sorunun çözümü; 70 ve üstü alınca sıradaki konu açılır
 - Süreli deneme: mini (20 soru, 25 dakika) ve tam (120 soru, 130 dakika), net hesabıyla
+- ÖSYM tarzı deneme: gerçek sınavın dağılımıyla 120 özgün soru (paragraf, öncüllü, ortak senaryolu mantık soruları), çözümleriyle
+- Sınav rehberi: ÖSYM kılavuzundaki resmî soru ağırlıkları ve ÖSYM'nin yayımladığı kitapçıkların bağlantıları
 - Yanlışlarım: yanlış yapılan sorular birikir, doğru çözülünce listeden çıkar
 - Soru kaydetme ve hatalı soruyu bildirme
 - İstatistik: günlük çözülen soru, deneme netleri, ders bazında ilerleme, zorlanılan konular
@@ -51,7 +53,7 @@ Sürüm durumu: **beta**. PHP 8 ve MySQL 8 ile yazılmıştır, çatı (framewor
 
 ## İçerik durumu
 
-77 konunun hepsinde anlatım ve 10'ar çözümlü soru vardır (toplam 770 soru). Sorular özgündür, ÖSYM sorularından kopyalanmamıştır. Matematik ve sözel mantık sorularının cevapları programla yeniden hesaplanarak doğrulanmıştır.
+77 konunun hepsinde anlatım ve 10'ar çözümlü soru vardır (770 soru). Buna ek olarak ÖSYM tarzı deneme için 120 soru bulunur; toplam 890 soru. Sorular özgündür, ÖSYM sorularından kopyalanmamıştır: gerçek sınav sorularının telif hakkı ÖSYM'dedir, sitede yalnızca ÖSYM'nin kendi sayfalarına bağlantı verilir. Matematik ve sözel mantık sorularının cevapları programla yeniden hesaplanarak doğrulanmıştır. ÖSYM tarzı 120 sorunun tamamı, cevap anahtarını görmeden yapılan ikinci bir çözümle karşılaştırılmıştır.
 
 Yayına almadan önce yapılması gerekenler:
 

@@ -42,8 +42,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $image_url = null;
     }
 
-    $stmt = $pdo->prepare("UPDATE questions SET chapter_id=?, question_text=?, code_snippet=?, image_url=?, option_a=?, option_b=?, option_c=?, option_d=?, option_e=?, correct_option=?, explanation=? WHERE id=?");
-    $stmt->execute([$d['chapter_id'], $d['question_text'], $d['code_snippet'], $image_url, $d['option_a'], $d['option_b'], $d['option_c'], $d['option_d'], $d['option_e'], $d['correct_option'], $d['explanation'], $q_id]);
+    $stmt = $pdo->prepare("UPDATE questions SET chapter_id=?, question_text=?, code_snippet=?, image_url=?, option_a=?, option_b=?, option_c=?, option_d=?, option_e=?, correct_option=?, explanation=?, style=? WHERE id=?");
+    $stmt->execute([$d['chapter_id'], $d['question_text'], $d['code_snippet'], $image_url, $d['option_a'], $d['option_b'], $d['option_c'], $d['option_d'], $d['option_e'], $d['correct_option'], $d['explanation'], $d['style'], $q_id]);
     panel_redirect($self, 'success', 'Soru kaydedildi.');
 }
 

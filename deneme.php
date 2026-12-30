@@ -105,7 +105,7 @@ $extra_css = ['css/pages/deneme.css'];
                 <?php $av = $t['availability']; ?>
                 <section class="pano deneme-tur">
                     <div class="pano__bas"><h2><?= e($t['label']) ?></h2><?php if ($t['my_best'] !== null): ?><span class="etiketcik etiketcik--firuze">En iyi netin <?= e(formatNet($t['my_best'])) ?></span><?php endif; ?></div>
-                    <p><?= $av['need'] ?> soru, <?= (int) $t['minutes'] ?> dakika.</p>
+                    <p><?= $av['need'] ?> soru, <?= (int) $t['minutes'] ?> dakika.<?= isset($t['note']) ? ' ' . e($t['note']) : '' ?></p>
                     <ul class="deneme-dagilim">
                         <?php foreach ($av['per_lang'] as $lang_id => $info): ?>
                             <li><span><?= e($lang_names[$lang_id] ?? 'Ders ' . $lang_id) ?></span><span class="sayi"><?= $info['have'] < $info['need'] ? $info['have'] . ' / ' . $info['need'] : $info['need'] ?> soru</span></li>
@@ -114,8 +114,8 @@ $extra_css = ['css/pages/deneme.css'];
 
                     <?php if ($av['have'] < $av['need']): ?>
                         <p class="deneme-eksik"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><span>
-                            <?php if ($key === 'tam'): ?>
-                                Tam deneme için soru havuzu henüz yeterli değil: <?= $av['need'] ?> sorudan <?= $av['have'] ?> tanesi var. Havuz tamamlanınca açılır.
+                            <?php if ($key !== 'mini'): ?>
+                                <?= e($t['label']) ?> için soru havuzu henüz yeterli değil: <?= $av['need'] ?> sorudan <?= $av['have'] ?> tanesi var. Havuz tamamlanınca açılır.
                             <?php elseif ($t['can_start']): ?>
                                 Havuzda <?= $av['need'] ?> sorudan <?= $av['have'] ?> tanesi var. Deneme <?= $av['have'] ?> soruyla ve <?= e(formatDuration($av['duration_sec'])) ?> süreyle başlar.
                             <?php else: ?>

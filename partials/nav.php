@@ -54,6 +54,7 @@ if ($__role === 'admin') {
         ['learn', 'Konularım', 'index.php', 'fa-book-open'],
         ['exam', 'Deneme', 'deneme.php', 'fa-stopwatch'],
         ['mistakes', 'Yanlışlarım', 'yanlislarim.php', 'fa-rotate-left'],
+        ['guide', 'Sınav rehberi', 'sinav_rehberi.php', 'fa-compass'],
         ['saved', 'Kaydedilenler', 'kaydedilenler.php', 'fa-bookmark'],
         ['stats', 'İstatistik', 'istatistik.php', 'fa-chart-line'],
         ['assignments', 'Ödevler', 'assignments.php', 'fa-clipboard-list'],

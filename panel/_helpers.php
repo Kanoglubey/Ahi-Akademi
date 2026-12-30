@@ -176,6 +176,8 @@ function panel_question_input()
         'question_text' => panel_post_str('question_text'),
         'code_snippet' => isset($_POST['code_snippet']) && is_string($_POST['code_snippet']) && trim($_POST['code_snippet']) !== '' ? $_POST['code_snippet'] : null,
         'correct_option' => strtolower(panel_post_str('correct_option')),
+        // Soru tarzı: konu testi sorusu ya da ÖSYM tarzı deneme sorusu
+        'style' => panel_post_str('style') === 'osym' ? 'osym' : 'konu',
     ];
     foreach (['a', 'b', 'c', 'd'] as $o) {
         $data['option_' . $o] = panel_post_str('option_' . $o);
