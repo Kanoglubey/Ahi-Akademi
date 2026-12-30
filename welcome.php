@@ -4,7 +4,8 @@ require 'db.php';
 require 'functions.php';
 
 $flash = flash_get();
-$logged_in = isset($_SESSION['user_id']);
+// Yönetimdeki önizleme, sayfayı giriş yapmamış ziyaretçinin gördüğü haliyle gösterir (?onizleme=1)
+$logged_in = isset($_SESSION['user_id']) && !isset($_GET['onizleme']);
 
 // Dersler ve konu sayıları
 try {
@@ -25,7 +26,7 @@ try {
 } catch (PDOException $e) {
     $settings = [];
 }
-$hero_subtitle = trim($settings['hero_subtitle'] ?? '') ?: 'Ahi Akademi, KPSS Genel Yetenek ve Genel Kültür için bir hazırlık okulu. Konuyu oku, örneği çöz, testi geç; sıradaki konu o zaman açılır.';
+$hero_subtitle = trim($settings['hero_subtitle'] ?? '') ?: 'Ahi Akademi, KPSS Genel Yetenek ve Genel Kültür için bir hazırlık okulu. Konuyu oku, örneği çöz, testi geç; sonraki konunun testi açılır.';
 $cta_primary = trim($settings['cta_primary'] ?? '') ?: 'Kayıt ol';
 $cta_secondary = trim($settings['cta_secondary'] ?? '') ?: 'Giriş yap';
 
@@ -47,7 +48,7 @@ $extra_css = ['css/pages/karsilama.css'];
 <html lang="tr">
 <head>
     <?php include __DIR__ . '/partials/head.php'; ?>
-    <meta name="description" content="Ahi Akademi: KPSS Genel Yetenek ve Genel Kültür için <?= (int) $language_count ?> ders, <?= (int) $lesson_count ?> konu. Oku, çöz, testi geç; sıradaki konu o zaman açılır.">
+    <meta name="description" content="Ahi Akademi: KPSS Genel Yetenek ve Genel Kültür için <?= (int) $language_count ?> ders, <?= (int) $lesson_count ?> konu. Oku, çöz, testi geç; sonraki konunun testi açılır.">
     <script>document.documentElement.classList.add('js');</script>
     <script src="js/karsilama.js?v=<?= @filemtime(__DIR__ . '/js/karsilama.js') ?>" defer></script>
 </head>
@@ -94,7 +95,7 @@ $extra_css = ['css/pages/karsilama.css'];
     </div>
     <div class="ks-soru" data-sinav>
         <p class="ks-soru__ust"><span>Türkçe · Sözcükte Anlam</span><span data-sinav-durum>Bir şık seç</span></p>
-        <p class="ks-soru__metin" id="ks-soru">“Toplantıda <strong>keskin</strong> bir dille konuştu.” cümlesinde koyu yazılan sözcük hangi anlamda kullanılmıştır?</p>
+        <p class="ks-soru__metin" id="ks-soru">“Toplantıda <strong>keskin</strong> bir dille konuştu.” cümlesinde altı çizili sözcük hangi anlamda kullanılmıştır?</p>
         <div class="ks-soru__secenekler" role="radiogroup" aria-labelledby="ks-soru">
             <label class="secenek"><input type="radio" name="ks-cevap" value="a"><span class="secenek__kutu"><span class="secenek__harf">A</span>Gerçek anlam</span></label>
             <label class="secenek"><input type="radio" name="ks-cevap" value="b" data-dogru><span class="secenek__kutu"><span class="secenek__harf">B</span>Mecaz anlam</span></label>
@@ -125,7 +126,7 @@ $extra_css = ['css/pages/karsilama.css'];
             <h3>Telefonda da aynı.</h3>
             <p>Otobüste bir konu testi, evde tablette deneme.</p>
             <figure class="ks-cihaz ks-cihaz--telefon">
-                <img src="assets/ekran/test.jpeg" width="1000" height="1600" alt="Telefonda konu testi ekranı: bir soru ve beş şık.">
+                <img src="assets/ekran/test.jpeg" width="780" height="2480" alt="Telefonda konu testi ekranı: bir soru ve beş şık.">
             </figure>
         </article>
 
@@ -158,7 +159,7 @@ $extra_css = ['css/pages/karsilama.css'];
 <section class="ks-iletisim" id="iletisim">
     <div class="ks-iletisim__sol">
         <h2>Bize yaz.</h2>
-        <p>Öneri, hata bildirimi ya da okulun için iş birliği. Mesajını okuyup e-postayla yanıtlıyoruz.</p>
+        <p>Öneri, hata bildirimi ya da okulun için iş birliği. Mesajını okuyup e&#8209;postayla yanıtlıyoruz.</p>
     </div>
     <form class="ks-iletisim__form" action="contact_submit.php" method="post">
         <?php if ($flash): ?>
@@ -171,7 +172,7 @@ $extra_css = ['css/pages/karsilama.css'];
         <?php // Botlar için tuzak alan: insanlar görmez, dolu gelirse mesaj gönderilmez. ?>
         <div class="gorunmez" aria-hidden="true"><label>Web siteniz <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
         <div class="alan"><label for="ks-ad">Adın soyadın</label><input class="girdi" id="ks-ad" type="text" name="name" maxlength="100" autocomplete="name" required></div>
-        <div class="alan"><label for="ks-eposta">E-posta adresin</label><input class="girdi" id="ks-eposta" type="email" name="email" maxlength="100" autocomplete="email" required></div>
+        <div class="alan"><label for="ks-eposta">E&#8209;posta adresin</label><input class="girdi" id="ks-eposta" type="email" name="email" maxlength="100" autocomplete="email" required></div>
         <div class="alan"><label for="ks-mesaj">Mesajın</label><textarea class="metin" id="ks-mesaj" name="message" minlength="10" maxlength="3000" required></textarea><span class="alan__ipucu">En az 10 karakter.</span></div>
         <button class="dugme dugme--ana" type="submit">Mesajı gönder</button>
     </form>

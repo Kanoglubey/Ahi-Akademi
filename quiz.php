@@ -18,7 +18,7 @@ if (!$chapter) {
 $back_url = 'index.php?lang_id=' . (int) $chapter['language_id'];
 
 if (!canOpenChapter($pdo, $user_id, $chapter_id)) {
-    flash_set('error', 'Bu konu kilitli. Önce önceki konuların testini geç.');
+    flash_set('error', 'Bu test kilitli. Önce önceki konuların testini geç; konu anlatımını şimdi de okuyabilirsin.');
     header("Location: $back_url");
     exit;
 }
@@ -95,10 +95,10 @@ $extra_css = ['css/pages/odak.css', 'css/pages/sinav.css', 'css/pages/ders.css']
             <?php foreach ($sorular as $index => $soru): ?>
                 <fieldset class="soru" data-soru="<?= $index ?>"<?= $index === 0 ? '' : ' hidden' ?>>
                     <?php // Sıra KPSS düzeninde: ek metin / öncül, soru kökü, görsel, şıklar. ?>
-                    <legend tabindex="-1"><span class="soru__no">Soru <?= $index + 1 ?> / <?= $total ?></span></legend>
+                    <legend tabindex="-1"><span class="gorunmez">Soru <?= $index + 1 ?> / <?= $total ?></span></legend>
 
                     <?php if (trim((string) $soru['code_snippet']) !== ''): ?>
-                        <?php // Ek metin / öncül: öğretmenin düzenleyiciyle yazdığı HTML'dir; bilerek ham basılır. ?>
+                        <?php // Ek metin / öncül düz metindir; satır sonları CSS ile korunur. ?>
                         <div class="yazi soru__kod"><?= e($soru['code_snippet']) ?></div>
                     <?php endif; ?>
 

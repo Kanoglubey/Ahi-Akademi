@@ -186,7 +186,7 @@ foreach ($languages as $l) {
                 <tr>
                     <th scope="row">
                         <a class="karne__ogrenci" href="<?= e($detail_url) ?>">
-                            <img class="avatar avatar--kucuk" src="<?= getAvatar($stu['avatar'], $stu['username']) ?>" alt=""><?= e($stu['username']) ?>
+                            <img class="avatar avatar--kucuk" src="<?= getAvatar($stu['avatar'], $stu['username']) ?>" alt=""><span class="karne__ad" title="<?= e($stu['username']) ?>"><?= e($stu['username']) ?></span>
                         </a>
                     </th>
                     <?php foreach ($chapters as $ch): ?>

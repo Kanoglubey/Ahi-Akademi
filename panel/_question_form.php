@@ -30,7 +30,7 @@ $q_image = $is_edit && !empty($q['image_url']) ? app_path($q['image_url']) : '';
             <textarea class="metin" id="questionText" name="question_text" rows="3" required><?= e($q['question_text'] ?? '') ?></textarea>
         </div>
 
-        <div class="form-izgara">
+        <div class="sik-dizi">
             <?php foreach (['a', 'b', 'c', 'd'] as $o): ?>
             <div class="alan">
                 <label for="opt<?= strtoupper($o) ?>"><?= strtoupper($o) ?> şıkkı</label>
@@ -79,12 +79,13 @@ $q_image = $is_edit && !empty($q['image_url']) ? app_path($q['image_url']) : '';
 
         <div class="alan">
             <label for="soruTarzi">Soru tarzı</label>
-            <?php $q_style = ($q['style'] ?? 'konu') === 'osym' ? 'osym' : 'konu'; ?>
+            <?php $q_style = isset(QUESTION_STYLES[$q['style'] ?? '']) ? $q['style'] : 'konu'; ?>
             <select class="secim" id="soruTarzi" name="style" aria-describedby="tarzIpucu">
-                <option value="konu"<?= $q_style === 'konu' ? ' selected' : '' ?>>Konu testi sorusu</option>
-                <option value="osym"<?= $q_style === 'osym' ? ' selected' : '' ?>>ÖSYM tarzı deneme sorusu</option>
+                <?php foreach (QUESTION_STYLES as $style_key => $style_label): ?>
+                    <option value="<?= e($style_key) ?>"<?= $q_style === $style_key ? ' selected' : '' ?>><?= e($style_label) ?></option>
+                <?php endforeach; ?>
             </select>
-            <span class="alan__ipucu" id="tarzIpucu">Konu testi soruları konunun testinde, mini ve tam denemede çıkar. ÖSYM tarzı sorular yalnızca ÖSYM tarzı denemede çıkar. Gerçek sınav sorusu ekleme; soruların telif hakkı ÖSYM'dedir.</span>
+            <span class="alan__ipucu" id="tarzIpucu">Konu testi soruları konunun testinde, mini ve tam denemede çıkar. ÖSYM tarzı sorular yalnızca seçtiğin denemede çıkar; her denemede 120 soru vardır. Gerçek sınav sorusu ekleme; soruların telif hakkı ÖSYM'dedir.</span>
         </div>
 
         <div class="form-eylem">

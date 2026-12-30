@@ -23,11 +23,11 @@ $extra_css = ['css/pages/belge.css'];
 
     <h2>Hangi verileri tutuyoruz?</h2>
     <ul>
-        <li><strong>Hesap bilgileri:</strong> ad soyad, kullanıcı adı, e-posta adresi, profilinde kendin yazdıysan doğum tarihi ve telefon, ve şifrenin geri döndürülemez özeti. Şifrenin kendisini saklamayız ve göremeyiz.</li>
+        <li><strong>Hesap bilgileri:</strong> ad soyad, kullanıcı adı, e&#8209;posta adresi, profilinde kendin yazdıysan doğum tarihi ve telefon, ve şifrenin geri döndürülemez özeti. Şifrenin kendisini saklamayız ve göremeyiz.</li>
         <li><strong>Çalışma kayıtları:</strong> geçtiğin konular, test ve deneme sonuçların, yanlış yaptığın sorular, XP ve rozetlerin, giriş yaptığın tarihler.</li>
         <li><strong>Senin eklediklerin:</strong> profil fotoğrafın ve tanıtım yazın, arkadaşlık bağlantıların, ödev olarak yüklediğin dosyalar.</li>
         <li><strong>Güvenlik kayıtları:</strong> hatalı giriş denemelerinde kullanıcı adı ve IP adresi. Şifre deneme saldırılarını durdurmak için kısa süre tutulur.</li>
-        <li><strong>İletişim mesajları:</strong> formdan yazdığın ad, e-posta ve mesaj bize e-postayla ulaşır.</li>
+        <li><strong>İletişim mesajları:</strong> formdan yazdığın ad, e&#8209;posta ve mesaj bize e&#8209;postayla ulaşır.</li>
     </ul>
 
     <h2>Neden tutuyoruz?</h2>
@@ -35,15 +35,15 @@ $extra_css = ['css/pages/belge.css'];
 
     <h2>Kimler görebilir?</h2>
     <ul>
-        <li>Kullanıcı adın, profil fotoğrafın, mertebe ve XP bilgin liderlik tablosunda ve herkese açık profilinde diğer üyelere görünür. E-posta adresin görünmez.</li>
+        <li>Kullanıcı adın, profil fotoğrafın, mertebe ve XP bilgin liderlik tablosunda ve herkese açık profilinde diğer üyelere görünür. E&#8209;posta adresin görünmez.</li>
         <li>Öğretmenler yalnızca kendilerine atanmış derslerdeki öğrenci sonuçlarını ve ödevlerini görür.</li>
         <li>Yöneticiler hesap yönetimi için üye listesini görür.</li>
     </ul>
 
     <h2>Dışarıdan aldığımız hizmetler</h2>
     <ul>
-        <li>Şifre sıfırlama ve iletişim e-postaları bir e-posta sağlayıcısı üzerinden gönderilir.</li>
-        <li>Konu testi sonucunda gösterilen yapay zekâ yorumu için yalnızca test sonucun (konu adı, doğru ve yanlış sayın, yanlış yaptığın sorular) bir yapay zekâ hizmetine gönderilir; adın ve e-posta adresin gönderilmez.</li>
+        <li>Şifre sıfırlama ve iletişim e&#8209;postaları bir e&#8209;posta sağlayıcısı üzerinden gönderilir.</li>
+        <li>Konu testi sonucunda gösterilen yapay zekâ yorumu için yalnızca test sonucun (konu adı, doğru ve yanlış sayın, yanlış yaptığın sorular) bir yapay zekâ hizmetine gönderilir; adın ve e&#8209;posta adresin gönderilmez.</li>
         <li>Yazı tipi ve simge dosyaları Google Fonts ve cdnjs üzerinden yüklenir; bu sırada tarayıcın o sunuculara bağlanır.</li>
     </ul>
 

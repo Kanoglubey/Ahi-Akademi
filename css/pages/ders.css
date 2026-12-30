@@ -94,13 +94,14 @@
 
 /* Bilgi notu */
 .yazi .info-note, .yazi .info-box {
-    display: flex; gap: var(--b-3); align-items: flex-start;
     margin-inline: 0; padding: var(--b-3) var(--b-4);
     border: 0; border-left: 4px solid var(--firuze);
     border-radius: 0 var(--kose) var(--kose) 0;
     background: var(--firuze-acik); color: var(--mangan);
     font-size: var(--t-md); line-height: 1.55;
 }
+/* Simgeli eski notlar: simge solda, metin kendi sütununda. Simgesiz not düz paragraf gibi akar. */
+.yazi .info-note:has(> i), .yazi .info-box:has(> i) { display: flex; gap: var(--b-3); align-items: flex-start; }
 .yazi .info-note > i, .yazi .info-box > i { color: var(--firuze-koyu); margin-top: 4px; flex: none; }
 .yazi .info-note > div, .yazi .info-box > div { min-width: 0; }
 
@@ -176,3 +177,5 @@
 .yazi h3 { font-size: var(--t-lg); }
 .yazi h4 { font-size: var(--t-md); }
 .yazi > :first-child { margin-top: 0; }
+/* Telefon: konu sonundaki düğmeler aynı genişlikte */
+@media (max-width: 560px) { .okuma__son .sira .dugme { width: 100%; justify-content: center; font-size: var(--t-md); } }

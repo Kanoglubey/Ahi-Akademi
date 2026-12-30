@@ -11,6 +11,9 @@
 .pano--koyu .ilerleme { background: rgba(255, 255, 255, .18); }
 .pano--koyu .ilerleme > span { background: var(--pirinc-parlak); }
 
+/* Profildeki son rozetler tek satırda dörtlü durur */
+.pano > .rozet-izgara { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); }
+
 /* Dil satırı: simge + ad + ilerleme */
 .profil-dil { flex: none; width: 40px; height: 40px; display: grid; place-items: center; border-radius: var(--kose); background: var(--kirec-2); border: 1px solid var(--cizgi); font-size: 1.25rem; color: var(--mangan-2); }
 .profil-ilerleme { margin: 6px 0 4px; }
@@ -34,9 +37,10 @@
 .hap { min-height: 44px; }
 
 /* Günlük hedef formu */
+@media (max-width: 860px) { .hedef-form.hedef-form { max-width: none; } }
 .hedef-form { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--b-3) var(--b-4); max-width: 640px; }
 .hedef-form .alan { flex: 1 1 260px; margin: 0; }
-.hedef-form .dugme { margin-top: 30px; }
+.hedef-form .dugme { min-height: 50px; margin-top: calc(var(--t-sm) * 1.5 + 6px); }
 @media (max-width: 520px) { .hedef-form .dugme { margin-top: 0; width: 100%; } }
 
 /* Telefon: konu testi geçmişi yana kaymasın; deneme sayısı sütunu gizlenir, boşluklar daralır */
@@ -46,3 +50,4 @@
     .acilir .tablo th:last-child, .acilir .tablo td:last-child { padding-right: var(--b-4); }
     .acilir .tablo th:nth-child(4), .acilir .tablo td:nth-child(4) { display: none; }
 }
+@media (max-width: 480px) { .acilir > summary { gap: var(--b-2); } .acilir > summary span { font-size: var(--t-xs); white-space: nowrap; } }

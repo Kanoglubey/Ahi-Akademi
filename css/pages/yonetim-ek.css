@@ -28,8 +28,6 @@
     .mesaj-tarih { padding-left: calc(10px + var(--b-3)); }
 }
 
-/* Ayarlar */
-.ayar-form { max-width: 560px; }
 
 /* Soru bildirimleri */
 .bildirim { display: grid; gap: var(--b-3); padding: var(--b-4) 0; border-bottom: 1px solid var(--cizgi); }

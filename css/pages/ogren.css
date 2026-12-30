@@ -15,7 +15,7 @@
 .hafta__bugun { color: #fff !important; }
 
 /* Dil kartları */
-.kurs-izgara { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: var(--b-3); }
+.kurs-izgara { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: var(--b-3); }
 .kurs { align-content: start; grid-template-rows: auto 1fr auto auto; }
 
 /* Çini duvarı: durum satırı ve simgeler */
@@ -26,7 +26,7 @@
 .duvar-ozet .ilerleme { margin-top: var(--b-2); }
 
 .dil-bas { display: flex; align-items: center; gap: var(--b-3); }
-.dil-bas .kurs__simge { width: 52px; height: 52px; font-size: 1.4rem; }
+.dil-bas .kurs__simge { width: 45px; height: 45px; font-size: 1.25rem; }
 .ozet .olcu { align-content: start; }
 
 .kisayollar { margin-top: var(--b-4); }
@@ -39,10 +39,17 @@
 /* Özet panosu iki sıra: üstte dört ölçü yan yana, altta hedef, sınav sayacı ve haftanın günleri */
 .ozet { display: grid; gap: var(--b-5); }
 .ozet > .olcu-sirasi { display: grid; grid-template-columns: minmax(180px, 1.5fr) repeat(3, minmax(0, 1fr)); gap: var(--b-5); }
-.ozet__alt { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--b-5) var(--b-7); padding-top: var(--b-5); border-top: 1px solid rgba(255, 255, 255, .12); }
+.ozet__alt { display: grid; grid-template-columns: minmax(180px, 1.5fr) repeat(3, minmax(0, 1fr)); align-items: start; gap: var(--b-5); padding-top: var(--b-5); border-top: 1px solid rgba(255, 255, 255, .12); }
 .ozet__alt .olcu dd { font-size: var(--t-xl); }
+/* Haftanın günleri üst sıradaki "Geçilen konu" sütunuyla aynı yerden başlar */
+.ozet__alt .hafta { grid-column: 3 / -1; }
+.ozet__alt .hafta:first-child { grid-column: 1 / -1; }
+@media (max-width: 1100px) { .ozet__alt .hafta { grid-column: 2 / -1; } .ozet__alt .olcu-sirasi + .olcu-sirasi + .hafta { grid-column: 1 / -1; } }
 @media (max-width: 640px) {
-    .ozet > .olcu-sirasi { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .ozet__alt { grid-template-columns: minmax(0, 1fr); }
+    .ozet__alt .hafta, .ozet__alt .olcu-sirasi + .olcu-sirasi + .hafta { grid-column: 1; }
+    .ozet > .olcu-sirasi { grid-template-columns: repeat(3, auto); justify-content: space-between; }
+    .ozet > .olcu-sirasi dt { white-space: nowrap; }
     .ozet__mertebe { grid-column: 1 / -1; }
 }
 .ozet > .olcu-sirasi, .ozet__alt { max-width: none; width: 100%; justify-self: stretch; }

@@ -89,7 +89,7 @@ $extra_css = ['css/pages/ogren.css'];
             </div>
         <?php else: ?>
             <section aria-labelledby="duvarBaslik">
-                <div class="bolum__bas"><h2 id="duvarBaslik">Konular</h2><span class="soluk kucuk">Testini geçtiğin konu yeşile döner, sıradaki açılır.</span></div>
+                <div class="bolum__bas"><h2 id="duvarBaslik">Konular</h2><span class="soluk kucuk">Bütün konuları okuyabilirsin; testler sırayla açılır.</span></div>
                 <div class="duvar-ozet">
                     <span class="kucuk sayi"><?= $passed_count ?> / <?= $total_chapters ?> konu geçildi</span>
                     <div class="ilerleme" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="<?= $percent ?>" aria-label="<?= e($lang_name) ?> ilerlemesi"><span style="width:<?= $percent ?>%"></span></div>
@@ -112,11 +112,11 @@ $extra_css = ['css/pages/ogren.css'];
                                     <div class="cini__alt"><span>Geçildi · <?= (int) $st['score'] ?></span><span>+<?= $xp ?> XP</span></div>
                                 </a>
                             <?php elseif ($st['locked']): ?>
-                                <div class="cini cini--kilitli">
+                                <a class="cini cini--kilitli" href="lesson.php?chapter_id=<?= $id ?>">
                                     <div class="cini__ust"><span class="yildiz" aria-hidden="true"><?= $no ?></span><i class="fa-solid fa-lock" aria-hidden="true"></i></div>
                                     <div class="cini__baslik"><span class="gorunmez"><?= $no ?>. konu: </span><?= e($row['title']) ?></div>
-                                    <div class="cini__alt"><span>Kilitli · önce <?= (int) $blocker_no ?>. konuyu geç</span><span><?= $xp ?> XP</span></div>
-                                </div>
+                                    <div class="cini__alt"><span>Test için <?= (int) $blocker_no ?>. konuyu geç</span><span><?= $xp ?> XP</span></div>
+                                </a>
                             <?php else: ?>
                                 <a class="cini<?= $id === $next_id ? ' cini--sirada' : '' ?>" href="lesson.php?chapter_id=<?= $id ?>">
                                     <div class="cini__ust"><span class="yildiz<?= $id === $next_id ? '' : ' yildiz--bos' ?>" aria-hidden="true"><?= $no ?></span><?php if ($id === $next_id): ?><i class="fa-solid fa-arrow-right" aria-hidden="true"></i><?php endif; ?></div>

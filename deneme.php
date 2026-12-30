@@ -37,28 +37,54 @@ $lang_names = $pdo->query("SELECT id, name FROM languages ORDER BY list_order AS
 $types = [];
 foreach (MOCK_EXAM_TYPES as $key => $def) {
     $availability = mockExamAvailability($pdo, $key);
-
-    // Her öğrencinin bu türdeki en yüksek neti
-    $stmt = $pdo->prepare("
-        SELECT u.id, u.username, u.full_name, MAX(m.net) AS best_net
-        FROM mock_exams m JOIN users u ON u.id = m.user_id
-        WHERE m.exam_type = ? AND m.finished_at IS NOT NULL AND u.role = 'student'
-        GROUP BY u.id, u.username, u.full_name
-        ORDER BY best_net DESC, u.id ASC
-        LIMIT 10
-    ");
-    $stmt->execute([$key]);
-
-    $mine = $pdo->prepare("SELECT MAX(net) FROM mock_exams WHERE user_id = ? AND exam_type = ? AND finished_at IS NOT NULL");
-    $mine->execute([$user_id, $key]);
-    $best = $mine->fetchColumn();
-
     $types[$key] = $def + [
         'availability' => $availability,
         'can_start' => mockExamCanStart($key, $availability),
-        'ranking' => $stmt->fetchAll(),
-        'my_best' => $best === null || $best === false ? null : (float) $best,
+        'my_best' => null,
+        'finishers' => 0,
     ];
+}
+// Bu öğrencinin her türdeki en iyi neti
+$stmt = $pdo->prepare("SELECT exam_type, MAX(net) FROM mock_exams WHERE user_id = ? AND finished_at IS NOT NULL GROUP BY exam_type");
+$stmt->execute([$user_id]);
+foreach ($stmt->fetchAll(PDO::FETCH_KEY_PAIR) as $key => $best) {
+    if (isset($types[$key])) {
+        $types[$key]['my_best'] = (float) $best;
+    }
+}
+// Türe göre deneme bitiren öğrenci sayısı; sıralama yalnızca bitireni olan türlerde gösterilir
+$rows = $pdo->query("SELECT m.exam_type, COUNT(DISTINCT m.user_id) FROM mock_exams m JOIN users u ON u.id = m.user_id
+                     WHERE m.finished_at IS NOT NULL AND u.role = 'student' GROUP BY m.exam_type")->fetchAll(PDO::FETCH_KEY_PAIR);
+foreach ($rows as $key => $n) {
+    if (isset($types[$key])) {
+        $types[$key]['finishers'] = (int) $n;
+    }
+}
+// Dağılım tablosu: aynı soru sayısına sahip türler tek sütunda toplanır
+$dist_columns = ['Mini deneme' => MOCK_EXAM_TYPES['mini']['dist'], 'Tam ve ÖSYM tarzı' => MOCK_EXAM_FULL_DIST];
+$groups = [
+    ['title' => 'ÖSYM tarzı', 'note' => 'Gerçek sınavın kalıpları ve konu ağırlıklarıyla yazıldı: paragraf, öncüllü ve çıkarım soruları. Her denemenin soruları sabittir, herkes aynı soruları çözer. Hepsi özgündür, çıkmış soru değildir.',
+     'keys' => array_keys(array_filter(MOCK_EXAM_TYPES, fn($t) => isOsymStyle($t['style'])))],
+    ['title' => 'Karışık deneme', 'note' => 'Sorular her seferinde konu testlerinin havuzundan rastgele seçilir.',
+     'keys' => array_keys(array_filter(MOCK_EXAM_TYPES, fn($t) => !isOsymStyle($t['style'])))],
+];
+$ranked = array_keys(array_filter($types, fn($t) => $t['finishers'] > 0));
+$rank_type = (string) ($_GET['sira'] ?? '');
+if (!in_array($rank_type, $ranked, true)) {
+    $rank_type = $ranked[0] ?? '';
+}
+$ranking = [];
+if ($rank_type !== '') {
+    $stmt = $pdo->prepare("
+        SELECT u.id, u.username, MAX(m.net) AS best_net
+        FROM mock_exams m JOIN users u ON u.id = m.user_id
+        WHERE m.exam_type = ? AND m.finished_at IS NOT NULL AND u.role = 'student'
+        GROUP BY u.id, u.username
+        ORDER BY best_net DESC, u.id ASC
+        LIMIT 10
+    ");
+    $stmt->execute([$rank_type]);
+    $ranking = $stmt->fetchAll();
 }
 
 $stmt = $pdo->prepare("SELECT id, exam_type, started_at, finished_at, correct_count, wrong_count, blank_count, net
@@ -86,7 +112,7 @@ $extra_css = ['css/pages/deneme.css'];
         <header class="sayfa-bas">
             <div>
                 <h1>Deneme</h1>
-                <p>Süreli, karışık sorulu deneme. Net, doğru sayısından yanlışların dörtte biri düşülerek hesaplanır. Deneme XP vermez; yanlışların Yanlışlarım sayfasına eklenir.</p>
+                <p>Net, doğru sayısından yanlışların dörtte biri düşülerek hesaplanır. Deneme XP vermez; yanlışların Yanlışlarım sayfasına eklenir.</p>
             </div>
         </header>
 
@@ -95,74 +121,88 @@ $extra_css = ['css/pages/deneme.css'];
         <?php if ($open): ?>
             <div class="uyari uyari--bilgi deneme-acik">
                 <i class="fa-solid fa-stopwatch" aria-hidden="true"></i>
-                <span>Devam eden bir <?= e(mb_strtolower(MOCK_EXAM_TYPES[$open['exam_type']]['label'] ?? 'deneme')) ?> var. Kalan süre: <?= e(formatDuration((int) $open['duration_sec'] - (int) $open['elapsed_sec'])) ?>. Süre sen yokken de işler.</span>
+                <span><strong><?= e(MOCK_EXAM_TYPES[$open['exam_type']]['label'] ?? 'Deneme') ?></strong> sürüyor. Kalan süre: <?= e(formatDuration((int) $open['duration_sec'] - (int) $open['elapsed_sec'])) ?>. Süre sen yokken de işler; yeni deneme bunu bitirince başlar.</span>
                 <a class="dugme dugme--ana" href="deneme_coz.php">Denemeye dön</a>
             </div>
         <?php endif; ?>
 
-        <div class="izgara izgara--2">
-            <?php foreach ($types as $key => $t): ?>
-                <?php $av = $t['availability']; ?>
-                <section class="pano deneme-tur">
-                    <div class="pano__bas"><h2><?= e($t['label']) ?></h2><?php if ($t['my_best'] !== null): ?><span class="etiketcik etiketcik--firuze">En iyi netin <?= e(formatNet($t['my_best'])) ?></span><?php endif; ?></div>
-                    <p><?= $av['need'] ?> soru, <?= (int) $t['minutes'] ?> dakika.<?= isset($t['note']) ? ' ' . e($t['note']) : '' ?></p>
-                    <ul class="deneme-dagilim">
-                        <?php foreach ($av['per_lang'] as $lang_id => $info): ?>
-                            <li><span><?= e($lang_names[$lang_id] ?? 'Ders ' . $lang_id) ?></span><span class="sayi"><?= $info['have'] < $info['need'] ? $info['have'] . ' / ' . $info['need'] : $info['need'] ?> soru</span></li>
-                        <?php endforeach; ?>
-                    </ul>
-
-                    <?php if ($av['have'] < $av['need']): ?>
-                        <p class="deneme-eksik"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><span>
-                            <?php if ($key !== 'mini'): ?>
-                                <?= e($t['label']) ?> için soru havuzu henüz yeterli değil: <?= $av['need'] ?> sorudan <?= $av['have'] ?> tanesi var. Havuz tamamlanınca açılır.
-                            <?php elseif ($t['can_start']): ?>
-                                Havuzda <?= $av['need'] ?> sorudan <?= $av['have'] ?> tanesi var. Deneme <?= $av['have'] ?> soruyla ve <?= e(formatDuration($av['duration_sec'])) ?> süreyle başlar.
-                            <?php else: ?>
-                                Havuzda henüz soru yok.
+        <?php foreach ($groups as $gi => $g): ?>
+            <section<?= $gi > 0 ? ' class="bolum"' : '' ?>>
+                <h2><?= e($g['title']) ?></h2>
+                <p class="deneme-not"><?= e($g['note']) ?></p>
+                <div class="deneme-izgara">
+                    <?php foreach ($g['keys'] as $key): $t = $types[$key]; $av = $t['availability']; ?>
+                        <div class="pano deneme-tur">
+                            <h3><?= e($t['label']) ?></h3>
+                            <p class="deneme-tur__olcu"><?= $av['need'] ?> soru · <?= (int) $t['minutes'] ?> dakika</p>
+                            <p class="deneme-tur__durum">
+                                <?php if ($av['have'] < $av['need'] && $key !== 'mini'): ?>
+                                    Hazırlanıyor: <?= $av['need'] ?> sorudan <?= $av['have'] ?> tanesi var.
+                                <?php elseif ($av['have'] < $av['need']): ?>
+                                    Havuzda <?= $av['have'] ?> soru var; deneme <?= $av['have'] ?> soru ve <?= e(formatDuration($av['duration_sec'])) ?> ile başlar.
+                                <?php elseif ($t['my_best'] !== null): ?>
+                                    En iyi netin <strong class="sayi"><?= e(formatNet($t['my_best'])) ?></strong>
+                                <?php else: ?>
+                                    Henüz çözmedin
+                                <?php endif; ?>
+                            </p>
+                            <?php if (!$open): ?>
+                                <form method="post" action="deneme.php" class="deneme-tur__eylem" data-onay="<?= e($t['label']) ?> başlasın mı? Süre hemen işlemeye başlar ve durdurulamaz.">
+                                    <?= csrf_field() ?>
+                                    <input type="hidden" name="tur" value="<?= e($key) ?>">
+                                    <button class="dugme dugme--ana" type="submit" aria-label="<?= e($t['label']) ?>: başlat"<?= $t['can_start'] ? '' : ' disabled' ?>><?= $t['my_best'] !== null ? 'Yeniden çöz' : 'Başlat' ?></button>
+                                </form>
                             <?php endif; ?>
-                        </span></p>
-                    <?php endif; ?>
+                        </div>
+                    <?php endforeach; ?>
+                </div>
+            </section>
+        <?php endforeach; ?>
 
-                    <?php if ($t['can_start'] && !$open): ?>
-                        <form method="post" action="deneme.php" data-onay="<?= e($t['label']) ?> başlasın mı? Süre hemen işlemeye başlar ve durdurulamaz.">
-                            <?= csrf_field() ?>
-                            <input type="hidden" name="tur" value="<?= e($key) ?>">
-                            <button class="dugme dugme--ana dugme--buyuk" type="submit"><?= e($t['label']) ?>yi başlat</button>
-                        </form>
-                    <?php elseif ($t['can_start']): ?>
-                        <p class="soluk kucuk">Yeni deneme başlatmak için önce devam eden denemeyi bitir.</p>
+        <div class="izgara izgara--2 bolum deneme-ikili">
+            <section>
+                <h2>Soru dağılımı</h2>
+                <div class="tablo-sar"><table class="tablo">
+                    <thead><tr><th scope="col">Ders</th><?php foreach ($dist_columns as $name => $_): ?><th scope="col" class="sag"><?= e($name) ?></th><?php endforeach; ?></tr></thead>
+                    <tbody>
+                        <?php foreach (MOCK_EXAM_FULL_DIST as $lang_id => $_): ?>
+                            <tr>
+                                <td><?= e($lang_names[$lang_id] ?? 'Ders ' . $lang_id) ?></td>
+                                <?php foreach ($dist_columns as $dist): ?><td class="sag sayi"><?= (int) ($dist[$lang_id] ?? 0) ?></td><?php endforeach; ?>
+                            </tr>
+                        <?php endforeach; ?>
+                        <tr class="deneme-toplam"><td>Toplam</td><?php foreach ($dist_columns as $dist): ?><td class="sag sayi"><?= array_sum($dist) ?></td><?php endforeach; ?></tr>
+                    </tbody>
+                </table></div>
+            </section>
+            <section id="en-iyi">
+                <h2>En iyi netler</h2>
+                <?php if (!$ranking): ?>
+                    <div class="bos"><h3>Henüz deneme bitiren yok</h3><p>İlk denemeyi bitiren öğrenci burada görünür.</p></div>
+                <?php else: ?>
+                    <?php if (count($ranked) > 1): ?>
+                        <nav class="haplar deneme-haplar" aria-label="Deneme türü">
+                            <?php foreach ($ranked as $key): ?>
+                                <a class="hap" href="deneme.php?sira=<?= e($key) ?>#en-iyi"<?= $key === $rank_type ? ' aria-current="true"' : '' ?>><?= e(str_replace(' deneme', '', $types[$key]['label'])) ?></a>
+                            <?php endforeach; ?>
+                        </nav>
                     <?php endif; ?>
-                </section>
-            <?php endforeach; ?>
+                    <div class="tablo-sar"><table class="tablo">
+                        <caption class="gorunmez"><?= e($types[$rank_type]['label']) ?>: en iyi netler</caption>
+                        <thead><tr><th scope="col">Sıra</th><th scope="col">Öğrenci</th><th scope="col" class="sag">Net</th></tr></thead>
+                        <tbody>
+                            <?php foreach ($ranking as $i => $row): ?>
+                                <tr>
+                                    <td class="sayi"><?= $i + 1 ?></td>
+                                    <td><?= e($row['username']) ?><?= (int) $row['id'] === $user_id ? ' (sen)' : '' ?></td>
+                                    <td class="sag sayi"><?= e(formatNet($row['best_net'])) ?></td>
+                                </tr>
+                            <?php endforeach; ?>
+                        </tbody>
+                    </table></div>
+                <?php endif; ?>
+            </section>
         </div>
-
-        <section class="bolum">
-            <h2>En iyi netler</h2>
-            <div class="izgara izgara--2">
-                <?php foreach ($types as $key => $t): ?>
-                    <div>
-                        <h3 class="deneme-alt-baslik"><?= e($t['label']) ?></h3>
-                        <?php if (!$t['ranking']): ?>
-                            <p class="soluk">Henüz bu türde deneme bitiren yok.</p>
-                        <?php else: ?>
-                            <div class="tablo-sar"><table class="tablo">
-                                <thead><tr><th>Sıra</th><th>Öğrenci</th><th class="sag">En iyi net</th></tr></thead>
-                                <tbody>
-                                    <?php foreach ($t['ranking'] as $i => $row): ?>
-                                        <tr>
-                                            <td class="sayi"><?= $i + 1 ?></td>
-                                            <td><?= e($row['full_name'] ?: $row['username']) ?><?= (int) $row['id'] === $user_id ? ' (sen)' : '' ?></td>
-                                            <td class="sag sayi"><?= e(formatNet($row['best_net'])) ?></td>
-                                        </tr>
-                                    <?php endforeach; ?>
-                                </tbody>
-                            </table></div>
-                        <?php endif; ?>
-                    </div>
-                <?php endforeach; ?>
-            </div>
-        </section>
 
         <section class="bolum">
             <h2>Geçmiş denemelerin</h2>

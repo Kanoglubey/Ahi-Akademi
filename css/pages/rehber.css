@@ -2,6 +2,10 @@
 .rehber-not { margin: var(--b-5) 0 0; max-width: 62ch; color: var(--mangan-2); }
 .rehber-tablo + .rehber-tablo { margin-top: var(--b-5); }
 .rehber-tablo caption { caption-side: top; text-align: left; padding: var(--b-4) var(--b-4) var(--b-2); font: 700 var(--t-md)/1.3 var(--font-baslik); color: var(--mangan); }
+/* İki tablonun ağırlık ve soru sütunları aynı hizada */
+.rehber-tablo .tablo { table-layout: fixed; }
+.rehber-tablo th:nth-child(2), .rehber-tablo th:nth-child(3) { width: 7.5rem; }
+@media (max-width: 620px) { .rehber-tablo th:nth-child(2), .rehber-tablo th:nth-child(3) { width: 5.25rem; } }
 .rehber-ana td { font-weight: 600; }
 .rehber-ana td a { color: inherit; text-decoration-color: var(--cizgi-koyu); text-underline-offset: 3px; }
 .rehber-alt td { color: var(--mangan-2); font-size: var(--t-sm); padding-block: var(--b-2); }
@@ -27,4 +31,20 @@
     .rehber-deneme .dugme { justify-content: center; }
     .rehber-liste a { grid-template-columns: 3.5rem minmax(0, 1fr) auto; gap: var(--b-3); padding-inline: var(--b-4); }
     .rehber-alt td:first-child { padding-inline-start: var(--b-5); }
+}
+
+/* Tahmini puan */
+.puan-form { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; align-items: end; gap: var(--b-5); }
+.puan-form__test { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 var(--b-3); margin: 0; padding: 0; border: 0; min-width: 0; }
+.puan-form__test legend { padding: 0; margin-bottom: var(--b-2); font-weight: 600; }
+.puan-form .alan { margin: 0; }
+.puan-form .dugme { min-height: 50px; }
+.puan-hata { margin: var(--b-4) 0 0; color: var(--kiremit-koyu); font-weight: 600; }
+.puan-sonuc { margin-top: var(--b-5); padding-top: var(--b-5); border-top: 1px solid var(--cizgi); }
+.puan-not { margin: var(--b-5) 0 0; max-width: 90ch; }
+@media (max-width: 860px) { .puan-form { grid-template-columns: 1fr 1fr; } .puan-form .dugme { grid-column: 1 / -1; justify-content: center; } }
+@media (max-width: 560px) {
+    .puan-form { grid-template-columns: 1fr; gap: var(--b-4); }
+    .puan-sonuc .olcu-sirasi, .puan-sonuc.olcu-sirasi { grid-template-columns: 1fr 1fr; }
+    .puan-sonuc .olcu:first-child { grid-column: 1 / -1; }
 }

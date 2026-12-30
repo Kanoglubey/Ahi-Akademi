@@ -18,6 +18,20 @@
         });
     }
 
+    // Yan menü listesi: ekrana sığmıyorsa bulunulan sayfayı görünür tutar, altta devamı olduğunu belli eder
+    var liste = nav && nav.querySelector('.nav__liste');
+    if (liste) {
+        var devam = function () { liste.toggleAttribute('data-devam', liste.scrollHeight - liste.clientHeight - liste.scrollTop > 6); };
+        var etkin = liste.querySelector('[aria-current="page"]');
+        if (etkin && liste.scrollHeight > liste.clientHeight) {
+            var tasan = etkin.getBoundingClientRect().bottom - liste.getBoundingClientRect().bottom;
+            if (tasan > -50) liste.scrollTop += tasan + 50;
+        }
+        devam();
+        liste.addEventListener('scroll', devam, { passive: true });
+        window.addEventListener('resize', devam);
+    }
+
     // <dialog> pencereleri: data-pencere-ac="id" açar, data-pencere-kapat kapatır, dışına tıklamak kapatır
     document.addEventListener('click', function (e) {
         var open = e.target.closest('[data-pencere-ac]');

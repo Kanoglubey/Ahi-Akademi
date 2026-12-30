@@ -75,14 +75,21 @@
     .soru-onizleme { position: static; }
 }
 
-/* Soru listesi: şıklar iki sütun, doğru şık işaretli */
+/* Soru listesi: doğru şık işaretli */
+/* Soru formunda şıklar alt alta: harf solda, metin sağda */
+.sik-dizi { display: grid; gap: var(--b-2); margin-bottom: var(--b-4); }
+.sik-dizi .alan { grid-template-columns: 4rem minmax(0, 1fr); align-items: center; margin: 0; display: grid; }
+.sik-dizi .alan__ipucu { grid-column: 2; }
 .soru-satir { align-items: flex-start; flex-wrap: wrap; }
 .soru-satir .liste__govde { flex-basis: 280px; }
 .soru-satir .liste__govde strong { white-space: normal; overflow-wrap: anywhere; }
-.soru-sik { list-style: none; margin: var(--b-2) 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 2px var(--b-4); font-size: var(--t-sm); color: var(--mangan-2); }
+.soru-sik { list-style: none; margin: var(--b-2) 0 0; padding: 0; display: grid; gap: 2px var(--b-4); font-size: var(--t-sm); color: var(--mangan-2); }
 .soru-sik li { display: flex; gap: var(--b-2); min-width: 0; overflow-wrap: anywhere; }
-.soru-sik b { flex: none; width: 1.1em; font-weight: 700; }
-.soru-sik .dogru { color: var(--firuze-koyu); font-weight: 600; }
+.soru-sik b { flex: none; width: 1.1em; font-weight: 700; letter-spacing: 0; }
+/* Beş şık da kısaysa tek satırda beş eşit sütun; değilse alt alta. E şıkkı hiçbir zaman tek başına ikinci satıra düşmez */
+@media (min-width: 900px) { .soru-sik--kisa { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+.liste__govde .soru-sik li > span { color: var(--mangan-2); font-size: var(--t-sm); letter-spacing: 0; }
+.liste__govde .soru-sik .dogru, .liste__govde .soru-sik .dogru > span { color: var(--firuze-koyu); font-weight: 600; }
 .soru-ek { display: flex; flex-wrap: wrap; gap: var(--b-2); margin-top: var(--b-2); }
 .soru-satir__eylem { display: flex; gap: 6px; }
 .suzgec { display: flex; flex-wrap: wrap; align-items: end; gap: var(--b-2); margin-bottom: var(--b-5); }
@@ -98,3 +105,11 @@
 .soru-onizleme__cozum strong { display: block; margin-bottom: 4px; font-size: var(--t-xs); color: var(--mangan-3); }
 .soru-onizleme__cozum p { margin: 0; white-space: pre-line; overflow-wrap: anywhere; }
 @media (max-width: 560px) { .konu-tablo .ders-ad { min-width: 0; } }
+/* Dar önizleme: "Doğru cevap" etiketi şıkkın altına iner, metni sıkıştırmaz */
+@media (max-width: 560px), (min-width: 861px) and (max-width: 1180px) {
+    .soru-onizleme .secenek__kutu { flex-wrap: wrap; }
+    .soru-onizleme .secenek__kutu > span:nth-child(2) { flex-basis: calc(100% - 48px); }
+    .soru-onizleme .secenek__kutu > [data-dogru] { margin-left: 44px; }
+}
+/* Tablet yatayda form alanı önizlemeden geniş; şık metni kutuya sığar */
+@media (min-width: 981px) and (max-width: 1180px) { .soru-duzen { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); } }

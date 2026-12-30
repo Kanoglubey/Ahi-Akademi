@@ -153,7 +153,7 @@ $close_btn = '<button type="button" class="dugme dugme--simge dugme--duz" data-p
                 <div class="olcu"><dt>Öğretmen</dt><dd><a href="users.php?role=teacher"><?= (int) ($role_counts['teacher'] ?? 0) ?></a></dd></div>
                 <div class="olcu"><dt>Konu</dt><dd><a href="admin_chapters.php"><?= $total_chapters ?></a></dd></div>
                 <div class="olcu"><dt>Soru</dt><dd><a href="admin_questions.php"><?= $total_questions ?></a></dd></div>
-                <div class="olcu<?= $chapters_without_questions ? ' olcu--uyari' : '' ?>"><dt>Sorusu olmayan konu</dt><dd><a href="admin_chapters.php"><?= $chapters_without_questions ?></a></dd></div>
+                <div class="olcu<?= $chapters_without_questions ? ' olcu--uyari' : '' ?>"><dt>Sorusuz konu</dt><dd><a href="admin_chapters.php"><?= $chapters_without_questions ?></a></dd></div>
                 <?php if ($open_reports): ?>
                 <div class="olcu olcu--uyari"><dt>Açık soru bildirimi</dt><dd><a href="../panel/soru_bildirimleri.php"><?= $open_reports ?></a></dd></div>
                 <?php endif; ?>
@@ -175,7 +175,7 @@ $close_btn = '<button type="button" class="dugme dugme--simge dugme--duz" data-p
                 </div>
             </div>
             <div class="pano">
-                <div class="pano__bas"><h2>Tamamlanan konular</h2><span class="soluk kucuk">Derse göre, tüm zamanlar</span></div>
+                <div class="pano__bas"><h2>Tamamlanan konular</h2><span class="soluk kucuk">Tüm zamanlar</span></div>
                 <?php if ($lang_stats): ?>
                 <div class="grafik">
                     <canvas data-grafik="<?= e(json_encode($done_chart, JSON_UNESCAPED_UNICODE)) ?>" role="img"

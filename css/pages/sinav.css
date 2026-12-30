@@ -27,6 +27,8 @@
 .sonuc--kaldi .sonuc__durum i { color: var(--kiremit); }
 .sonuc h1 { font-size: var(--t-xl); }
 .sonuc__eylem { display: flex; flex-wrap: wrap; gap: var(--b-2); margin-top: var(--b-3); }
+.sonuc__eylem .dugme { min-height: 48px; padding-inline: 24px; font-size: var(--t-md); }
+@media (max-width: 560px) { .sonuc__eylem .dugme { flex: 1 1 100%; justify-content: center; } }
 
 .yeni-rozetler { display: flex; flex-wrap: wrap; gap: var(--b-2); }
 .yeni-rozetler .rozet { min-width: 140px; }

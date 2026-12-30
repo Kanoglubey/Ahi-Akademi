@@ -5,7 +5,12 @@
 .odev-satir .liste__govde strong { white-space: normal; }
 
 /* Süresi dolmuş ve teslim edilmemiş ödev */
-.odev-satir--gecikmis { box-shadow: inset 3px 0 0 var(--kiremit); padding-left: var(--b-3); }
+.odev-satir--gecikmis .sayi { color: var(--kiremit-koyu); }
+/* Tarih ve durum her satırda aynı sütunda */
+@media (min-width: 701px) {
+    .odev-satir .sira:has(> .etiketcik) { display: grid; grid-template-columns: auto 14.5rem; align-items: center; }
+    .odev-satir .etiketcik { justify-self: end; }
+}
 
 /* Notlanmış teslim: not, yanında kazanılan XP; altında geri bildirim */
 .odev-not { display: flex; flex-wrap: wrap; align-items: center; gap: var(--b-4) var(--b-5); }
@@ -19,5 +24,23 @@
 .hap { min-height: 44px; }
 
 /* Ödev tablosu tablette yana kaymasın: eylemler alt alta sarar, tarih tek satır kalır */
-.odev-tablo .tablo__eylem { flex-wrap: wrap; }
+/* Dar ekran: ödev adı zaten düzenlemeye gider, "Düzenle" düğmesi gizlenir */
+@media (max-width: 1100px) { .odev-tablo .tablo__eylem > a.dugme { display: none; } }
 .odev-tablo th, .odev-tablo td { padding-inline: var(--b-3); }
+/* Telefon: ödev satırları karta döner, tablo yana kaymaz */
+@media (max-width: 700px) {
+    .odev-tablo, .odev-tablo tbody { display: block; }
+    .odev-tablo thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .odev-tablo tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: var(--b-2) var(--b-3); padding: var(--b-4); border-bottom: 1px solid var(--cizgi); }
+    .odev-tablo tbody tr:last-child { border-bottom: 0; }
+    .odev-tablo td { display: block; padding: 0; border: 0; min-width: 0; }
+    .odev-tablo td:nth-child(1), .odev-tablo td:nth-child(2) { grid-column: 1; }
+    .odev-tablo td:nth-child(2) { grid-row: 2; }
+    .odev-tablo td:nth-child(2)::before { content: "Son teslim: "; color: var(--mangan-3); }
+    .odev-tablo td:nth-child(3) { grid-column: 2; grid-row: 1; justify-self: end; }
+    .odev-tablo td:nth-child(4) { grid-column: 2; grid-row: 2; text-align: right; }
+    .odev-tablo td:nth-child(4)::before { content: "Teslim: "; color: var(--mangan-3); }
+    .odev-tablo td:last-child { grid-column: 1 / -1; }
+    .odev-tablo .tablo__eylem { justify-content: flex-start; margin-top: var(--b-1); }
+    .odev-tablo .tablo__eylem > a.dugme { display: inline-flex; }
+}

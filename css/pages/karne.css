@@ -56,3 +56,10 @@
     .test-tablo td:nth-child(5)::after { content: " doğru"; }
     .test-tablo td:nth-child(6) { grid-area: 3 / 2; justify-self: end; color: var(--mangan-3); font-size: var(--t-sm); }
 }
+/* Telefon: ad sütunu daralır, en az iki konunun puanı ekranda kalır */
+.karne__ad { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (max-width: 600px) {
+    .karne__ogrenci { max-width: 118px; }
+    .karne__ogrenci .avatar { display: none; }
+    .karne th, .karne td { padding-inline: var(--b-3); }
+}

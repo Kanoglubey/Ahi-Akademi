@@ -57,7 +57,7 @@ $active_nav = 'dashboard';
         <header class="sayfa-bas">
             <div>
                 <h1>Panel</h1>
-                <p><?php if ($pending_submissions > 0): ?><?= $pending_submissions ?> teslim not bekliyor.<?php else: ?>Not bekleyen teslim yok.<?php endif; ?></p>
+                <p><?php if ($pending_submissions > 0): ?><?= $pending_submissions ?> teslim not bekliyor.<?php else: ?>Derslerin, ödevlerin ve öğrencilerinin durumu.<?php endif; ?></p>
             </div>
             <div class="sayfa-bas__eylem">
                 <a class="dugme dugme--ana" href="admin_assignments.php"><i class="fa-solid fa-clipboard-list" aria-hidden="true"></i>Ödevlere git</a>
@@ -109,7 +109,7 @@ $active_nav = 'dashboard';
                     <div class="olcu"><dt>Konu</dt><dd><?= $total_chapters ?></dd></div>
                     <div class="olcu"><dt>Soru</dt><dd><?= $total_questions ?></dd></div>
                     <div class="olcu"><dt>Ödev</dt><dd><?= $total_assignments ?></dd></div>
-                    <div class="olcu"><dt>Not bekleyen teslim</dt><dd><?= $pending_submissions ?></dd></div>
+                    <div class="olcu"><dt>Not bekleyen</dt><dd><?= $pending_submissions ?></dd></div>
                 </dl>
             </div>
         </section>

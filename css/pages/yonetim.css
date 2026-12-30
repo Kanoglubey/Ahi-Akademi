@@ -54,8 +54,6 @@
     .kisi-ek { display: none; }
     .kisi { min-width: 0; }
     .kisi-tablo th, .kisi-tablo td { padding-inline: var(--b-3); }
-    .kisi-tablo .tablo__eylem { flex-wrap: wrap; }
-    .kisi small { overflow-wrap: anywhere; }
 }
 
 /* Vitrin görselleri */
@@ -77,6 +75,33 @@
     .kisi-tablo td:nth-child(3):not(:has(.ders-dizi)) { display: none; }
     .kisi-tablo .tablo__eylem { justify-content: flex-start; }
     .kisi-tablo .tablo__eylem .dugme { flex: 1 1 auto; justify-content: center; }
-    .kisi small { overflow-wrap: normal; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .kisi small, .kisi__ad { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .kisi > div { min-width: 0; }
 }
+
+/* Kullanıcı tablosu: uzun ad ve e-posta kısalır, işlem düğmeleri hep görünür */
+.ders-dizi { align-items: center; }
+.ders-ata { padding-inline: 6px; }
+@media (min-width: 701px) {
+    .kisi-tablo th, .kisi-tablo td { padding-inline: var(--b-3); }
+    .kisi-tablo th:first-child, .kisi-tablo td:first-child { padding-left: var(--b-4); }
+    .kisi-tablo th:last-child, .kisi-tablo td:last-child { padding-right: var(--b-4); }
+    .kisi-tablo .kisi > div { min-width: 0; max-width: 230px; }
+    .kisi-tablo .kisi__ad, .kisi-tablo .kisi small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+}
+@media (min-width: 701px) and (max-width: 860px) {
+    .kisi-tablo .kisi > div { max-width: 190px; }
+    .kisi-tablo .dugme--kucuk { padding-inline: 13px; }
+}
+
+/* Küçük dizüstü ve tablet yatay: ders sıralama ile duyuru alt alta; sayılar dört sütun */
+@media (max-width: 1180px) { .izgara--yan:has(.sirala) { grid-template-columns: minmax(0, 1fr); } }
+@media (min-width: 861px) and (max-width: 1100px) {
+    .pano > .olcu-sirasi:has(> :nth-child(7)) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .kisi-tablo .kisi > div { max-width: 185px; }
+    .kisi-tablo th, .kisi-tablo td { padding-inline: var(--b-2); }
+    .kisi-tablo th:first-child, .kisi-tablo td:first-child { padding-left: var(--b-4); }
+    .kisi-tablo th:last-child, .kisi-tablo td:last-child { padding-right: var(--b-4); }
+}
+/* Telefon: dört rol sekmesi de görünsün */
+@media (max-width: 600px) { .kisi-arac .haplar { flex-wrap: wrap; overflow: visible; } }

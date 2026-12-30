@@ -63,7 +63,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 $settings_raw = $pdo->query("SELECT setting_key, setting_value FROM site_settings")->fetchAll(PDO::FETCH_KEY_PAIR);
 
 // Varsayılanlar (welcome.php ile aynı)
-$hero_subtitle = trim($settings_raw['hero_subtitle'] ?? '') ?: 'Ahi Akademi, KPSS Genel Yetenek ve Genel Kültür için bir hazırlık okulu. Konuyu oku, örneği çöz, testi geç; sıradaki konu o zaman açılır.';
+$hero_subtitle = trim($settings_raw['hero_subtitle'] ?? '') ?: 'Ahi Akademi, KPSS Genel Yetenek ve Genel Kültür için bir hazırlık okulu. Konuyu oku, örneği çöz, testi geç; sonraki konunun testi açılır.';
 $cta_primary = trim($settings_raw['cta_primary'] ?? '') ?: 'Kayıt ol';
 $cta_secondary = trim($settings_raw['cta_secondary'] ?? '') ?: 'Giriş yap';
 
@@ -155,7 +155,7 @@ $extra_css = ['css/pages/yonetim.css'];
 
         <section class="bolum">
             <div class="bolum__bas"><h2>Önizleme</h2><span class="soluk kucuk">Kayıtlı hali gösterir; kaydettikten sonra yenilenir.</span></div>
-            <iframe class="onizleme-cerceve" src="<?= e(app_path('welcome.php')) ?>" title="Karşılama sayfası önizlemesi" loading="lazy"></iframe>
+            <iframe class="onizleme-cerceve" src="<?= e(app_path('welcome.php')) ?>?onizleme=1" title="Karşılama sayfası önizlemesi" loading="lazy"></iframe>
         </section>
     </div></main>
 </div>

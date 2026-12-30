@@ -21,6 +21,8 @@ if ($exam['finished_at'] === null) {
 }
 
 $questions = mockExamQuestions($pdo, $exam);
+$asked_count = count((array) json_decode((string) $exam['question_ids'], true));
+$removed_count = max(0, $asked_count - count($questions)); // deneme çözüldükten sonra silinen sorular
 $answers = mockExamAnswers($exam);
 $label = MOCK_EXAM_TYPES[$exam['exam_type']]['label'] ?? 'Deneme';
 
@@ -50,17 +52,20 @@ foreach ($questions as $q) {
 $missed = array_values(array_filter($by_chapter, fn($c) => $c['correct'] < $c['total']));
 usort($missed, fn($a, $b) => (($b['wrong'] + $b['blank']) <=> ($a['wrong'] + $a['blank'])) ?: ($b['wrong'] <=> $a['wrong']));
 $clean_count = count($by_chapter) - count($missed);
-// Kilitli konuya bağlantı verilmez (konu adı düz yazı kalır)
-$locked = [];
-foreach (array_unique(array_column($missed, 'lang_id')) as $lid) {
-    foreach (getChapterAccessMap($pdo, $user_id, $lid) as $cid => $info) {
-        $locked[(int) $cid] = !empty($info['locked']);
-    }
-}
 $MISSED_SHOWN = 8;
 
+// 120 soruluk denemelerde iki testin neti ve tahmini P3 (Türkçe ve Matematik = Genel Yetenek, kalanlar Genel Kültür)
+$test_nets = null;
+if (!$removed_count && count($questions) === array_sum(MOCK_EXAM_FULL_DIST)) {
+    $test_nets = ['gy' => 0.0, 'gk' => 0.0];
+    foreach ($by_chapter as $c) {
+        $test_nets[in_array($c['lang_id'], [1, 2], true) ? 'gy' : 'gk'] += $c['correct'] - $c['wrong'] / 4;
+    }
+    $p3 = estimateKpssP3($test_nets['gy'], $test_nets['gk']);
+}
+
 $standing = mockExamStanding($pdo, $exam);
-$same_questions = (MOCK_EXAM_TYPES[$exam['exam_type']]['style'] ?? '') === 'osym';
+$same_questions = isOsymStyle(MOCK_EXAM_TYPES[$exam['exam_type']]['style'] ?? '');
 $pool_count = getWrongAnswerCount($pdo, $user_id);
 $tools = questionToolState($pdo, $user_id);
 $used_sec = min((int) $exam['duration_sec'], max(0, strtotime($exam['finished_at']) - strtotime($exam['started_at'])));
@@ -86,6 +91,14 @@ $extra_css = ['css/pages/odak.css', 'css/pages/sinav.css', 'css/pages/ders.css',
         <h1><?= e($label) ?> sonucu</h1>
         <div class="puan" aria-label="Net: <?= e(formatNet($exam['net'])) ?>"><?= e(formatNet($exam['net'])) ?><small> net</small></div>
         <p><?= (int) $exam['correct_count'] ?> doğru, <?= (int) $exam['wrong_count'] ?> yanlış, <?= (int) $exam['blank_count'] ?> boş. Net = doğru − yanlış / 4. Kullandığın süre: <?= e(formatDuration($used_sec)) ?> (verilen <?= e(formatDuration($exam['duration_sec'])) ?>).</p>
+        <?php if ($test_nets): ?>
+            <dl class="olcu-sirasi sonuc__sira">
+                <div class="olcu"><dt>Genel Yetenek neti</dt><dd><?= e(formatNet($test_nets['gy'])) ?></dd></div>
+                <div class="olcu"><dt>Genel Kültür neti</dt><dd><?= e(formatNet($test_nets['gk'])) ?></dd></div>
+                <?php if ($p3 !== null): ?><div class="olcu"><dt>Tahmini P3 puanı</dt><dd><?= e(formatKpssP3($p3)) ?></dd></div><?php endif; ?>
+            </dl>
+            <p class="soluk kucuk sonuc__sira-not">2026-KPSS Lisans ortalaması Genel Yetenekte <?= e(formatNet(KPSS_2026_STATS['gy']['mean'])) ?>, Genel Kültürde <?= e(formatNet(KPSS_2026_STATS['gk']['mean'])) ?> netti.<?php if ($p3 !== null): ?> Puan kaba bir tahmindir; <a href="sinav_rehberi.php#puan">nasıl hesaplandığını</a> rehberde görebilirsin.<?php else: ?> Bir testte 1 netin altında kalan adaya puan hesaplanmaz.<?php endif; ?></p>
+        <?php endif; ?>
         <?php if ($standing['total'] > 1): ?>
             <dl class="olcu-sirasi sonuc__sira">
                 <div class="olcu"><dt>Sıran</dt><dd><?= (int) $standing['rank'] ?><small> / <?= (int) $standing['total'] ?></small></dd></div>
@@ -102,12 +115,15 @@ $extra_css = ['css/pages/odak.css', 'css/pages/sinav.css', 'css/pages/ders.css',
             <?php if ($pool_count > 0): ?>
                 <a class="dugme dugme--ana dugme--buyuk" href="yanlislarim.php"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i>Yanlışlarını çöz (<?= $pool_count ?> soru)</a>
             <?php endif; ?>
-            <a class="dugme" href="deneme.php">Denemelere dön</a>
+            <a class="dugme dugme--buyuk" href="deneme.php">Denemelere dön</a>
         </div>
     </section>
 
     <section class="bolum">
         <h2>Ders bazında</h2>
+        <?php if ($removed_count): ?>
+            <p class="soluk kucuk konu-analiz__giris">Bu denemenin <?= $removed_count ?> sorusu sonradan kaldırıldı. Netin değişmedi ama o sorular aşağıdaki dökümde yer almaz.</p>
+        <?php endif; ?>
         <div class="tablo-sar"><table class="tablo ders-net-tablo">
             <thead><tr><th>Ders</th><th class="sag">Soru</th><th class="sag">Doğru</th><th class="sag">Yanlış</th><th class="sag">Boş</th><th class="sag">Net</th></tr></thead>
             <tbody>
@@ -132,14 +148,12 @@ $extra_css = ['css/pages/odak.css', 'css/pages/sinav.css', 'css/pages/ders.css',
         <?php else: ?>
             <p class="konu-analiz__giris">Soru kaçırdığın <?= count($missed) ?> konu, en çok kaçırdığından başlayarak.<?php if ($clean_count > 0): ?> <?= $clean_count ?> konuda bütün soruları doğru yaptın.<?php endif; ?></p>
             <?php
-            $konu_satiri = function (array $c) use ($locked) {
+            $konu_satiri = function (array $c) {
                 $kayip = $c['wrong'] + $c['blank'];
                 $parca = [];
                 if ($c['wrong'] > 0) { $parca[] = $c['wrong'] . ' yanlış'; }
                 if ($c['blank'] > 0) { $parca[] = $c['blank'] . ' boş'; }
-                $ad = !empty($locked[$c['id']])
-                    ? '<span class="konu-analiz__ad">' . e($c['title']) . '</span>'
-                    : '<a class="konu-analiz__ad" href="lesson.php?chapter_id=' . (int) $c['id'] . '">' . e($c['title']) . '</a>';
+                $ad = '<a class="konu-analiz__ad" href="lesson.php?chapter_id=' . (int) $c['id'] . '">' . e($c['title']) . '</a>';
                 return '<li><div>' . $ad . '<span class="konu-analiz__ders">' . e($c['lang']) . '</span></div>'
                     . '<div class="konu-analiz__sayi"><strong>' . (int) $c['correct'] . ' / ' . (int) $c['total'] . '</strong><span>' . e(implode(', ', $parca)) . '</span></div></li>';
             };

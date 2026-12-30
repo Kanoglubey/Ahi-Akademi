@@ -85,7 +85,7 @@ $extra_css = ['css/pages/sinav.css', 'css/pages/ders.css', 'css/pages/soru-arac.
 <body>
 <div class="kabuk">
     <?php include __DIR__ . '/partials/nav.php'; ?>
-    <main class="icerik icerik--dar"><div class="icerik__sinir">
+    <main class="icerik"><div class="icerik__sinir">
         <header class="sayfa-bas">
             <div>
                 <h1>Kaydedilenler</h1>

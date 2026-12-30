@@ -819,6 +819,9 @@ function checkDailyMotivation($pdo, $user_id)
             return;
         }
 
+        // Önceki günlerin hatırlatması silinir; aynı cümle listede üst üste birikmez
+        $pdo->prepare("DELETE FROM notifications WHERE user_id = ? AND type = 'motivation'")->execute([$user_id]);
+
         // Sınavına girilmiş ama henüz geçilememiş bölüm var mı?
         $stmt = $pdo->prepare("
             SELECT up.score, c.title, c.language_id, l.name as lang_name 
@@ -960,7 +963,7 @@ function getChapterAccessMap($pdo, $user_id, $language_id)
     $stmt = $pdo->prepare("
         SELECT c.id,
                COALESCE(up.score, 0) AS score,
-               EXISTS (SELECT 1 FROM questions q WHERE q.chapter_id = c.id) AS has_questions
+               EXISTS (SELECT 1 FROM questions q WHERE q.chapter_id = c.id AND q.style = 'konu') AS has_questions
         FROM chapters c
         LEFT JOIN user_progress up ON up.chapter_id = c.id AND up.user_id = ?
         WHERE c.language_id = ?
@@ -987,7 +990,7 @@ function getChapterAccessMap($pdo, $user_id, $language_id)
     return $map;
 }
 
-// Kullanıcı bu bölümü (dersi ve sınavını) açabilir mi?
+// Kullanıcı bu konunun TESTİNİ açabilir mi? (Konu anlatımı herkese açıktır; yalnızca test sırayla açılır.)
 function canOpenChapter($pdo, $user_id, $chapter_id)
 {
     $stmt = $pdo->prepare("SELECT language_id FROM chapters WHERE id = ?");
@@ -1264,14 +1267,28 @@ function renderReviewItem(array $item, $no, $tools = null, $open_solution = fals
 // Süreli deneme
 // ==========================================
 
-// Dağılım: languages.id => soru sayısı. style: havuzun alındığı soru tarzı (questions.style).
+// Soru tarzları (questions.style). ÖSYM tarzı her denemenin kendi sabit soru takımı vardır.
+const QUESTION_STYLES = [
+    'konu' => 'Konu testi sorusu',
+    'osym' => 'ÖSYM tarzı deneme 1 sorusu',
+    'osym2' => 'ÖSYM tarzı deneme 2 sorusu',
+    'osym3' => 'ÖSYM tarzı deneme 3 sorusu',
+];
+
+function isOsymStyle($style)
+{
+    return str_starts_with((string) $style, 'osym');
+}
+
+// Gerçek sınavın dağılımı: languages.id => soru sayısı
+const MOCK_EXAM_FULL_DIST = [1 => 30, 2 => 30, 3 => 27, 4 => 18, 5 => 9, 6 => 6];
+// style: havuzun alındığı soru tarzı (questions.style).
 const MOCK_EXAM_TYPES = [
     'mini' => ['label' => 'Mini deneme', 'minutes' => 25, 'style' => 'konu', 'dist' => [1 => 5, 2 => 5, 3 => 4, 4 => 3, 5 => 2, 6 => 1]],
-    'tam' => ['label' => 'Tam deneme', 'minutes' => 130, 'style' => 'konu', 'dist' => [1 => 30, 2 => 30, 3 => 27, 4 => 18, 5 => 9, 6 => 6]],
-    // Yalnızca ÖSYM tarzı sorulardan (questions.style = 'osym') kurulur
-    'osym' => ['label' => 'ÖSYM tarzı deneme', 'minutes' => 130, 'style' => 'osym',
-        'note' => 'Soru kalıpları ve konu ağırlıkları gerçek sınava göre kuruldu: paragraf, öncüllü ve çıkarım soruları. Soruların hepsi özgündür, çıkmış soru değildir.',
-        'dist' => [1 => 30, 2 => 30, 3 => 27, 4 => 18, 5 => 9, 6 => 6]],
+    'tam' => ['label' => 'Tam deneme', 'minutes' => 130, 'style' => 'konu', 'dist' => MOCK_EXAM_FULL_DIST],
+    'osym' => ['label' => 'ÖSYM tarzı deneme 1', 'minutes' => 130, 'style' => 'osym', 'dist' => MOCK_EXAM_FULL_DIST],
+    'osym2' => ['label' => 'ÖSYM tarzı deneme 2', 'minutes' => 130, 'style' => 'osym2', 'dist' => MOCK_EXAM_FULL_DIST],
+    'osym3' => ['label' => 'ÖSYM tarzı deneme 3', 'minutes' => 130, 'style' => 'osym3', 'dist' => MOCK_EXAM_FULL_DIST],
 ];
 // Süre bittikten sonra gelen son isteğe tanınan pay (ağ gecikmesi)
 const MOCK_EXAM_GRACE_SEC = 15;
@@ -1337,7 +1354,7 @@ function mockExamCreate($pdo, $user_id, $type)
         }
         $stmt->execute([$lang_id, $style, $style]);
         $pool = array_map('intval', $stmt->fetchAll(PDO::FETCH_COLUMN));
-        if ($style === 'osym') {
+        if (isOsymStyle($style)) {
             // Konu sırası korunur (ortak öncüllü sorular art arda kalır); havuz büyükse rastgele alt küme seçilir
             $keys = (array) array_rand($pool, min($info['have'], count($pool)));
             sort($keys);
@@ -1505,6 +1522,35 @@ function mockExamFinish($pdo, $exam_id, $user_id)
 }
 
 // Net gösterimi: 11,00
+// Tahmini KPSS P3 puanı. Ortalama ve standart sapma: ÖSYM, 2026-KPSS Lisans sayısal bilgileri (ham puan = net).
+const KPSS_2026_STATS = ['gy' => ['mean' => 19.44, 'sd' => 8.86], 'gk' => ['mean' => 20.08, 'sd' => 12.15]];
+// ÖSYM'nin yayımlamadığı iki değer için varsayım: ağırlıklı standart puanların sapması ve en yüksek adayın iki testteki neti
+const KPSS_ASSUMED_ASP_SD = 8.9;
+const KPSS_ASSUMED_TOP_NET = 58;
+
+// Kılavuzdaki yol: standart puan = 50 + 10·(net − ortalama)/sapma, P3'te iki test eşit ağırlıklı (ASP),
+// puan = 70 + 30·[2(ASP − 50) − S] / [2(B − 50) − S]. Bir testte 1 netin altında kalana puan hesaplanmaz (null).
+function estimateKpssP3($gy_net, $gk_net)
+{
+    if ($gy_net < 1 || $gk_net < 1) {
+        return null;
+    }
+    $asp = function ($gy, $gk) {
+        $s = KPSS_2026_STATS;
+        return 50 + 10 * (($gy - $s['gy']['mean']) / $s['gy']['sd'] + ($gk - $s['gk']['mean']) / $s['gk']['sd']) / 2;
+    };
+    $sd = KPSS_ASSUMED_ASP_SD;
+    $top = $asp(KPSS_ASSUMED_TOP_NET, KPSS_ASSUMED_TOP_NET);
+    $score = 70 + 30 * (2 * ($asp($gy_net, $gk_net) - 50) - $sd) / (2 * ($top - 50) - $sd);
+    return (int) round(max(0, min(100, $score)));
+}
+
+// Varsayımlar birkaç puanlık oynama yaratır; tahmin bu yüzden aralık olarak gösterilir ("81–87")
+function formatKpssP3($score)
+{
+    return max(0, $score - 3) . '–' . min(100, $score + 3);
+}
+
 function formatNet($net)
 {
     return number_format((float) $net, 2, ',', '.');
@@ -1836,13 +1882,14 @@ function canUseQuestion($pdo, $userId, $questionId)
     if ($questionId < 1) {
         return false;
     }
-    $stmt = $pdo->prepare("SELECT chapter_id FROM questions WHERE id = ?");
+    $stmt = $pdo->prepare("SELECT chapter_id, style FROM questions WHERE id = ?");
     $stmt->execute([$questionId]);
-    $chapter_id = $stmt->fetchColumn();
-    if ($chapter_id === false) {
+    $question = $stmt->fetch();
+    if (!$question) {
         return false;
     }
-    if (canOpenChapter($pdo, $userId, (int) $chapter_id)) {
+    // Deneme sorusu ancak o deneme bitince (ya da yanlış havuzuna düşünce) açılır; yoksa cevabı önceden görülürdü
+    if (!isOsymStyle($question['style']) && canOpenChapter($pdo, $userId, (int) $question['chapter_id'])) {
         return true;
     }
     $stmt = $pdo->prepare("SELECT 1 FROM wrong_answers WHERE user_id = ? AND question_id = ?");

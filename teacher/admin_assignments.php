@@ -153,7 +153,6 @@ $extra_css = ['css/pages/odev.css'];
                     <thead>
                         <tr>
                             <th scope="col">Ödev</th>
-                            <th scope="col">Ders</th>
                             <th scope="col">Son teslim</th>
                             <th scope="col">Durum</th>
                             <th scope="col">Teslim</th>
@@ -169,11 +168,10 @@ $extra_css = ['css/pages/odev.css'];
                             <tr>
                                 <td>
                                     <a href="edit_assignment.php?id=<?= (int) $a['id'] ?>"><strong><?= e($a['title']) ?></strong></a>
-                                    <div class="soluk kucuk sayi"><?= (int) $a['xp_reward'] ?> XP<?= $a['attachment_path'] ? ' · ek dosya var' : '' ?></div>
+                                    <div class="soluk kucuk sayi"><?= $a['lang_name'] !== null ? e($a['lang_name']) : 'Tüm dersler' ?> · <?= (int) $a['xp_reward'] ?> XP<?= $a['attachment_path'] ? ' · ek dosya var' : '' ?></div>
                                 </td>
-                                <td><?= $a['lang_name'] !== null ? e($a['lang_name']) : '<span class="soluk">Tüm dersler</span>' ?></td>
                                 <td class="sayi">
-                                    <?= e(odevTarih($a['due_date'])) ?>
+                                    <span class="tek-satir"><?= e(odevTarih($a['due_date'])) ?></span>
                                     <?php if ($isPast): ?><div class="soluk kucuk">Süresi doldu</div><?php endif; ?>
                                 </td>
                                 <td><span class="etiketcik <?= $stClass ?>"><?= $stText ?></span></td>
@@ -185,24 +183,24 @@ $extra_css = ['css/pages/odev.css'];
                                 </td>
                                 <td>
                                     <div class="tablo__eylem">
-                                        <a class="dugme" href="edit_assignment.php?id=<?= (int) $a['id'] ?>">Düzenle</a>
+                                        <a class="dugme dugme--kucuk" href="edit_assignment.php?id=<?= (int) $a['id'] ?>">Düzenle</a>
                                         <form method="post" class="satir-form">
                                             <?= csrf_field() ?>
                                             <input type="hidden" name="action" value="set_status">
                                             <input type="hidden" name="id" value="<?= (int) $a['id'] ?>">
                                             <?php if ($a['status'] === 'active'): ?>
                                                 <input type="hidden" name="status" value="closed">
-                                                <button class="dugme" type="submit">Teslime kapat</button>
+                                                <button class="dugme dugme--kucuk" type="submit">Teslime kapat</button>
                                             <?php else: ?>
                                                 <input type="hidden" name="status" value="active">
-                                                <button class="dugme" type="submit"><?= $a['status'] === 'draft' ? 'Yayınla' : 'Teslime aç' ?></button>
+                                                <button class="dugme dugme--kucuk" type="submit"><?= $a['status'] === 'draft' ? 'Yayınla' : 'Teslime aç' ?></button>
                                             <?php endif; ?>
                                         </form>
                                         <form method="post" class="satir-form" data-onay="“<?= e($a['title']) ?>” ödevi ve tüm teslimleri silinsin mi? Bu işlem geri alınamaz.">
                                             <?= csrf_field() ?>
                                             <input type="hidden" name="action" value="delete">
                                             <input type="hidden" name="id" value="<?= (int) $a['id'] ?>">
-                                            <button class="dugme dugme--sil" type="submit">Sil</button>
+                                            <button class="dugme dugme--kucuk dugme--sil" type="submit">Sil</button>
                                         </form>
                                     </div>
                                 </td>

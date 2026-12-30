@@ -104,7 +104,7 @@ $extra_css = ['css/pages/sosyal.css'];
 <body>
 <div class="kabuk">
     <?php include __DIR__ . '/partials/nav.php'; ?>
-    <main class="icerik icerik--dar"><div class="icerik__sinir">
+    <main class="icerik"><div class="icerik__sinir">
 
         <header class="sayfa-bas">
             <div>

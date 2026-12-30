@@ -62,10 +62,11 @@ $extra_css = ['css/pages/yonetim.css', 'css/pages/yonetim-ek.css'];
         </div>
         <?php endif; ?>
 
-        <section class="pano ayar-form">
+        <section class="pano">
             <div class="pano__bas"><h2>Sınav</h2></div>
             <form method="post">
                 <?= csrf_field() ?>
+                <div class="form-izgara">
                 <div class="alan">
                     <label for="sinavAd">Sınav adı</label>
                     <input class="girdi" type="text" id="sinavAd" name="exam_name" maxlength="60" required value="<?= e($exam_name) ?>" aria-describedby="sinavAdIpucu">
@@ -75,6 +76,7 @@ $extra_css = ['css/pages/yonetim.css', 'css/pages/yonetim-ek.css'];
                     <label for="sinavTarih">Sınav tarihi</label>
                     <input class="girdi" type="date" id="sinavTarih" name="exam_date" min="2000-01-01" max="2100-12-31" value="<?= e($exam_date) ?>" aria-describedby="sinavTarihIpucu">
                     <span class="alan__ipucu" id="sinavTarihIpucu">Tarih girilirse öğrencinin ana sayfasında geri sayım görünür. Boş bırakabilirsin.<?php if ($days_left !== null && $days_left >= 0): ?> Şu an: <?= $days_left === 0 ? 'sınav bugün' : 'sınava ' . $days_left . ' gün var' ?>.<?php endif; ?></span>
+                </div>
                 </div>
                 <div class="form-eylem">
                     <button class="dugme dugme--ana" type="submit">Ayarları kaydet</button>

@@ -120,7 +120,7 @@ $extra_css = ['css/pages/sinav.css', 'css/pages/ders.css', 'css/pages/yanlis.css
 <body>
 <div class="kabuk">
     <?php include __DIR__ . '/partials/nav.php'; ?>
-    <main class="icerik icerik--dar"><div class="icerik__sinir">
+    <main class="icerik<?= $solving ? ' icerik--dar' : '' ?>"><div class="icerik__sinir">
         <?php if ($solving): ?>
             <a class="geri" href="yanlislarim.php"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i>Yanlışlarım</a>
             <header class="sayfa-bas">
@@ -196,7 +196,7 @@ $extra_css = ['css/pages/sinav.css', 'css/pages/ders.css', 'css/pages/yanlis.css
                 </div>
                 <?php if ($pool_total > 0): ?>
                     <div class="sayfa-bas__eylem">
-                        <a class="dugme dugme--ana dugme--buyuk" href="yanlislarim.php?coz=1">Yanlışlarını çöz<i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                        <a class="dugme dugme--ana" href="yanlislarim.php?coz=1">Hepsini çöz<i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
                     </div>
                 <?php endif; ?>
             </header>
@@ -222,7 +222,7 @@ $extra_css = ['css/pages/sinav.css', 'css/pages/ders.css', 'css/pages/yanlis.css
                                     <strong><?= e($g['name']) ?></strong>
                                     <span><?= (int) $g['n'] ?> yanlış soru</span>
                                 </div>
-                                <a class="dugme" href="yanlislarim.php?coz=1&amp;ders=<?= (int) $g['id'] ?>"><?= e($g['name']) ?> yanlışlarını çöz</a>
+                                <a class="dugme" href="yanlislarim.php?coz=1&amp;ders=<?= (int) $g['id'] ?>" aria-label="<?= e($g['name']) ?> yanlışlarını çöz">Çöz</a>
                             </li>
                         <?php endforeach; ?>
                     </ul>

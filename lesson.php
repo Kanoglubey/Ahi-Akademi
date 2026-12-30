@@ -18,11 +18,6 @@ if (!$chapter) {
 }
 $back_url = 'index.php?lang_id=' . (int) $chapter['language_id'];
 
-if (!canOpenChapter($pdo, $user_id, $chapter_id)) {
-    flash_set('error', 'Bu konu kilitli. Önce önceki konuların testini geç.');
-    header("Location: $back_url");
-    exit;
-}
 // Konunun sıradaki yeri, dersin ilerlemesi ve bir sonraki konu
 $status = getChapterAccessMap($pdo, $user_id, (int) $chapter['language_id']);
 $stmt = $pdo->prepare("SELECT id, title FROM chapters WHERE language_id = ? ORDER BY list_order ASC, id ASC");
@@ -37,7 +32,15 @@ foreach ($siblings as $i => $row) {
         $next = $siblings[$i + 1] ?? null;
     }
 }
-$next_open = $next !== null && empty($status[(int) $next['id']]['locked']);
+// Konu anlatımı herkese açık; yalnızca test sırayla açılır. Testi kilitleyen ilk konu:
+$blocker = null;
+foreach ($siblings as $i => $row) {
+    $st = $status[(int) $row['id']] ?? null;
+    if ($blocker === null && $st && $st['has_questions'] && !$st['passed']) {
+        $blocker = ['id' => (int) $row['id'], 'title' => $row['title'], 'no' => $i + 1];
+    }
+}
+$test_locked = !empty($status[$chapter_id]['locked']);
 $passed_count = count(array_filter($status, fn($st) => $st['passed']));
 $course_percent = $total_chapters > 0 ? (int) floor($passed_count / $total_chapters * 100) : 0;
 
@@ -104,13 +107,21 @@ $extra_css = ['css/pages/odak.css', 'css/pages/ders.css', 'css/pages/okuma.css']
                 <?php if ($current['passed']): ?>
                     <p>Bu konunun testini <?= $current_score ?> puanla geçtin.</p>
                     <div class="sira">
-                        <?php if ($next_open): ?>
+                        <?php if ($next): ?>
                             <a class="dugme dugme--ana dugme--buyuk" href="lesson.php?chapter_id=<?= (int) $next['id'] ?>">Sonraki konu: <?= e($next['title']) ?><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
                         <?php endif; ?>
-                        <a class="dugme<?= $next_open ? '' : ' dugme--ana' ?> dugme--buyuk" href="quiz.php?chapter_id=<?= $chapter_id ?>">Testi yeniden çöz</a>
+                        <a class="dugme<?= $next ? '' : ' dugme--ana' ?> dugme--buyuk" href="quiz.php?chapter_id=<?= $chapter_id ?>">Testi yeniden çöz</a>
+                    </div>
+                <?php elseif ($test_locked && $blocker): ?>
+                    <p>Bu konunun testi, önceki konuların testini geçince açılır. Sıradaki test: <?= $blocker['no'] ?>. konu, “<?= e($blocker['title']) ?>”.</p>
+                    <div class="sira">
+                        <a class="dugme dugme--ana dugme--buyuk" href="quiz.php?chapter_id=<?= $blocker['id'] ?>"><?= $blocker['no'] ?>. konunun testini çöz</a>
+                        <?php if ($next): ?>
+                            <a class="dugme dugme--buyuk" href="lesson.php?chapter_id=<?= (int) $next['id'] ?>">Sonraki konuyu oku</a>
+                        <?php endif; ?>
                     </div>
                 <?php else: ?>
-                    <p><?php if ($current_score > 0): ?>En iyi puanın <?= $current_score ?>. Geçmek için <?= PASS_SCORE ?> gerekiyor.<?php else: ?>Konuyu bitirdiysen teste gir. Geçmek için <?= PASS_SCORE ?> puan gerekiyor; geçince sonraki konu açılır.<?php endif; ?></p>
+                    <p><?php if ($current_score > 0): ?>En iyi puanın <?= $current_score ?>. Geçmek için <?= PASS_SCORE ?> gerekiyor.<?php else: ?>Konuyu bitirdiysen teste gir. Geçmek için <?= PASS_SCORE ?> puan gerekiyor; geçince sonraki konunun testi açılır.<?php endif; ?></p>
                     <div class="sira">
                         <a class="dugme dugme--ana dugme--buyuk" href="quiz.php?chapter_id=<?= $chapter_id ?>">Teste başla<i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
                     </div>
@@ -118,7 +129,7 @@ $extra_css = ['css/pages/odak.css', 'css/pages/ders.css', 'css/pages/okuma.css']
             <?php else: ?>
                 <p>Bu konunun testi henüz hazırlanmadı. Testi olmayan konu sonraki konuları kilitlemez.</p>
                 <div class="sira">
-                    <?php if ($next_open): ?>
+                    <?php if ($next): ?>
                         <a class="dugme dugme--ana dugme--buyuk" href="lesson.php?chapter_id=<?= (int) $next['id'] ?>">Sonraki konu: <?= e($next['title']) ?><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
                     <?php else: ?>
                         <a class="dugme dugme--ana dugme--buyuk" href="<?= e($back_url) ?>">Konulara dön</a>

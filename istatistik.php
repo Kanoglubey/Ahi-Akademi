@@ -266,7 +266,7 @@ $extra_css = ['css/pages/istatistik.css'];
                             <?php endforeach; ?>
                         </ol>
                         </div>
-                        <p class="soluk kucuk ist-not">Dikey eksen net, yatay eksen denemenin bittiği gün. Son <?= count($exams) ?> <?= e(mb_strtolower(MOCK_EXAM_TYPES[$exam_type]['label'])) ?> gösterilir.</p>
+                        <p class="soluk kucuk ist-not">Dikey eksen net, yatay eksen denemenin bittiği gün. Son <?= count($exams) ?> sonuç gösterilir.</p>
                         <table class="gorunmez">
                             <caption><?= e(MOCK_EXAM_TYPES[$exam_type]['label']) ?> netleri</caption>
                             <thead><tr><th scope="col">Tarih</th><th scope="col">Net</th><th scope="col">Doğru</th><th scope="col">Yanlış</th><th scope="col">Boş</th></tr></thead>
@@ -279,7 +279,7 @@ $extra_css = ['css/pages/istatistik.css'];
                     <?php elseif (count($exams) === 1): ?>
                         <div class="bos bos--duz ist-bos">
                             <p class="ist-tek"><strong><?= e(formatNet($exams[0]['net'])) ?></strong> net</p>
-                            <p><?= e($short_date(strtotime($exams[0]['finished_at']))) ?> tarihli ilk <?= e(mb_strtolower(MOCK_EXAM_TYPES[$exam_type]['label'])) ?>. Bir deneme daha çözdüğünde netlerinin değişimi burada çizilir.</p>
+                            <p><?= e($short_date(strtotime($exams[0]['finished_at']))) ?> tarihinde bitirdiğin ilk <?= e(MOCK_EXAM_TYPES[$exam_type]['label']) ?>. Bir deneme daha çözdüğünde netlerinin değişimi burada çizilir.</p>
                             <a class="dugme" href="deneme.php">Deneme çöz</a>
                         </div>
                     <?php else: ?>
@@ -292,7 +292,7 @@ $extra_css = ['css/pages/istatistik.css'];
                 </section>
             </div>
 
-            <div class="izgara izgara--2 bolum">
+            <div class="yigin bolum">
                 <section class="pano" aria-labelledby="ders-baslik">
                     <div class="pano__bas"><h2 id="ders-baslik">Ders bazında</h2></div>
                     <?php if (!$lessons): ?>

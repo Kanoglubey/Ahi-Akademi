@@ -55,8 +55,30 @@ $kitapciklar = [
 $kilavuz_url = 'https://www.osym.gov.tr/2026kpss-lisans-kilavuz-ve-basvuru-bilgileri';
 $kpss_url = 'https://www.osym.gov.tr/SinavGrubu/Index/3';
 
-$osym = mockExamAvailability($pdo, 'osym');
-$osym_hazir = mockExamCanStart('osym', $osym);
+// Hazır olan ÖSYM tarzı denemeler
+$osym_sayisi = count(array_filter(array_keys(MOCK_EXAM_TYPES), fn($t) => isOsymStyle(MOCK_EXAM_TYPES[$t]['style'] ?? '') && mockExamCanStart($t, mockExamAvailability($pdo, $t))));
+
+// Tahmini puan: her testte doğru ve yanlış 0-60 arası tam sayı, toplamları 60'ı aşamaz
+$puan_girdi = [];
+$puan_hata = '';
+$puan_sonuc = null;
+$puan_istendi = isset($_GET['gyd'], $_GET['gyy'], $_GET['gkd'], $_GET['gky']);
+foreach (['gyd', 'gyy', 'gkd', 'gky'] as $k) {
+    $v = is_string($_GET[$k] ?? null) ? trim($_GET[$k]) : '';
+    $puan_girdi[$k] = $v === '' ? null : filter_var($v, FILTER_VALIDATE_INT, ['options' => ['min_range' => 0, 'max_range' => 60]]);
+}
+if ($puan_istendi) {
+    if (in_array(false, $puan_girdi, true) || $puan_girdi['gyd'] === null || $puan_girdi['gkd'] === null) {
+        $puan_hata = 'Doğru sayılarını doldur; bütün kutulara 0 ile 60 arasında tam sayı yaz.';
+    } elseif ($puan_girdi['gyd'] + (int) $puan_girdi['gyy'] > 60 || $puan_girdi['gkd'] + (int) $puan_girdi['gky'] > 60) {
+        $puan_hata = 'Bir testte 60 soru var: doğru ile yanlışın toplamı 60\'ı geçemez.';
+    } else {
+        $gy_net = $puan_girdi['gyd'] - (int) $puan_girdi['gyy'] / 4;
+        $gk_net = $puan_girdi['gkd'] - (int) $puan_girdi['gky'] / 4;
+        $puan_sonuc = ['gy' => $gy_net, 'gk' => $gk_net, 'p3' => estimateKpssP3($gy_net, $gk_net)];
+    }
+}
+$puan_deger = fn($k) => is_int($puan_girdi[$k]) ? (string) $puan_girdi[$k] : (is_string($_GET[$k] ?? null) ? $_GET[$k] : '');
 
 $page_title = 'Sınav rehberi';
 $active_nav = 'guide';
@@ -113,17 +135,44 @@ $extra_css = ['css/pages/rehber.css'];
             <p class="soluk kucuk rehber-kaynak">Ağırlıklar ÖSYM'nin <a href="<?= e($kilavuz_url) ?>" target="_blank" rel="noopener">2026-KPSS Lisans kılavuzundaki</a> Tablo-1'den alındı. Kılavuz bunları yaklaşık ağırlık olarak verir; soru sayıları 60 soruya oranlanarak hesaplandı, tam sayı çıkmayanlar ≈ ile gösterildi. ÖSYM her sınavın sorularının yalnızca %10'unu yayımladığı için konu konu, yıl yıl kesin bir soru sayısı resmî kaynaktan çıkarılamaz; burada yalnızca resmî ağırlıklar yer alır.</p>
         </section>
 
+        <section class="bolum" id="puan">
+            <h2>Tahmini puanını hesapla</h2>
+            <div class="pano">
+                <form class="puan-form" method="get" action="sinav_rehberi.php#puan">
+                    <?php foreach (['gy' => 'Genel Yetenek', 'gk' => 'Genel Kültür'] as $k => $ad): ?>
+                        <fieldset class="puan-form__test">
+                            <legend><?= $ad ?></legend>
+                            <div class="alan"><label for="<?= $k ?>d">Doğru</label><input class="girdi" type="number" inputmode="numeric" min="0" max="60" id="<?= $k ?>d" name="<?= $k ?>d" value="<?= e($puan_deger($k . 'd')) ?>" required></div>
+                            <div class="alan"><label for="<?= $k ?>y">Yanlış</label><input class="girdi" type="number" inputmode="numeric" min="0" max="60" id="<?= $k ?>y" name="<?= $k ?>y" value="<?= e($puan_deger($k . 'y')) ?>"></div>
+                        </fieldset>
+                    <?php endforeach; ?>
+                    <button class="dugme dugme--ana" type="submit">Hesapla</button>
+                </form>
+                <?php if ($puan_hata !== ''): ?>
+                    <p class="puan-hata" role="alert"><?= e($puan_hata) ?></p>
+                <?php elseif ($puan_sonuc): ?>
+                    <dl class="olcu-sirasi puan-sonuc" role="status">
+                        <div class="olcu"><dt>Tahmini P3 puanı</dt><dd><?= $puan_sonuc['p3'] === null ? 'Hesaplanmaz' : formatKpssP3($puan_sonuc['p3']) ?></dd></div>
+                        <div class="olcu"><dt>Genel Yetenek neti</dt><dd><?= e(formatNet($puan_sonuc['gy'])) ?></dd></div>
+                        <div class="olcu"><dt>Genel Kültür neti</dt><dd><?= e(formatNet($puan_sonuc['gk'])) ?></dd></div>
+                    </dl>
+                    <?php if ($puan_sonuc['p3'] === null): ?><p class="soluk kucuk">Bir testte en az 1 net yapmayan adaya puan hesaplanmaz.</p><?php endif; ?>
+                <?php endif; ?>
+                <p class="soluk kucuk puan-not">Hesap, ÖSYM kılavuzundaki formülü ve 2026-KPSS Lisans ortalamalarını kullanır: Genel Yetenek <?= e(formatNet(KPSS_2026_STATS['gy']['mean'])) ?>, Genel Kültür <?= e(formatNet(KPSS_2026_STATS['gk']['mean'])) ?> net. Formülün iki girdisini (puanların genel dağılımı ve en yüksek adayın puanı) ÖSYM yayımlamadığı için onlar varsayımdır. Gerçek puan o yılki sınava göre değişir; bu sayıyı kabaca nerede olduğunu görmek için kullan.</p>
+            </div>
+        </section>
+
         <section class="bolum">
-            <h2>ÖSYM tarzı deneme</h2>
+            <h2>ÖSYM tarzı denemeler</h2>
             <div class="pano rehber-deneme">
                 <div>
-                    <p>Yukarıdaki dağılımla kurulmuş 120 soruluk deneme. Sorular gerçek sınavın kalıplarıyla yazıldı: paragraf, öncüllü sorular, ortak senaryolu sözel ve sayısal mantık, bilgi yerine çıkarım isteyen tarih ve coğrafya soruları. Her sorunun çözümü deneme bitince açılır.</p>
+                    <p>Yukarıdaki dağılımla kurulmuş<?= $osym_sayisi > 1 ? ' ' . $osym_sayisi . ' ayrı deneme, her biri 120 soru' : ' 120 soruluk deneme' ?>. Sorular gerçek sınavın kalıplarıyla yazıldı: paragraf, öncüllü sorular, ortak senaryolu sözel ve sayısal mantık, bilgi yerine çıkarım isteyen tarih ve coğrafya soruları. Her sorunun çözümü deneme bitince açılır.</p>
                     <p class="soluk kucuk">Soruların hepsi özgündür. Çıkmış soru değildir; gerçek sınav sorularının telif hakkı ÖSYM'dedir.</p>
                 </div>
-                <?php if ($osym_hazir): ?>
-                    <a class="dugme dugme--ana dugme--buyuk" href="deneme.php">Denemeye git</a>
+                <?php if ($osym_sayisi): ?>
+                    <a class="dugme dugme--ana dugme--buyuk" href="deneme.php">Denemelere git</a>
                 <?php else: ?>
-                    <p class="soluk kucuk">Bu deneme için soru havuzu henüz hazır değil (<?= (int) $osym['have'] ?> / <?= (int) $osym['need'] ?> soru).</p>
+                    <p class="soluk kucuk">Denemelerin soruları henüz eklenmedi.</p>
                 <?php endif; ?>
             </div>
         </section>

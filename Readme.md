@@ -25,9 +25,9 @@ Sürüm durumu: **beta**. PHP 8 ve MySQL 8 ile yazılmıştır, çatı (framewor
 **Öğrenci**
 
 - 6 ders, 77 konu: her konuda anlatım, çözümlü örnek ve 10 soruluk konu testi
-- Test sonunda her sorunun çözümü; 70 ve üstü alınca sıradaki konu açılır
+- Bütün konu anlatımları açık; testler sırayla açılır, 70 ve üstü alınca sıradaki test gelir. Test sonunda her sorunun çözümü görünür
 - Süreli deneme: mini (20 soru, 25 dakika) ve tam (120 soru, 130 dakika), net hesabıyla
-- ÖSYM tarzı deneme: gerçek sınavın dağılımıyla 120 özgün soru (paragraf, öncüllü, ortak senaryolu mantık soruları), çözümleriyle
+- Üç ayrı ÖSYM tarzı deneme: her biri gerçek sınavın dağılımıyla 120 özgün soru (paragraf, öncüllü, ortak senaryolu mantık soruları), çözümleriyle
 - Sınav rehberi: ÖSYM kılavuzundaki resmî soru ağırlıkları ve ÖSYM'nin yayımladığı kitapçıkların bağlantıları
 - Yanlışlarım: yanlış yapılan sorular birikir, doğru çözülünce listeden çıkar
 - Soru kaydetme ve hatalı soruyu bildirme
@@ -53,7 +53,7 @@ Sürüm durumu: **beta**. PHP 8 ve MySQL 8 ile yazılmıştır, çatı (framewor
 
 ## İçerik durumu
 
-77 konunun hepsinde anlatım ve 10'ar çözümlü soru vardır (770 soru). Buna ek olarak ÖSYM tarzı deneme için 120 soru bulunur; toplam 890 soru. Sorular özgündür, ÖSYM sorularından kopyalanmamıştır: gerçek sınav sorularının telif hakkı ÖSYM'dedir, sitede yalnızca ÖSYM'nin kendi sayfalarına bağlantı verilir. Matematik ve sözel mantık sorularının cevapları programla yeniden hesaplanarak doğrulanmıştır. ÖSYM tarzı 120 sorunun tamamı, cevap anahtarını görmeden yapılan ikinci bir çözümle karşılaştırılmıştır.
+77 konunun hepsinde anlatım ve 10'ar çözümlü soru vardır (770 soru). Buna ek olarak üç ÖSYM tarzı deneme için 360 soru bulunur; toplam 1130 soru. Sorular özgündür, ÖSYM sorularından kopyalanmamıştır: gerçek sınav sorularının telif hakkı ÖSYM'dedir, sitede yalnızca ÖSYM'nin kendi sayfalarına bağlantı verilir. Matematik ve sözel mantık sorularının cevapları programla yeniden hesaplanarak doğrulanmıştır. ÖSYM tarzı 360 sorunun tamamı, cevap anahtarını görmeden yapılan ikinci bir çözümle karşılaştırılmıştır.
 
 Yayına almadan önce yapılması gerekenler:
 

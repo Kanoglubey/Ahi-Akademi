@@ -51,7 +51,7 @@ $extra_css = ['css/pages/yonetim.css'];
 <body>
 <div class="kabuk">
     <?php include __DIR__ . '/../partials/nav.php'; ?>
-    <main class="icerik icerik--dar"><div class="icerik__sinir">
+    <main class="icerik"><div class="icerik__sinir">
         <a class="geri" href="admin.php"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i>Genel bakışa dön</a>
         <header class="sayfa-bas">
             <div>

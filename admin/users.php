@@ -260,13 +260,13 @@ $tabs = [['', 'Tümü', $total_users], ['student', 'Öğrenciler', $total_studen
                                 <?php if ($u['role'] === 'student'): ?>
                                 <a class="kisi__ad" href="ogrenci_detay.php?user_id=<?= $uid ?>"><?= e($u['username']) ?></a>
                                 <?php else: ?>
-                                <span class="kisi__ad"><?= e($u['username']) ?></span>
+                                <span class="kisi__ad"><?= e($u['username']) ?><?php if ($is_self): ?> <span class="soluk">(sen)</span><?php endif; ?></span>
                                 <?php endif; ?>
-                                <small><?= e($u['email']) ?></small>
+                                <small title="<?= e($u['email']) ?>"><?= e($u['email']) ?></small>
                             </div>
                         </div>
                     </td>
-                    <td><span class="<?= $role_class ?>"><?= $role_text ?></span><?php if ($is_self): ?> <span class="etiketcik etiketcik--firuze">Sen</span><?php endif; ?></td>
+                    <td><span class="<?= $role_class ?>"><?= $role_text ?></span></td>
                     <td>
                         <?php if ($u['role'] === 'teacher'): ?>
                         <div class="ders-dizi">
@@ -279,6 +279,7 @@ $tabs = [['', 'Tümü', $total_users], ['student', 'Öğrenciler', $total_studen
                             </form>
                             <?php endforeach; ?>
                             <?php if (empty($teacher_courses[$uid])): ?><span class="etiketcik etiketcik--kiremit">Ders atanmamış</span><?php endif; ?>
+                            <button type="button" class="dugme dugme--kucuk dugme--duz ders-ata" data-pencere-ac="pencere-ata" <?= $person ?>>Ders ata</button>
                         </div>
                         <?php else: ?>
                         <span class="soluk" aria-hidden="true">—</span>
@@ -293,9 +294,6 @@ $tabs = [['', 'Tümü', $total_users], ['student', 'Öğrenciler', $total_studen
                             <button type="button" class="dugme dugme--kucuk" data-pencere-ac="pencere-rol" <?= $person ?> data-kisi-rol="<?= e($u['role']) ?>">Rol</button>
                             <?php endif; ?>
                             <button type="button" class="dugme dugme--kucuk" data-pencere-ac="pencere-sifre" <?= $person ?>>Şifre</button>
-                            <?php if ($u['role'] === 'teacher'): ?>
-                            <button type="button" class="dugme dugme--kucuk" data-pencere-ac="pencere-ata" <?= $person ?>>Ders ata</button>
-                            <?php endif; ?>
                             <?php if (!$is_self): ?>
                             <form method="post" class="satir-form" data-onay="<?= e($u['username']) ?> hesabı; notları, teslimleri ve dosyalarıyla birlikte silinecek. Bu işlem geri alınamaz. Silinsin mi?">
                                 <?= csrf_field() ?>

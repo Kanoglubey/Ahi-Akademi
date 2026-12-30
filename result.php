@@ -42,7 +42,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         exit;
     }
     if (!canOpenChapter($pdo, $user_id, $chapter_id)) {
-        flash_set('error', 'Bu konu kilitli. Önce önceki konuların testini geç.');
+        flash_set('error', 'Bu test kilitli. Önce önceki konuların testini geç; konu anlatımını şimdi de okuyabilirsin.');
         header("Location: $back_url");
         exit;
     }
@@ -215,12 +215,12 @@ foreach ($stmt->fetchAll() as $i => $row) {
         $found = true;
     }
 }
-$next_open = $next !== null && canOpenChapter($pdo, $user_id, $next['id']);
+$next_open = $next !== null && canOpenChapter($pdo, $user_id, $next['id']); // sonraki konunun testi açıldı mı
 
 if (!$passed) {
     $sentence = 'Geçmek için ' . PASS_SCORE . ' gerekiyor. Yanlışlarını tekrar çözersen düzelttiklerin puanına eklenir.';
 } elseif (!empty($result['first_pass']) && $next_open) {
-    $sentence = 'Konuyu geçtin. ' . $next['no'] . '. konu açıldı.';
+    $sentence = 'Konuyu geçtin. ' . $next['no'] . '. konunun testi açıldı.';
 } elseif ($next === null) {
     $sentence = 'Konuyu geçtin. Bu, dersin son konusuydu.';
 } else {

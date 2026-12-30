@@ -204,19 +204,20 @@ $extra_css = ['css/pages/ders.css', 'css/pages/editor.css'];
                     <li class="liste__satir soru-satir">
                         <div class="liste__govde">
                             <strong><?= e(mb_strlen($q['question_text']) > 160 ? mb_substr($q['question_text'], 0, 160) . '…' : $q['question_text']) ?></strong>
-                            <ol class="soru-sik">
+                            <?php $longest = max(array_map(fn($o) => mb_strlen((string) $q['option_' . $o]), ['a', 'b', 'c', 'd', 'e'])); ?>
+                            <ol class="soru-sik<?= $longest <= 16 ? ' soru-sik--kisa' : '' ?>">
                                 <?php foreach (['a', 'b', 'c', 'd', 'e'] as $o): if ($o === 'e' && trim((string) $q['option_e']) === '') continue; ?>
                                 <li<?= $o === $correct ? ' class="dogru"' : '' ?>>
                                     <b><?= strtoupper($o) ?></b>
-                                    <span><?= e($q['option_' . $o]) ?><?php if ($o === $correct): ?> <i class="fa-solid fa-check" aria-hidden="true"></i><span class="gorunmez"> (doğru cevap)</span><?php endif; ?></span>
+                                    <span><?= e($q['option_' . $o]) ?><?php if ($o === $correct): ?>&nbsp;<i class="fa-solid fa-check" aria-hidden="true"></i><span class="gorunmez"> (doğru cevap)</span><?php endif; ?></span>
                                 </li>
                                 <?php endforeach; ?>
                             </ol>
                             <?php $no_explanation = trim((string) $q['explanation']) === ''; ?>
-                            <?php $is_osym = ($q['style'] ?? 'konu') === 'osym'; ?>
+                            <?php $is_osym = isOsymStyle($q['style'] ?? 'konu'); ?>
                             <?php if ($q['code_snippet'] || $q['image_url'] || $no_explanation || $is_osym): ?>
                             <div class="soru-ek">
-                                <?php if ($is_osym): ?><span class="etiketcik etiketcik--firuze"><i class="fa-solid fa-stopwatch" aria-hidden="true"></i>ÖSYM tarzı</span><?php endif; ?>
+                                <?php if ($is_osym): ?><span class="etiketcik etiketcik--firuze"><i class="fa-solid fa-stopwatch" aria-hidden="true"></i><?= e(str_replace(' sorusu', '', QUESTION_STYLES[$q['style']] ?? 'ÖSYM tarzı')) ?></span><?php endif; ?>
                                 <?php if ($no_explanation): ?><span class="etiketcik etiketcik--kiremit"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>Çözümü yok</span><?php endif; ?>
                                 <?php if ($q['code_snippet']): ?><span class="etiketcik"><i class="fa-solid fa-align-left" aria-hidden="true"></i>Ek metin var</span><?php endif; ?>
                                 <?php if ($q['image_url']): ?><span class="etiketcik"><i class="fa-solid fa-image" aria-hidden="true"></i>Görsel var</span><?php endif; ?>

@@ -335,7 +335,7 @@ code, kbd, pre { font-family: var(--font-kod); }
 .etiketcik {
     display: inline-flex; align-items: center; gap: 6px;
     padding: 3px 10px; border-radius: 99px;
-    background: var(--kirec-2); border: 1px solid var(--cizgi); color: var(--mangan-2);
+    background: var(--ortu); border: 1px solid var(--cizgi); color: var(--mangan-2);
     font-size: var(--t-xs); font-weight: 600; white-space: nowrap;
 }
 .etiketcik--firuze { background: var(--firuze-acik); border-color: transparent; color: var(--firuze-koyu); }
@@ -381,11 +381,11 @@ code, kbd, pre { font-family: var(--font-kod); }
     display: flex; align-items: center; gap: var(--b-3);
     padding: var(--b-3) 0; border-bottom: 1px solid var(--cizgi);
 }
-.liste__satir:last-child, .liste > li:last-child > .liste__satir { border-bottom: 0; }
+.liste > .liste__satir:last-child, .liste > li:last-child > .liste__satir { border-bottom: 0; }
 .liste__satir--sar { flex-wrap: wrap; }
 .liste__govde { min-width: 0; flex: 1; }
 .liste__govde strong { display: block; font-weight: 600; overflow: hidden; text-overflow: ellipsis; }
-.liste__govde span { font-size: var(--t-xs); color: var(--mangan-3); }
+.liste__govde span:where(:not(.etiketcik, .not)) { font-size: var(--t-xs); color: var(--mangan-3); }
 a.liste__satir { color: inherit; text-decoration: none; }
 a.liste__satir:hover strong { color: var(--kobalt); }
 
@@ -634,7 +634,7 @@ hr { border-top: 1px solid var(--cizgi); }
 .alan__ipucu { font-size: var(--t-xs); }
 
 /* Yüzeyler: düz beyaz kart, ince gölge */
-.pano { border: 0; border-radius: var(--kose-buyuk); padding: var(--b-5) var(--b-5) var(--b-6); background: var(--kirec); box-shadow: var(--kart-golge); }
+.pano { border: 0; border-radius: var(--kose-buyuk); padding: var(--b-5); background: var(--kirec); box-shadow: var(--kart-golge); }
 .pano--koyu { background: var(--koyu-yuzey); color: #F5F5F7; box-shadow: 0 20px 50px -24px rgba(0, 0, 0, .5); }
 .pano--koyu .soluk, .pano--koyu .olcu dt { color: #A1A1A6; }
 .pano--koyu .ilerleme { background: rgba(255, 255, 255, .16); }
@@ -642,7 +642,7 @@ hr { border-top: 1px solid var(--cizgi); }
 .pano--koyu a { color: #6CB6FF; }
 .olcu dt { font-size: var(--t-sm); font-weight: 500; color: var(--mangan-3); }
 .olcu dd { font-size: var(--t-2xl); font-weight: 700; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
-.etiketcik { padding: 3px 11px; font-size: var(--t-xs); font-weight: 600; border: 0; border-radius: 980px; }
+.etiketcik { padding: 3px 11px; font-size: var(--t-xs); letter-spacing: 0; font-weight: 600; border: 0; border-radius: 980px; }
 .uyari { border: 0; border-radius: 14px; font-size: var(--t-sm); font-weight: 500; padding: var(--b-3) var(--b-4); }
 .bos { border: 0; border-radius: var(--kose-buyuk); background: var(--yari-yuzey); justify-items: center; text-align: center; padding: var(--b-7) var(--b-5); }
 .ilerleme { height: 8px; background: var(--ortu); border-radius: 980px; }
@@ -659,7 +659,6 @@ hr { border-top: 1px solid var(--cizgi); }
 .tablo th { font-weight: 600; color: var(--mangan-3); background: transparent; }
 .tablo th, .tablo td { border-color: var(--cizgi); }
 .liste__govde strong { font-weight: 600; }
-.liste__govde span { font-size: var(--t-xs); }
 .avatar { width: 44px; height: 44px; }
 .avatar--kucuk { width: 34px; height: 34px; }
 .sayfa-bas p { font-size: var(--t-lg); color: var(--mangan-3); letter-spacing: -0.015em; }
@@ -745,6 +744,7 @@ a.kurs:active { transform: scale(.98); }
 .kurs p { font-size: var(--t-md); color: var(--mangan-3); }
 .kurs__alt { font-size: var(--t-xs); font-weight: 500; color: var(--mangan-3); }
 .rozet .yildiz { background: var(--pirinc-parlak); color: #fff; width: 4.25rem; }
+.rozet--kilitli .yildiz { background: var(--ortu-2); color: var(--mangan-3); }
 .rozet strong { font-size: var(--t-sm); font-weight: 600; }
 
 /* Konu metni */
@@ -928,14 +928,23 @@ html { scrollbar-gutter: stable; scroll-padding-top: 88px; }
     .nav__liste { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; align-content: start; scrollbar-width: thin; margin: -4px; padding: 4px; }
     .nav__alt { margin-top: 0; flex: none; }
 }
+@media (min-width: 861px) and (max-height: 930px) { .nav__bag { padding-block: 7px; } }
 @media (min-width: 861px) and (max-height: 840px) {
     .nav { padding-top: 18px; gap: 10px; }
-    .nav__bag { padding-block: 7px; }
     .nav__kisi { padding: 8px 12px; }
     .nav__alt { gap: 2px; }
 }
 @media (min-width: 861px) and (max-height: 790px) {
     .nav__bag { padding-block: 5px; font-size: var(--t-sm); }
+}
+@media (min-width: 861px) and (max-height: 710px) {
+    .nav__liste { gap: 0; }
+    .nav__bag { padding-block: 3px; }
+}
+/* Tablet yatay: on üç satır da sığsın; daha kısa ekranda altta kalan satır solarak devamı olduğunu gösterir */
+@media (min-width: 861px) and (max-height: 860px) and (pointer: coarse) { .nav__bag { min-height: 40px; } }
+@media (min-width: 861px) {
+    .nav__liste[data-devam] { -webkit-mask-image: linear-gradient(#000 calc(100% - 44px), transparent); mask-image: linear-gradient(#000 calc(100% - 44px), transparent); }
 }
 
 /* Odak sayfalarında yapışık yan sütun üst çubuğun altında durur, görünümden uzunsa kendi içinde kayar */
@@ -1094,3 +1103,44 @@ input[type="file"]::file-selector-button {
     .konu-tablo .tablo__eylem > a.dugme { display: none; }
     .konu-tablo .ders-ad { min-width: 0; overflow-wrap: anywhere; }
 }
+
+/* ==========================================================================
+   HİZA — bütün sayfalar aynı sol ve sağ kenarı, aynı başlık satırını paylaşır.
+   ========================================================================== */
+/* Menülü sayfalarda içerik hep aynı yerden başlar; dar sayfa ortalanıp sağa kaymaz */
+.kabuk .icerik--dar .icerik__sinir { max-width: 1120px; }
+.kabuk .icerik--dar .icerik__sinir > * { max-width: 760px; }
+/* Sayfa başlığı: eylem düğmesi her zaman başlıkla aynı satırda, aynı boyda */
+.sayfa-bas { align-items: flex-start; }
+.sayfa-bas > :first-child { min-width: 0; }
+.sayfa-bas__eylem:empty { display: none; }
+.sayfa-bas__eylem .dugme { min-height: 44px; padding-inline: 22px; font-size: var(--t-md); }
+@media (min-width: 861px) {
+    .sayfa-bas { flex-wrap: nowrap; }
+    .sayfa-bas > :first-child { flex: 1 1 auto; }
+    .sayfa-bas__eylem { flex: none; justify-content: flex-end; }
+}
+/* Panodaki listenin ilk ve son satırı panonun iç boşluğuna boşluk eklemez */
+.pano > .liste > .liste__satir:first-child, .pano > .liste > li:first-child > .liste__satir { padding-top: 0; }
+.pano > .liste:last-child > .liste__satir:last-child, .pano > .liste:last-child > li:last-child > .liste__satir { padding-bottom: 0; }
+/* Pano başlığındaki bağlantı düğmesi panonun sağ kenarıyla aynı hizada biter */
+.pano__bas > .dugme--duz { min-height: 32px; padding: 0; }
+.pano__bas > .dugme--duz:hover { background: none; text-decoration: underline; }
+/* Büyük sayının yanındaki birim: sayının sıkı harf aralığını devralmaz */
+.puan small, .olcu dd small { letter-spacing: -0.01em; margin-left: .3em; }
+/* Panodaki ölçüler panonun genişliğine eşit aralıkla yayılır, sola yığılmaz */
+.pano > .olcu-sirasi { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: var(--b-5) var(--b-4); }
+.marka { white-space: nowrap; }
+@media (max-width: 560px) {
+    /* Başlıktaki iki düğme telefonda da yan yana durur */
+    .sayfa-bas__eylem:has(> * + *) .dugme { padding-inline: 15px; font-size: var(--t-sm); }
+    /* Son satırı kısaltma ayarı dar ekranda paragrafın sağını girintili gösteriyor */
+    p { text-wrap: wrap; }
+}
+
+/* Yan menü adı tek satırda kalır; sayaç sığmazsa ad değil boşluk daralır */
+.nav__bag { white-space: nowrap; }
+@media (min-width: 861px) and (max-width: 1100px) { .nav__bag { padding-inline: 12px; gap: var(--b-2); } }
+/* Süzgeç hapları: telefonda yana kayar, geniş ekranda alt satıra iner (yarım kesilmez) */
+@media (min-width: 861px) { .haplar { flex-wrap: wrap; overflow: visible; } }
+.bolum__bas h2 > i { margin-right: .22em; font-size: .82em; color: var(--kobalt); }

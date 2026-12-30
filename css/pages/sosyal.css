@@ -16,6 +16,7 @@
 /* Arama: alan + düğme yan yana */
 .arama { display: flex; gap: var(--b-2); align-items: end; max-width: 520px; }
 .arama .alan { flex: 1; margin-bottom: 0; }
+.arama .dugme { min-height: 50px; }
 
 /* Bildirim satırı: tüm satır, okundu sayıp hedefi açan bir düğme */
 .bildirim__ac { flex: 1 1 220px; min-width: 0; display: flex; align-items: flex-start; gap: var(--b-3); padding: var(--b-1) 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; border-radius: var(--kose); }
@@ -49,4 +50,13 @@
 .bildirim__sil { width: 44px; min-height: 44px; }
 
 /* Arkadaş satırındaki ad bağlantısı: dokunma alanı 44px */
-.liste__satir strong > a { display: inline-flex; align-items: center; min-height: 44px; }
+@media (pointer: coarse) {
+    .liste__satir strong:has(> a) { overflow: visible; }
+    .liste__satir strong > a { position: relative; }
+    .liste__satir strong > a::after { content: ""; position: absolute; inset: -11px -8px; }
+}
+/* Telefon: "Sen" etiketi adı bölmez, alttaki mertebe satırının yanına iner */
+@media (max-width: 560px) {
+    .siralama__kisi { position: relative; }
+    .siralama__kisi > .etiketcik { position: absolute; left: 92px; bottom: 0; min-height: 0; padding: 0 7px; line-height: 1.5; }
+}
