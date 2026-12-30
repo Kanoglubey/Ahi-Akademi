@@ -1381,7 +1381,7 @@ function mockExamQuestions($pdo, array $exam)
         return [];
     }
     $in = implode(',', array_fill(0, count($ids), '?'));
-    $stmt = $pdo->prepare("SELECT q.*, c.language_id, l.name AS lang_name
+    $stmt = $pdo->prepare("SELECT q.*, c.language_id, c.title AS chapter_title, l.name AS lang_name
                            FROM questions q JOIN chapters c ON c.id = q.chapter_id JOIN languages l ON l.id = c.language_id
                            WHERE q.id IN ($in)");
     $stmt->execute($ids);
@@ -1396,6 +1396,38 @@ function mockExamQuestions($pdo, array $exam)
         }
     }
     return $ordered;
+}
+
+// Bir netin, o deneme türünü bitiren öğrenciler arasındaki yeri. $others_best: diğer öğrencilerin
+// o türdeki en iyi netleri. Eşit netler aynı sırayı paylaşır. Yüzdelik yalnızca en az 10 kişi
+// varken hesaplanır; daha azında "ilk %50" gibi bir sayı yanıltıcı olur.
+// Dönen: ['rank', 'total', 'average', 'percent' => int|null]
+function mockExamStandingFrom(array $others_best, $net)
+{
+    $net = (float) $net;
+    $rank = 1;
+    foreach ($others_best as $best) {
+        if ((float) $best > $net + 0.0001) {
+            $rank++;
+        }
+    }
+    $total = count($others_best) + 1;
+    return [
+        'rank' => $rank,
+        'total' => $total,
+        'average' => (array_sum(array_map('floatval', $others_best)) + $net) / $total,
+        'percent' => $total >= 10 ? max(1, (int) ceil($rank * 100 / $total)) : null,
+    ];
+}
+
+// Bitmiş bir denemenin sıralaması: diğer öğrencilerin aynı türdeki en iyi netleriyle karşılaştırılır.
+function mockExamStanding($pdo, array $exam)
+{
+    $stmt = $pdo->prepare("SELECT MAX(m.net) FROM mock_exams m JOIN users u ON u.id = m.user_id
+                           WHERE m.exam_type = ? AND m.finished_at IS NOT NULL AND u.role = 'student' AND u.id <> ?
+                           GROUP BY u.id");
+    $stmt->execute([$exam['exam_type'], (int) $exam['user_id']]);
+    return mockExamStandingFrom($stmt->fetchAll(PDO::FETCH_COLUMN), $exam['net']);
 }
 
 // Kayıtlı cevaplar: [soru_id => 'a'..'e']
